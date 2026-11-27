@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "incident-io",
+  "name": "incident.io",
+  "homepage": "https://incident.io",
+  "patterns": ["https://app.incident.io/*"],
+  "types": [
+    {
+      "type": "incident",
+      "patterns": ["https://app.incident.io/:org/incidents/:number([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://app.incident.io/acme/incidents/123" },
+        { "url": "https://app.incident.io/acme/incidents/123/post-mortems/01GDZEW57FDA1K4S63MGMQ5DS9" },
+        { "url": "https://app.incident.io/~/incidents/123" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.incident.io/acme/incidents" }, { "url": "https://app.incident.io/~/incidents?createIncident=true" }],
+  "nonExamples": ["https://docs.incident.io/", "https://status.incident.io", "https://incident.io/pricing"]
+}

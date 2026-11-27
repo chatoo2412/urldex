@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "pagerduty",
+  "name": "PagerDuty",
+  "homepage": "https://www.pagerduty.com",
+  "patterns": [
+    "https://:account.pagerduty.com/incidents{/*}?",
+    "https://:account.pagerduty.com/service-directory{/*}?",
+    "https://:account.pagerduty.com/schedules{/*}?",
+    "https://:account.pagerduty.com/escalation_policies{/*}?"
+  ],
+  "types": [
+    {
+      "type": "incident",
+      "patterns": ["https://:account.pagerduty.com/incidents/:id([A-Z0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://acme.pagerduty.com/incidents/PBAZLIU" },
+        { "url": "https://acme.pagerduty.com/incidents/Q1869ITH09X2CV" },
+        { "url": "https://acme.pagerduty.com/incidents/P6X6LJU/log_entries/Q1869ITH09X2CV" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://acme.pagerduty.com/incidents" }, { "url": "https://acme.pagerduty.com/service-directory/PABC123" }],
+  "nonExamples": [
+    "https://support.pagerduty.com/main/docs/incidents",
+    "https://status.pagerduty.com",
+    "https://www.pagerduty.com/pricing/",
+    "https://developer.pagerduty.com/api-reference/"
+  ]
+}

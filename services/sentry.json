@@ -1,0 +1,52 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "sentry",
+  "name": "Sentry",
+  "homepage": "https://sentry.io",
+  "patterns": [
+    "https://sentry.io/organizations/*",
+    "https://:org.sentry.io/issues{/*}?",
+    "https://:org.sentry.io/dashboard/*",
+    "https://:org.sentry.io/dashboards{/*}?",
+    "https://:org.sentry.io/explore{/*}?",
+    "https://:org.sentry.io/insights{/*}?",
+    "https://:org.sentry.io/performance{/*}?",
+    "https://:org.sentry.io/releases{/*}?",
+    "https://:org.sentry.io/alerts{/*}?",
+    "https://:org.sentry.io/projects{/*}?",
+    "https://:org.sentry.io/settings{/*}?"
+  ],
+  "types": [
+    {
+      "type": "error",
+      "patterns": ["https://:org.sentry.io/issues/:id([0-9]+){/*}?", "https://sentry.io/organizations/:org/issues/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://acme.sentry.io/issues/1234567890/" },
+        { "url": "https://acme.sentry.io/issues/1234567890/?environment=production&project=42" },
+        { "url": "https://acme.sentry.io/issues/1234567890/events/e4874d664c3540c1a32eab185f12c5ab/" },
+        { "url": "https://sentry.io/organizations/acme/issues/1117540176/" }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "patterns": ["https://:org.sentry.io/dashboard/:id([0-9]+){/*}?", "https://sentry.io/organizations/:org/dashboard/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://acme.sentry.io/dashboard/542438/" },
+        { "url": "https://sentry.io/organizations/acme/dashboard/542438/" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://acme.sentry.io/issues/" },
+    { "url": "https://acme.sentry.io/issues/?query=is%3Aunresolved" },
+    { "url": "https://acme.sentry.io/issues/WEB-1A2/" },
+    { "url": "https://acme.sentry.io/dashboard/new/" },
+    { "url": "https://acme.sentry.io/dashboards/" }
+  ],
+  "nonExamples": [
+    "https://docs.sentry.io/product/issues/",
+    "https://status.sentry.io",
+    "https://sentry.io/pricing/",
+    "https://blog.sentry.io/"
+  ]
+}

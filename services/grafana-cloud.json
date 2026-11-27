@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "grafana-cloud",
+  "name": "Grafana Cloud",
+  "homepage": "https://grafana.com/products/cloud/",
+  "patterns": ["https://:stack.grafana.net/*"],
+  "types": [
+    {
+      "type": "dashboard",
+      "patterns": ["https://:stack.grafana.net/d/:uid/:slug"],
+      "label": "{slug}",
+      "examples": [
+        { "url": "https://acme.grafana.net/d/000000054/node-exporter-full", "label": "node-exporter-full" },
+        { "url": "https://acme.grafana.net/d/a1B2c3D4/node-exporter-full?orgId=1&from=now-6h&to=now", "label": "node-exporter-full" }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "patterns": ["https://:stack.grafana.net/d/:uid"],
+      "examples": [{ "url": "https://acme.grafana.net/d/a1B2c3D4" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://acme.grafana.net/explore" },
+    { "url": "https://acme.grafana.net/dashboards" },
+    { "url": "https://acme.grafana.net/dashboards/f/b5C6d7E8/platform" }
+  ],
+  "nonExamples": ["https://grafana.com/docs/grafana/latest/", "https://status.grafana.com", "https://grafana.com/pricing/"]
+}

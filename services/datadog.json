@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "datadog",
+  "name": "Datadog",
+  "homepage": "https://www.datadoghq.com",
+  "patterns": ["https://app.datadoghq.com/*", "https://app.datadoghq.eu/*"],
+  "types": [
+    {
+      "type": "dashboard",
+      "patterns": [
+        "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name",
+        "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name"
+      ],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://app.datadoghq.com/dashboard/pte-tos-7kc/escalations-report", "label": "escalations-report" },
+        {
+          "url": "https://app.datadoghq.com/dashboard/pte-tos-7kc/escalations-report?from_ts=1700000000000&to_ts=1700003600000&live=false",
+          "label": "escalations-report"
+        },
+        { "url": "https://app.datadoghq.eu/dashboard/pte-tos-7kc/escalations-report", "label": "escalations-report" }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "patterns": [
+        "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+){/}?",
+        "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+){/}?"
+      ],
+      "examples": [{ "url": "https://app.datadoghq.com/dashboard/mmy-zsg-jxu" }, { "url": "https://app.datadoghq.com/dashboard/abc-def-ghi/" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.datadoghq.com/dashboard/lists" },
+    { "url": "https://app.datadoghq.com/dashboard/lists/preset/3" },
+    { "url": "https://app.datadoghq.com/dashboard/public/abc123" },
+    { "url": "https://app.datadoghq.com/incidents" },
+    { "url": "https://app.datadoghq.com/monitors/manage" }
+  ],
+  "nonExamples": ["https://docs.datadoghq.com/dashboards/", "https://status.datadoghq.com", "https://www.datadoghq.com/pricing/"]
+}
