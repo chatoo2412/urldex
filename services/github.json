@@ -1,0 +1,77 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "github",
+  "name": "GitHub",
+  "homepage": "https://github.com",
+  "patterns": ["https://github.com/*"],
+  "types": [
+    {
+      "type": "pull-request",
+      "patterns": ["https://github.com/:owner/:repo/pull/:number{/*}?"],
+      "label": "{owner}/{repo}#{number}",
+      "examples": [
+        { "url": "https://github.com/acme/web/pull/42", "label": "acme/web#42" },
+        { "url": "https://github.com/acme/web/pull/42/files", "label": "acme/web#42" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://github.com/:owner/:repo/issues/:number"],
+      "label": "{owner}/{repo}#{number}",
+      "examples": [
+        { "url": "https://github.com/acme/web/issues/7", "label": "acme/web#7" },
+        { "url": "https://github.com/acme/web/issues/7#issuecomment-123", "label": "acme/web#7" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://github.com/:owner/:repo/commit/:sha{/*}?"],
+      "label": "{owner}/{repo}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://github.com/acme/web/commit/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8",
+          "label": "acme/web@c91e288"
+        },
+        {
+          "url": "https://github.com/acme/web/commit/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8/checks",
+          "label": "acme/web@c91e288"
+        }
+      ]
+    },
+    {
+      "type": "source-file",
+      "patterns": ["https://github.com/:owner/:repo/blob/:ref/:path+"],
+      "label": "{path}",
+      "examples": [
+        { "url": "https://github.com/acme/web/blob/main/src/a.ts", "label": "src/a.ts" },
+        { "url": "https://github.com/acme/web/blob/main/src/a.ts#L12", "label": "src/a.ts" }
+      ]
+    },
+    {
+      "type": "release",
+      "patterns": ["https://github.com/:owner/:repo/releases/tag/:tag"],
+      "label": "{owner}/{repo}@{tag}",
+      "examples": [{ "url": "https://github.com/acme/web/releases/tag/v1.2.0", "label": "acme/web@v1.2.0" }]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://github.com/:owner/:repo/actions/runs/:id{/*}?"],
+      "examples": [
+        { "url": "https://github.com/acme/web/actions/runs/12345678901" },
+        { "url": "https://github.com/acme/web/actions/runs/12345678901/job/34567890123" }
+      ]
+    },
+    {
+      "type": "discussion",
+      "patterns": ["https://github.com/:owner/:repo/discussions/:number"],
+      "label": "{owner}/{repo}#{number}",
+      "examples": [{ "url": "https://github.com/acme/web/discussions/9", "label": "acme/web#9" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://github.com/acme/web" },
+    { "url": "https://github.com/acme/web/wiki" },
+    { "url": "https://github.com/features/actions" }
+  ],
+  "nonExamples": ["https://docs.github.com/en/actions", "https://www.githubstatus.com"]
+}

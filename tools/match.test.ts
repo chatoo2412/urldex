@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { groupNames, match } from './match.ts'
+import { groupNames, match, requiredGroupNames } from './match.ts'
 import type { Service } from './match.ts'
 
 const services: Service[] = [
@@ -152,10 +152,73 @@ describe('match', () => {
       key: 'A-1',
     })
   })
+
+  test('a missing search parameter falls through to the next pattern, then to the next type entry', () => {
+    const fallthrough: Service[] = [
+      {
+        id: 'x',
+        name: 'X',
+        homepage: 'https://x.test',
+        patterns: ['https://x.test/*'],
+        types: [
+          {
+            type: 'design',
+            patterns: ['https://x.test/d/:key', 'https://x.test/d/:key/:title'],
+            search: { node: 'node-id' },
+            label: '{title}',
+            examples: [{ url: 'https://x.test/d/K/T?node-id=1' }],
+          },
+          {
+            type: 'file',
+            patterns: ['https://x.test/d/:key{/*}?'],
+            examples: [{ url: 'https://x.test/d/K' }],
+          },
+        ],
+      },
+    ]
+    assert.deepStrictEqual(match('https://x.test/d/K/T?node-id=1', fallthrough), {
+      service: 'x',
+      type: 'design',
+      label: 'T',
+      groups: { key: 'K', title: 'T', node: '1' },
+    })
+    assert.deepStrictEqual(match('https://x.test/d/K', fallthrough), {
+      service: 'x',
+      type: 'file',
+      groups: { key: 'K' },
+    })
+    assert.deepStrictEqual(match('https://x.test/d/K/T', fallthrough), {
+      service: 'x',
+      type: 'file',
+      groups: { key: 'K' },
+    })
+  })
 })
 
 describe('groupNames', () => {
   test('lists named groups across the pattern', () => {
     assert.deepEqual(groupNames('https://:site.atlassian.net/browse/:key{/*}?'), ['site', 'key'])
+  })
+})
+
+describe('requiredGroupNames', () => {
+  test('lists groups without a modifier or with `+`', () => {
+    assert.deepEqual(requiredGroupNames('https://:site.atlassian.net/browse/:key/:path+{/*}?'), [
+      'site',
+      'key',
+      'path',
+    ])
+  })
+
+  test('leaves out groups followed by `?` or `*`', () => {
+    assert.deepEqual(requiredGroupNames('https://x.test/o/:k/:opt?/:rest*'), ['k'])
+  })
+
+  test('leaves out groups inside a block followed by `?` or `*`', () => {
+    assert.deepEqual(requiredGroupNames('https://x.test/o/:k{/:opt}?{/:more}*'), ['k'])
+  })
+
+  test('keeps groups inside a block without a modifier or with `+`', () => {
+    assert.deepEqual(requiredGroupNames('https://x.test/o{/:k}{/:n}+'), ['k', 'n'])
   })
 })

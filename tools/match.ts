@@ -37,9 +37,39 @@ function compile(pattern: string): URLPattern {
   return it
 }
 
+const groupName = /:([A-Za-z_][A-Za-z0-9_]*)/y
+
 /** `URLPattern` exposes no list of its group names, so they are read from the pattern string. */
 export function groupNames(pattern: string): string[] {
-  return Array.from(pattern.matchAll(/:([A-Za-z_][A-Za-z0-9_]*)/g), (it) => it[1]!)
+  return Array.from(pattern.matchAll(new RegExp(groupName.source, 'g')), (it) => it[1]!)
+}
+
+function isOptional(modifier: string | undefined): boolean {
+  return modifier === '?' || modifier === '*'
+}
+
+/** Group names every match fills: neither the group nor its `{…}` block is followed by `?` or `*`. */
+export function requiredGroupNames(pattern: string): string[] {
+  const names: string[] = []
+  let block: string[] | undefined
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i]
+    if (char === '\\') {
+      i++
+    } else if (char === '{') {
+      block = []
+    } else if (char === '}') {
+      if (block !== undefined && !isOptional(pattern[i + 1])) names.push(...block)
+      block = undefined
+    } else if (char === ':') {
+      groupName.lastIndex = i
+      const found = groupName.exec(pattern)
+      if (found === null) continue
+      i += found[0].length - 1
+      if (!isOptional(pattern[i + 1])) (block ?? names).push(found[1]!)
+    }
+  }
+  return names
 }
 
 function decode(value: string): string {
