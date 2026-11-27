@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "claude",
+  "name": "Claude",
+  "homepage": "https://claude.ai",
+  "patterns": ["https://claude.ai/*"],
+  "types": [
+    {
+      "type": "conversation",
+      "patterns": ["https://claude.ai/chat/:id", "https://claude.ai/share/:id"],
+      "examples": [
+        { "url": "https://claude.ai/chat/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0" },
+        { "url": "https://claude.ai/share/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://claude.ai/new" },
+    { "url": "https://claude.ai/recents" },
+    { "url": "https://claude.ai/project/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0" }
+  ],
+  "nonExamples": ["https://support.claude.com/en/", "https://status.claude.com", "https://docs.claude.com/en/home"]
+}

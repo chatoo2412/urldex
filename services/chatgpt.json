@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "homepage": "https://chatgpt.com",
+  "patterns": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+  "types": [
+    {
+      "type": "conversation",
+      "patterns": [
+        "https://chatgpt.com/c/:id",
+        "https://chatgpt.com/share/:id",
+        "https://chat.openai.com/c/:id",
+        "https://chat.openai.com/share/:id"
+      ],
+      "examples": [
+        { "url": "https://chatgpt.com/c/67a1b2c3-0000-8000-8000-0123456789ab" },
+        { "url": "https://chatgpt.com/share/67a1b2c3-0000-8000-8000-0123456789ab" },
+        { "url": "https://chat.openai.com/c/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://chatgpt.com/" },
+    { "url": "https://chatgpt.com/gpts" },
+    { "url": "https://chatgpt.com/g/g-abc123XYZ-data-analyst" },
+    { "url": "https://chatgpt.com/g/g-abc123XYZ-data-analyst/c/67a1b2c3-0000-8000-8000-0123456789ab" }
+  ],
+  "nonExamples": ["https://help.openai.com/en/", "https://status.openai.com", "https://openai.com/chatgpt/pricing/"]
+}
