@@ -1,0 +1,80 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "gitlab",
+  "name": "GitLab",
+  "homepage": "https://gitlab.com",
+  "patterns": ["https://gitlab.com/*"],
+  "types": [
+    {
+      "type": "pull-request",
+      "patterns": ["https://gitlab.com/:path+/-/merge_requests/:number([0-9]+){/*}?"],
+      "label": "{path}!{number}",
+      "examples": [
+        { "url": "https://gitlab.com/acme/web/-/merge_requests/42", "label": "acme/web!42" },
+        { "url": "https://gitlab.com/acme/platform/web/-/merge_requests/42/diffs", "label": "acme/platform/web!42" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://gitlab.com/:path+/-/issues/:number([0-9]+)"],
+      "label": "{path}#{number}",
+      "examples": [
+        { "url": "https://gitlab.com/acme/web/-/issues/7", "label": "acme/web#7" },
+        { "url": "https://gitlab.com/acme/web/-/issues/7#note_123", "label": "acme/web#7" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://gitlab.com/:path+/-/commit/:sha([0-9a-f]+){/*}?"],
+      "label": "{path}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://gitlab.com/acme/web/-/commit/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8",
+          "label": "acme/web@c91e288"
+        },
+        {
+          "url": "https://gitlab.com/acme/web/-/commit/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8/pipelines",
+          "label": "acme/web@c91e288"
+        }
+      ]
+    },
+    {
+      "type": "source-file",
+      "patterns": ["https://gitlab.com/:path+/-/blob/:ref{/:dir}*/:file"],
+      "label": "{file}",
+      "examples": [
+        { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts", "label": "a.ts" },
+        { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts#L12", "label": "a.ts" },
+        { "url": "https://gitlab.com/acme/web/-/blob/main/README.md", "label": "README.md" }
+      ]
+    },
+    {
+      "type": "release",
+      "patterns": ["https://gitlab.com/:path+/-/releases/:tag"],
+      "label": "{path}@{tag}",
+      "examples": [{ "url": "https://gitlab.com/acme/web/-/releases/v1.2.0", "label": "acme/web@v1.2.0" }]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://gitlab.com/:path+/-/pipelines/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://gitlab.com/acme/web/-/pipelines/1234567890" },
+        { "url": "https://gitlab.com/acme/web/-/pipelines/1234567890/failures" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://gitlab.com/acme/web" },
+    { "url": "https://gitlab.com/explore" },
+    { "url": "https://gitlab.com/acme/web/-/merge_requests/new" },
+    { "url": "https://gitlab.com/acme/web/-/issues/new" },
+    { "url": "https://gitlab.com/acme/web/-/pipelines/new" },
+    { "url": "https://gitlab.com/acme/web/-/pipelines/charts" },
+    { "url": "https://gitlab.com/acme/web/-/jobs/9876543210" }
+  ],
+  "nonExamples": [
+    "https://docs.gitlab.com/user/project/merge_requests/",
+    "https://status.gitlab.com",
+    "https://about.gitlab.com/pricing/"
+  ]
+}

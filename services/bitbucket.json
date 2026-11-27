@@ -1,0 +1,59 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "bitbucket",
+  "name": "Bitbucket",
+  "homepage": "https://bitbucket.org",
+  "patterns": ["https://bitbucket.org/*"],
+  "types": [
+    {
+      "type": "pull-request",
+      "patterns": ["https://bitbucket.org/:workspace/:repo/pull-requests/:number([0-9]+){/*}?"],
+      "label": "{workspace}/{repo}#{number}",
+      "examples": [
+        { "url": "https://bitbucket.org/acme/web/pull-requests/42", "label": "acme/web#42" },
+        { "url": "https://bitbucket.org/acme/web/pull-requests/42/diff", "label": "acme/web#42" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://bitbucket.org/:workspace/:repo/issues/:number([0-9]+){/*}?"],
+      "label": "{workspace}/{repo}#{number}",
+      "examples": [
+        { "url": "https://bitbucket.org/acme/web/issues/7", "label": "acme/web#7" },
+        { "url": "https://bitbucket.org/acme/web/issues/7/login-fails-on-safari", "label": "acme/web#7" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://bitbucket.org/:workspace/:repo/commits/:sha([0-9a-f]+)"],
+      "label": "{workspace}/{repo}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://bitbucket.org/acme/web/commits/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8",
+          "label": "acme/web@c91e288"
+        }
+      ]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://bitbucket.org/:workspace/:repo/pipelines/results/:number([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://bitbucket.org/acme/web/pipelines/results/123" },
+        { "url": "https://bitbucket.org/acme/web/pipelines/results/123/steps/%7B0a1b2c3d-0000-0000-0000-000000000000%7D" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://bitbucket.org/acme/web" },
+    { "url": "https://bitbucket.org/acme/web/src/main/src/a.ts" },
+    { "url": "https://bitbucket.org/acme/web/pull-requests/new" },
+    { "url": "https://bitbucket.org/acme/web/commits/branch/main" },
+    { "url": "https://bitbucket.org/acme/web/pipelines" },
+    { "url": "https://bitbucket.org/product" }
+  ],
+  "nonExamples": [
+    "https://support.atlassian.com/bitbucket-cloud/",
+    "https://bitbucket.status.atlassian.com",
+    "https://www.atlassian.com/software/bitbucket"
+  ]
+}
