@@ -12,11 +12,12 @@
     {
       "type": "message",
       "patterns": [
-        "https://:workspace.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+)",
-        "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+)"
+        "https://:workspace.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+){/}?",
+        "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+){/}?"
       ],
       "examples": [
         { "url": "https://acme.slack.com/archives/C01ABCD2EFG/p1700000000123456" },
+        { "url": "https://acme.slack.com/archives/C01ABCD2EFG/p1700000000123456/" },
         { "url": "https://acme.slack.com/archives/C01ABCD2EFG/p1700000000123456?thread_ts=1700000000.000100&cid=C01ABCD2EFG" },
         { "url": "https://acme.enterprise.slack.com/archives/C01ABCD2EFG/p1700000000123456" }
       ]
@@ -24,9 +25,9 @@
     {
       "type": "channel",
       "patterns": [
-        "https://:workspace.slack.com/archives/:channel([A-Z0-9]+)",
-        "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+)",
-        "https://app.slack.com/client/:team([A-Z0-9]+)/:channel([A-Z0-9]+)"
+        "https://:workspace.slack.com/archives/:channel([A-Z0-9]+){/}?",
+        "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+){/}?",
+        "https://app.slack.com/client/:team([A-Z0-9]+)/:channel([A-Z0-9]+){/}?"
       ],
       "examples": [
         { "url": "https://acme.slack.com/archives/C01ABCD2EFG" },

@@ -16,10 +16,11 @@
     },
     {
       "type": "issue",
-      "patterns": ["https://gitlab.com/:path+/-/issues/:number([0-9]+)"],
+      "patterns": ["https://gitlab.com/:path+/-/issues/:number([0-9]+){/}?"],
       "label": "{path}#{number}",
       "examples": [
         { "url": "https://gitlab.com/acme/web/-/issues/7", "label": "acme/web#7" },
+        { "url": "https://gitlab.com/acme/web/-/issues/7/", "label": "acme/web#7" },
         { "url": "https://gitlab.com/acme/web/-/issues/7#note_123", "label": "acme/web#7" }
       ]
     },
@@ -40,19 +41,13 @@
     },
     {
       "type": "source-file",
-      "patterns": ["https://gitlab.com/:path+/-/blob/:ref{/:dir}*/:file"],
+      "patterns": ["https://gitlab.com/:path+/-/blob/:ref{/:dir}*/:file{/}?"],
       "label": "{file}",
       "examples": [
         { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts", "label": "a.ts" },
         { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts#L12", "label": "a.ts" },
         { "url": "https://gitlab.com/acme/web/-/blob/main/README.md", "label": "README.md" }
       ]
-    },
-    {
-      "type": "release",
-      "patterns": ["https://gitlab.com/:path+/-/releases/:tag"],
-      "label": "{path}@{tag}",
-      "examples": [{ "url": "https://gitlab.com/acme/web/-/releases/v1.2.0", "label": "acme/web@v1.2.0" }]
     },
     {
       "type": "workflow-run",
@@ -70,6 +65,8 @@
     { "url": "https://gitlab.com/acme/web/-/issues/new" },
     { "url": "https://gitlab.com/acme/web/-/pipelines/new" },
     { "url": "https://gitlab.com/acme/web/-/pipelines/charts" },
+    { "url": "https://gitlab.com/acme/web/-/releases/new" },
+    { "url": "https://gitlab.com/acme/web/-/releases/v1.2.0" },
     { "url": "https://gitlab.com/acme/web/-/jobs/9876543210" }
   ],
   "nonExamples": [

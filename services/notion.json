@@ -8,13 +8,14 @@
     {
       "type": "document",
       "patterns": [
-        "https://{www.}?notion.so/:workspace/:title-:id([0-9a-f]+)",
-        "https://{www.}?notion.so/:title-:id([0-9a-f]+)",
-        "https://:site.notion.site/:title-:id([0-9a-f]+)"
+        "https://{www.}?notion.so/:workspace/:title-:id([0-9a-f]{32}){/}?",
+        "https://{www.}?notion.so/:title-:id([0-9a-f]{32}){/}?",
+        "https://:site.notion.site/:title-:id([0-9a-f]{32}){/}?"
       ],
       "label": "{title}",
       "examples": [
         { "url": "https://www.notion.so/acme/Launch-Plan-2b70e96f0134807d8450c8793839c659", "label": "Launch-Plan" },
+        { "url": "https://www.notion.so/acme/Launch-Plan-2b70e96f0134807d8450c8793839c659/", "label": "Launch-Plan" },
         { "url": "https://www.notion.so/acme/Launch-Plan-2b70e96f0134807d8450c8793839c659?pvs=4", "label": "Launch-Plan" },
         { "url": "https://notion.so/Launch-Plan-2b70e96f0134807d8450c8793839c659", "label": "Launch-Plan" },
         {
@@ -28,7 +29,9 @@
   "examples": [
     { "url": "https://www.notion.so/acme/2b70e96f0134807d8450c8793839c659?v=0f1e2d3c4b5a69788796a5b4c3d2e1f0" },
     { "url": "https://www.notion.so/login" },
-    { "url": "https://www.notion.so/my-integrations" }
+    { "url": "https://www.notion.so/my-integrations" },
+    { "url": "https://www.notion.so/releases/2024-01-18" },
+    { "url": "https://www.notion.so/blog/introducing-notion-2-0" }
   ],
   "nonExamples": ["https://www.notion.com/help", "https://status.notion.so", "https://developers.notion.com/"]
 }

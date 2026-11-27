@@ -15,8 +15,8 @@
     },
     {
       "type": "whiteboard",
-      "patterns": ["https://:site.atlassian.net/wiki/spaces/:space/whiteboard/:id([0-9]+)"],
-      "examples": [{ "url": "https://acme.atlassian.net/wiki/spaces/ENG/whiteboard/164430001" }]
+      "patterns": ["https://:site.atlassian.net/wiki/spaces/:space/whiteboard/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://acme.atlassian.net/wiki/spaces/ENG/whiteboard/164430001" }, { "url": "https://acme.atlassian.net/wiki/spaces/ENG/whiteboard/164430001/" }]
     }
   ],
   "examples": [

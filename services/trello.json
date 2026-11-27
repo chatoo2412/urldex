@@ -7,10 +7,11 @@
   "types": [
     {
       "type": "issue",
-      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)/:slug"],
+      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)/:slug{/}?"],
       "label": "{slug}",
       "examples": [
         { "url": "https://trello.com/c/nqPiDKmw/9-grand-canyon-national-park", "label": "9-grand-canyon-national-park" },
+        { "url": "https://trello.com/c/nqPiDKmw/9-grand-canyon-national-park/", "label": "9-grand-canyon-national-park" },
         {
           "url": "https://trello.com/c/nqPiDKmw/9-grand-canyon-national-park#comment-5e0a0000000000000000000a",
           "label": "9-grand-canyon-national-park"
@@ -19,7 +20,7 @@
     },
     {
       "type": "issue",
-      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)"],
+      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://trello.com/c/nqPiDKmw" }]
     }
   ],

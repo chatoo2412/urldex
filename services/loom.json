@@ -7,9 +7,10 @@
   "types": [
     {
       "type": "video",
-      "patterns": ["https://www.loom.com/share/:id", "https://www.loom.com/embed/:id"],
+      "patterns": ["https://www.loom.com/share/:id{/}?", "https://www.loom.com/embed/:id{/}?"],
       "examples": [
         { "url": "https://www.loom.com/share/4c0c4d7396a543b8a55d67bcf5c0f41c" },
+        { "url": "https://www.loom.com/share/4c0c4d7396a543b8a55d67bcf5c0f41c/" },
         { "url": "https://www.loom.com/share/My-Demo-Video-4c0c4d7396a543b8a55d67bcf5c0f41c?sid=0a1b2c3d" },
         { "url": "https://www.loom.com/embed/4c0c4d7396a543b8a55d67bcf5c0f41c" }
       ]

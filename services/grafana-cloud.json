@@ -7,16 +7,17 @@
   "types": [
     {
       "type": "dashboard",
-      "patterns": ["https://:stack.grafana.net/d/:uid/:slug"],
+      "patterns": ["https://:stack.grafana.net/d/:uid/:slug{/}?"],
       "label": "{slug}",
       "examples": [
         { "url": "https://acme.grafana.net/d/000000054/node-exporter-full", "label": "node-exporter-full" },
+        { "url": "https://acme.grafana.net/d/000000054/node-exporter-full/", "label": "node-exporter-full" },
         { "url": "https://acme.grafana.net/d/a1B2c3D4/node-exporter-full?orgId=1&from=now-6h&to=now", "label": "node-exporter-full" }
       ]
     },
     {
       "type": "dashboard",
-      "patterns": ["https://:stack.grafana.net/d/:uid"],
+      "patterns": ["https://:stack.grafana.net/d/:uid{/}?"],
       "examples": [{ "url": "https://acme.grafana.net/d/a1B2c3D4" }]
     }
   ],

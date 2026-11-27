@@ -8,8 +8,8 @@
     {
       "type": "dashboard",
       "patterns": [
-        "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name",
-        "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name"
+        "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name{/}?",
+        "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name{/}?"
       ],
       "label": "{name}",
       "examples": [

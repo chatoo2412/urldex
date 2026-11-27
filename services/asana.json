@@ -10,27 +10,28 @@
       "patterns": [
         "https://app.asana.com/1/:workspace([0-9]+)/project/:project([0-9]+)/task/:task([0-9]+){/*}?",
         "https://app.asana.com/1/:workspace([0-9]+)/task/:task([0-9]+){/*}?",
-        "https://app.asana.com/0/:project([0-9]+)/:task([0-9]+){/f}?"
+        "https://app.asana.com/0/0/:task([0-9]+){/f}?{/}?"
       ],
       "examples": [
         { "url": "https://app.asana.com/1/9876543/project/1200000000000001/task/1200000000000002" },
         { "url": "https://app.asana.com/1/9876543/project/1200000000000001/task/1200000000000002/comment/1200000000000003" },
         { "url": "https://app.asana.com/1/9876543/task/1200000000000002?focus=true" },
-        { "url": "https://app.asana.com/0/1200000000000001/1200000000000002" },
         { "url": "https://app.asana.com/0/0/1200000000000002/f" }
       ]
     },
     {
       "type": "project",
-      "patterns": ["https://app.asana.com/1/:workspace([0-9]+)/project/:project([0-9]+){/*}?"],
+      "patterns": ["https://app.asana.com/1/:workspace([0-9]+)/project/:project([0-9]+){/}?"],
       "examples": [
         { "url": "https://app.asana.com/1/9876543/project/1200000000000001" },
-        { "url": "https://app.asana.com/1/9876543/project/1200000000000001/list/1200000000000004" }
+        { "url": "https://app.asana.com/1/9876543/project/1200000000000001/" }
       ]
     }
   ],
   "examples": [
     { "url": "https://app.asana.com/0/home/9876543" },
+    { "url": "https://app.asana.com/0/1200000000000001/1200000000000002" },
+    { "url": "https://app.asana.com/1/9876543/project/1200000000000001/list/1200000000000004" },
     { "url": "https://app.asana.com/0/1200000000000001/list" },
     { "url": "https://app.asana.com/1/9876543/home" }
   ],

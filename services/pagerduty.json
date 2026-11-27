@@ -12,15 +12,19 @@
   "types": [
     {
       "type": "incident",
-      "patterns": ["https://:account.pagerduty.com/incidents/:id([A-Z0-9]+){/*}?"],
+      "patterns": ["https://:account.pagerduty.com/incidents/:id([A-Z0-9]+){/}?"],
       "examples": [
         { "url": "https://acme.pagerduty.com/incidents/PBAZLIU" },
         { "url": "https://acme.pagerduty.com/incidents/Q1869ITH09X2CV" },
-        { "url": "https://acme.pagerduty.com/incidents/P6X6LJU/log_entries/Q1869ITH09X2CV" }
+        { "url": "https://acme.pagerduty.com/incidents/P6X6LJU/" }
       ]
     }
   ],
-  "examples": [{ "url": "https://acme.pagerduty.com/incidents" }, { "url": "https://acme.pagerduty.com/service-directory/PABC123" }],
+  "examples": [
+    { "url": "https://acme.pagerduty.com/incidents" },
+    { "url": "https://acme.pagerduty.com/incidents/P6X6LJU/log_entries/Q1869ITH09X2CV" },
+    { "url": "https://acme.pagerduty.com/service-directory/PABC123" }
+  ],
   "nonExamples": [
     "https://support.pagerduty.com/main/docs/incidents",
     "https://status.pagerduty.com",

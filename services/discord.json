@@ -8,17 +8,18 @@
     {
       "type": "message",
       "patterns": [
-        "https://discord.com/channels/:guild([0-9]+)/:channel([0-9]+)/:message([0-9]+)",
-        "https://discord.com/channels/@me/:channel([0-9]+)/:message([0-9]+)"
+        "https://discord.com/channels/:guild([0-9]+)/:channel([0-9]+)/:message([0-9]+){/}?",
+        "https://discord.com/channels/@me/:channel([0-9]+)/:message([0-9]+){/}?"
       ],
       "examples": [
         { "url": "https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890" },
+        { "url": "https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890/" },
         { "url": "https://discord.com/channels/@me/234567890123456789/345678901234567890" }
       ]
     },
     {
       "type": "channel",
-      "patterns": ["https://discord.com/channels/:guild([0-9]+)/:channel([0-9]+)", "https://discord.com/channels/@me/:channel([0-9]+)"],
+      "patterns": ["https://discord.com/channels/:guild([0-9]+)/:channel([0-9]+){/}?", "https://discord.com/channels/@me/:channel([0-9]+){/}?"],
       "examples": [
         { "url": "https://discord.com/channels/123456789012345678/234567890123456789" },
         { "url": "https://discord.com/channels/@me/234567890123456789" }

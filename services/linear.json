@@ -16,15 +16,19 @@
     },
     {
       "type": "project",
-      "patterns": ["https://linear.app/:workspace/project/:slug{/*}?"],
+      "patterns": [
+        "https://linear.app/:workspace/project/:slug{/}?",
+        "https://linear.app/:workspace/project/:slug/overview{/}?"
+      ],
       "examples": [
         { "url": "https://linear.app/acme/project/mobile-onboarding-6e8e0f8f0f1d" },
+        { "url": "https://linear.app/acme/project/mobile-onboarding-6e8e0f8f0f1d/" },
         { "url": "https://linear.app/acme/project/mobile-onboarding-6e8e0f8f0f1d/overview" }
       ]
     },
     {
       "type": "document",
-      "patterns": ["https://linear.app/:workspace/document/:slug"],
+      "patterns": ["https://linear.app/:workspace/document/:slug{/}?"],
       "examples": [{ "url": "https://linear.app/acme/document/rfc-permission-gateway-38359beef67c" }]
     }
   ],

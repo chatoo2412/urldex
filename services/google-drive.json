@@ -7,9 +7,10 @@
   "types": [
     {
       "type": "folder",
-      "patterns": ["https://drive.google.com/drive/folders/:id", "https://drive.google.com/drive/u/:user([0-9]+)/folders/:id"],
+      "patterns": ["https://drive.google.com/drive/folders/:id{/}?", "https://drive.google.com/drive/u/:user([0-9]+)/folders/:id{/}?"],
       "examples": [
         { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345" },
+        { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/" },
         { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345?usp=sharing" },
         { "url": "https://drive.google.com/drive/u/1/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345" }
       ]

@@ -16,8 +16,8 @@
     },
     {
       "type": "whiteboard",
-      "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+)"],
-      "examples": [{ "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo" }]
+      "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+){/}?"],
+      "examples": [{ "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo" }, { "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo/" }]
     }
   ],
   "nonExamples": ["https://www.figma.com/figjam/", "https://help.figma.com/hc/en-us/categories/1500002404141-FigJam"]
