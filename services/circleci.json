@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "circleci",
+  "name": "CircleCI",
+  "homepage": "https://app.circleci.com",
+  "patterns": ["https://app.circleci.com/*"],
+  "types": [
+    {
+      "type": "workflow-run",
+      "patterns": ["https://app.circleci.com/pipelines/:vcs/:org/:project/:number([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://app.circleci.com/pipelines/github/cypress-io/cypress-example-kitchensink/2212" },
+        { "url": "https://app.circleci.com/pipelines/github/cypress-io/cypress-example-kitchensink/2212/" },
+        {
+          "url": "https://app.circleci.com/pipelines/github/cypress-io/cypress-example-kitchensink/2212/workflows/cec3a2d5-ed77-4031-af82-b32a95a31747/jobs/15280"
+        },
+        { "url": "https://app.circleci.com/pipelines/gh/acme/web/123/workflows/cec3a2d5-ed77-4031-af82-b32a95a31747" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.circleci.com/pipelines/github/acme/web" },
+    { "url": "https://app.circleci.com/pipelines/github/acme/web/jobs" }
+  ],
+  "nonExamples": ["https://circleci.com/docs/", "https://status.circleci.com", "https://circleci.com/pricing/"]
+}

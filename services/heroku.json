@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "heroku",
+  "name": "Heroku",
+  "homepage": "https://dashboard.heroku.com",
+  "patterns": ["https://dashboard.heroku.com/*"],
+  "types": [],
+  "examples": [{ "url": "https://dashboard.heroku.com/apps" }, { "url": "https://dashboard.heroku.com/apps/acme-web/activity" }],
+  "nonExamples": [
+    "https://devcenter.heroku.com/",
+    "https://status.heroku.com",
+    "https://www.heroku.com/pricing",
+    "https://acme-web.herokuapp.com/"
+  ]
+}

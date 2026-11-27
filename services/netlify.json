@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "netlify",
+  "name": "Netlify",
+  "homepage": "https://app.netlify.com",
+  "patterns": ["https://app.netlify.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://app.netlify.com/" },
+    { "url": "https://app.netlify.com/sites/amazing-site-name/deploys/5f05a1c3b760ea3cc4b3fcd3" },
+    { "url": "https://app.netlify.com/sites/amazing-site-name/deploys/5f05a1c3b760ea3cc4b3fcd3#L5-L10" }
+  ],
+  "nonExamples": [
+    "https://docs.netlify.com/",
+    "https://www.netlifystatus.com",
+    "https://www.netlify.com/pricing/",
+    "https://amazing-site-name.netlify.app/"
+  ]
+}
