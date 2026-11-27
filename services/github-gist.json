@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "github-gist",
+  "name": "GitHub Gist",
+  "homepage": "https://gist.github.com",
+  "patterns": ["https://gist.github.com/*"],
+  "types": [
+    {
+      "type": "snippet",
+      "patterns": ["https://gist.github.com/:user/:id([0-9a-f]+){/*}?"],
+      "examples": [
+        { "url": "https://gist.github.com/octocat/6cad326836d38bd3a7ae" },
+        { "url": "https://gist.github.com/octocat/6cad326836d38bd3a7ae/revisions" },
+        { "url": "https://gist.github.com/octocat/6cad326836d38bd3a7ae?permalink_comment_id=4098138#gistcomment-4098138" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://gist.github.com/" },
+    { "url": "https://gist.github.com/discover" },
+    { "url": "https://gist.github.com/octocat" },
+    { "url": "https://gist.github.com/octocat/starred" },
+    { "url": "https://gist.github.com/octocat/6cad326836d38bd3a7ae.js" }
+  ],
+  "nonExamples": [
+    "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists",
+    "https://www.githubstatus.com"
+  ]
+}

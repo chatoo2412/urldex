@@ -1,0 +1,63 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "azure-devops",
+  "name": "Azure DevOps",
+  "homepage": "https://dev.azure.com",
+  "patterns": ["https://dev.azure.com/*"],
+  "types": [
+    {
+      "type": "pull-request",
+      "patterns": ["https://dev.azure.com/:org/:project/_git/:repo/pullrequest/:number([0-9]+){/}?"],
+      "label": "{project}/{repo}!{number}",
+      "examples": [
+        { "url": "https://dev.azure.com/acme/web/_git/web/pullrequest/42", "label": "web/web!42" },
+        { "url": "https://dev.azure.com/acme/web/_git/api/pullrequest/42/", "label": "web/api!42" },
+        { "url": "https://dev.azure.com/acme/web/_git/api/pullrequest/42?_a=files", "label": "web/api!42" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://dev.azure.com/:org/:project/_workitems/edit/:id([0-9]+){/}?"],
+      "label": "{project}#{id}",
+      "examples": [
+        { "url": "https://dev.azure.com/acme/web/_workitems/edit/1234", "label": "web#1234" },
+        { "url": "https://dev.azure.com/acme/web/_workitems/edit/1234/", "label": "web#1234" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://dev.azure.com/:org/:project/_git/:repo/commit/:sha([0-9a-f]+){/}?"],
+      "label": "{project}/{repo}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://dev.azure.com/fabrikam/SomeGitProject/_git/SampleRepository/commit/9991b4f66def4c0a9ad8f9f27043ece7eddcf1c7",
+          "label": "SomeGitProject/SampleRepository@9991b4f"
+        }
+      ]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://dev.azure.com/:org/:project/_build/results{/}?"],
+      "search": { "id": "buildId" },
+      "examples": [
+        { "url": "https://dev.azure.com/acme/web/_build/results?buildId=5678" },
+        { "url": "https://dev.azure.com/acme/web/_build/results?buildId=5678&view=logs" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://dev.azure.com/acme" },
+    { "url": "https://dev.azure.com/acme/web" },
+    { "url": "https://dev.azure.com/acme/web/_git/web" },
+    { "url": "https://dev.azure.com/acme/web/_git/web/pullrequests" },
+    { "url": "https://dev.azure.com/acme/_git/web/pullrequest/42" },
+    { "url": "https://dev.azure.com/acme/web/_workitems" },
+    { "url": "https://dev.azure.com/acme/web/_build/results" },
+    { "url": "https://dev.azure.com/acme/web/_build/results?buildId=" }
+  ],
+  "nonExamples": [
+    "https://learn.microsoft.com/en-us/azure/devops/",
+    "https://status.dev.azure.com",
+    "https://azure.microsoft.com/en-us/products/devops"
+  ]
+}

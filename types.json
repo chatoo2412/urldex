@@ -68,5 +68,8 @@
   },
   "conversation": {
     "name": "Conversation"
+  },
+  "snippet": {
+    "name": "Snippet"
   }
 }

@@ -1,0 +1,62 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "codeberg",
+  "name": "Codeberg",
+  "homepage": "https://codeberg.org",
+  "patterns": ["https://codeberg.org/*"],
+  "types": [
+    {
+      "type": "pull-request",
+      "patterns": ["https://codeberg.org/:owner/:repo/pulls/:number([0-9]+){/*}?"],
+      "label": "{owner}/{repo}#{number}",
+      "examples": [
+        { "url": "https://codeberg.org/forgejo/forgejo/pulls/42", "label": "forgejo/forgejo#42" },
+        { "url": "https://codeberg.org/forgejo/forgejo/pulls/42/files", "label": "forgejo/forgejo#42" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://codeberg.org/:owner/:repo/issues/:number([0-9]+){/}?"],
+      "label": "{owner}/{repo}#{number}",
+      "examples": [
+        { "url": "https://codeberg.org/forgejo/forgejo/issues/1", "label": "forgejo/forgejo#1" },
+        { "url": "https://codeberg.org/forgejo/forgejo/issues/1/", "label": "forgejo/forgejo#1" },
+        { "url": "https://codeberg.org/forgejo/forgejo/issues/1#issuecomment-123", "label": "forgejo/forgejo#1" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://codeberg.org/:owner/:repo/commit/:sha([0-9a-f]+){/}?"],
+      "label": "{owner}/{repo}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://codeberg.org/forgejo/forgejo/commit/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8",
+          "label": "forgejo/forgejo@c91e288"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "patterns": ["https://codeberg.org/:owner/:repo/releases/tag/:tag{/}?"],
+      "label": "{owner}/{repo}@{tag}",
+      "examples": [{ "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v1.21.0", "label": "forgejo/forgejo@v1.21.0" }]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://codeberg.org/:owner/:repo/actions/runs/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://codeberg.org/forgejo/forgejo/actions/runs/1" },
+        { "url": "https://codeberg.org/forgejo/forgejo/actions/runs/1/jobs/0/attempt/1" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://codeberg.org/forgejo/forgejo" },
+    { "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/README.md" },
+    { "url": "https://codeberg.org/forgejo/forgejo/issues/new" },
+    { "url": "https://codeberg.org/forgejo/forgejo/pulls" },
+    { "url": "https://codeberg.org/forgejo/forgejo/releases" },
+    { "url": "https://codeberg.org/explore/repos" }
+  ],
+  "nonExamples": ["https://docs.codeberg.org/", "https://status.codeberg.eu", "https://blog.codeberg.org/"]
+}

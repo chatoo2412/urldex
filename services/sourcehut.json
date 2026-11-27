@@ -1,0 +1,69 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "sourcehut",
+  "name": "sourcehut",
+  "homepage": "https://sr.ht",
+  "patterns": [
+    "https://sr.ht/~*",
+    "https://git.sr.ht/*",
+    "https://hg.sr.ht/*",
+    "https://todo.sr.ht/*",
+    "https://lists.sr.ht/*",
+    "https://builds.sr.ht/*",
+    "https://paste.sr.ht/*",
+    "https://meta.sr.ht/*"
+  ],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://todo.sr.ht/~:user/:tracker/:number([0-9]+){/}?"],
+      "label": "~{user}/{tracker}#{number}",
+      "examples": [
+        { "url": "https://todo.sr.ht/~sircmpwn/todo.sr.ht/248", "label": "~sircmpwn/todo.sr.ht#248" },
+        { "url": "https://todo.sr.ht/~sircmpwn/todo.sr.ht/248/", "label": "~sircmpwn/todo.sr.ht#248" }
+      ]
+    },
+    {
+      "type": "commit",
+      "patterns": ["https://git.sr.ht/~:user/:repo/commit/:sha([0-9a-f]+){/}?"],
+      "label": "~{user}/{repo}@{sha:7}",
+      "examples": [
+        {
+          "url": "https://git.sr.ht/~sircmpwn/git.sr.ht/commit/eb6daa29f0a20325f10cccad1625dc2e29d39da0",
+          "label": "~sircmpwn/git.sr.ht@eb6daa2"
+        }
+      ]
+    },
+    {
+      "type": "pull-request",
+      "patterns": ["https://lists.sr.ht/~:user/:list/patches/:number([0-9]+){/}?"],
+      "examples": [
+        { "url": "https://lists.sr.ht/~sircmpwn/sr.ht-dev/patches/11953" },
+        { "url": "https://lists.sr.ht/~sircmpwn/sr.ht-dev/patches/11953/" }
+      ]
+    },
+    {
+      "type": "workflow-run",
+      "patterns": ["https://builds.sr.ht/~:user/job/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://builds.sr.ht/~sircmpwn/job/81809" }]
+    },
+    {
+      "type": "snippet",
+      "patterns": ["https://paste.sr.ht/~:user/:id([0-9a-f]{40}){/}?"],
+      "examples": [{ "url": "https://paste.sr.ht/~sircmpwn/c862c63089a501348df24e697198fdf1b491164c" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://sr.ht/~sircmpwn/sourcehut/" },
+    { "url": "https://git.sr.ht/~sircmpwn/git.sr.ht" },
+    { "url": "https://git.sr.ht/~sircmpwn/git.sr.ht/tree/master/item/README.md" },
+    { "url": "https://todo.sr.ht/~sircmpwn/todo.sr.ht/labels" },
+    { "url": "https://todo.sr.ht/tracker/create" },
+    { "url": "https://lists.sr.ht/~sircmpwn/sr.ht-dev/patches" },
+    { "url": "https://builds.sr.ht/~sircmpwn/builds.sr.ht" },
+    { "url": "https://builds.sr.ht/submit" },
+    { "url": "https://paste.sr.ht/~sircmpwn/" },
+    { "url": "https://paste.sr.ht/blob/5eb8b59fb97d86a7ee25f479258493e06b6c0524" }
+  ],
+  "nonExamples": ["https://sr.ht/", "https://sourcehut.org/", "https://man.sr.ht/git.sr.ht/", "https://status.sr.ht"]
+}

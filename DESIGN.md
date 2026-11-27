@@ -136,6 +136,7 @@ The first vocabulary:
 | | `release` | Releases, tags |
 | | `workflow-run` | GitHub Actions runs, GitLab pipelines |
 | | `discussion` | GitHub Discussions |
+| | `snippet` | GitHub Gists, sourcehut pastes |
 | Work tracking | `issue` | GitHub, GitLab, Linear, Jira issues; Asana tasks; Trello cards |
 | | `project` | Linear, Jira, GitHub projects |
 | Documents | `document` | Notion pages (databases included, since Notion URLs do not tell them apart), Google Docs, Confluence pages |
