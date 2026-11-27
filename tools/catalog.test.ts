@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, test } from 'node:test'
 import { loadCatalog } from './catalog.ts'
 import { templateNames } from './label.ts'
-import { groupNames, match, requiredGroupNames } from './match.ts'
+import { groupNames, isPortableRegexpGroup, match, regexpGroups, requiredGroupNames } from './match.ts'
 import type { Service } from './match.ts'
 
 const catalog = loadCatalog(fileURLToPath(new URL('../', import.meta.url)))
@@ -18,14 +18,6 @@ function allPatterns(service: Service): string[] {
 
 function matchesAny(patterns: readonly string[], url: string): boolean {
   return patterns.some((it) => new URLPattern(it).test(url))
-}
-
-function hasRegexpGroup(pattern: string): boolean {
-  for (let i = 0; i < pattern.length; i++) {
-    if (pattern[i] === '\\') i++
-    else if (pattern[i] === '(') return true
-  }
-  return false
 }
 
 function labelNameProblems(services: readonly Service[]): string[] {
@@ -64,11 +56,13 @@ describe('catalog', () => {
     assert.deepStrictEqual(problems, [])
   })
 
-  test('no pattern uses a regexp group', () => {
+  test('every regexp group is one ASCII character class with `+`', () => {
     const problems: string[] = []
     for (const service of catalog.services) {
       for (const pattern of allPatterns(service)) {
-        if (hasRegexpGroup(pattern)) problems.push(`${file(service)}: ${pattern}`)
+        for (const body of regexpGroups(pattern)) {
+          if (!isPortableRegexpGroup(body)) problems.push(`${file(service)}: ${pattern}: (${body})`)
+        }
       }
     }
     assert.deepStrictEqual(problems, [])

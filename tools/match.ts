@@ -48,6 +48,41 @@ function isOptional(modifier: string | undefined): boolean {
   return modifier === '?' || modifier === '*'
 }
 
+/** Index of the `)` that closes the regexp group opened at `start`, or the pattern length when none does. */
+function regexpGroupEnd(pattern: string, start: number): number {
+  let depth = 0
+  let inClass = false
+  for (let i = start; i < pattern.length; i++) {
+    const char = pattern[i]
+    if (char === '\\') i++
+    else if (inClass) inClass = char !== ']'
+    else if (char === '[') inClass = true
+    else if (char === '(') depth++
+    else if (char === ')' && --depth === 0) return i
+  }
+  return pattern.length
+}
+
+/** Bodies of the pattern's regexp groups, named (`:n(…)`) or not (`(…)`). */
+export function regexpGroups(pattern: string): string[] {
+  const bodies: string[] = []
+  for (let i = 0; i < pattern.length; i++) {
+    if (pattern[i] === '\\') {
+      i++
+    } else if (pattern[i] === '(') {
+      const end = regexpGroupEnd(pattern, i)
+      bodies.push(pattern.slice(i + 1, end))
+      i = end
+    }
+  }
+  return bodies
+}
+
+/** One ASCII character class, not negated and without escapes, and `+`: such a class means the same in every regex dialect. */
+export function isPortableRegexpGroup(body: string): boolean {
+  return /^\[[\x20-\x5A\x5E-\x7E]+\]\+$/.test(body) && !body.startsWith('[^')
+}
+
 /** Group names every match fills: neither the group nor its `{…}` block is followed by `?` or `*`. */
 export function requiredGroupNames(pattern: string): string[] {
   const names: string[] = []
@@ -56,6 +91,8 @@ export function requiredGroupNames(pattern: string): string[] {
     const char = pattern[i]
     if (char === '\\') {
       i++
+    } else if (char === '(') {
+      i = regexpGroupEnd(pattern, i)
     } else if (char === '{') {
       block = []
     } else if (char === '}') {
@@ -66,6 +103,7 @@ export function requiredGroupNames(pattern: string): string[] {
       const found = groupName.exec(pattern)
       if (found === null) continue
       i += found[0].length - 1
+      if (pattern[i + 1] === '(') i = regexpGroupEnd(pattern, i + 1)
       if (!isOptional(pattern[i + 1])) (block ?? names).push(found[1]!)
     }
   }

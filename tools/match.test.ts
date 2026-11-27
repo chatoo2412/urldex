@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { groupNames, match, requiredGroupNames } from './match.ts'
+import { groupNames, isPortableRegexpGroup, match, regexpGroups, requiredGroupNames } from './match.ts'
 import type { Service } from './match.ts'
 
 const services: Service[] = [
@@ -220,5 +220,29 @@ describe('requiredGroupNames', () => {
 
   test('keeps groups inside a block without a modifier or with `+`', () => {
     assert.deepEqual(requiredGroupNames('https://x.test/o{/:k}{/:n}+'), ['k', 'n'])
+  })
+
+  test('reads the modifier after a regexp group', () => {
+    assert.deepEqual(requiredGroupNames('https://x.test/o/:k([0-9]+)/:opt([0-9]+)?'), ['k'])
+  })
+})
+
+describe('regexpGroups', () => {
+  test('lists the bodies of named and unnamed regexp groups', () => {
+    assert.deepEqual(regexpGroups('https://x.test/:n([0-9]+)/(a|b)/:s([()]+)'), ['[0-9]+', 'a|b', '[()]+'])
+  })
+})
+
+describe('isPortableRegexpGroup', () => {
+  test('accepts one ASCII character class with `+`', () => {
+    assert.equal(isPortableRegexpGroup('[0-9]+'), true)
+    assert.equal(isPortableRegexpGroup('[0-9a-f]+'), true)
+    assert.equal(isPortableRegexpGroup('[A-Za-z0-9_.-]+'), true)
+  })
+
+  test('rejects anything else', () => {
+    for (const body of ['\\d+', '[0-9]*', 'a|b', '[0-9]+x', '.+', '[^/]+', '[가-힣]+']) {
+      assert.equal(isPortableRegexpGroup(body), false, body)
+    }
   })
 })
