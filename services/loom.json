@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "loom",
+  "name": "Loom",
+  "homepage": "https://www.loom.com",
+  "patterns": ["https://www.loom.com/*"],
+  "types": [
+    {
+      "type": "video",
+      "patterns": ["https://www.loom.com/share/:id", "https://www.loom.com/embed/:id"],
+      "examples": [
+        { "url": "https://www.loom.com/share/4c0c4d7396a543b8a55d67bcf5c0f41c" },
+        { "url": "https://www.loom.com/share/My-Demo-Video-4c0c4d7396a543b8a55d67bcf5c0f41c?sid=0a1b2c3d" },
+        { "url": "https://www.loom.com/embed/4c0c4d7396a543b8a55d67bcf5c0f41c" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.loom.com/share/folder/4c0c4d7396a543b8a55d67bcf5c0f41c" },
+    { "url": "https://www.loom.com/looms/videos" },
+    { "url": "https://www.loom.com/pricing" }
+  ],
+  "nonExamples": ["https://support.loom.com/hc/en-us", "https://status.loom.com"]
+}
