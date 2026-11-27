@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "linear",
+  "name": "Linear",
+  "homepage": "https://linear.app",
+  "patterns": ["https://linear.app/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://linear.app/:workspace/issue/:team([A-Z0-9]+)-:number([0-9]+){/*}?"],
+      "label": "{team}-{number}",
+      "examples": [
+        { "url": "https://linear.app/acme/issue/ENG-123", "label": "ENG-123" },
+        { "url": "https://linear.app/acme/issue/ENG-123/fix-login-redirect", "label": "ENG-123" }
+      ]
+    },
+    {
+      "type": "project",
+      "patterns": ["https://linear.app/:workspace/project/:slug{/*}?"],
+      "examples": [
+        { "url": "https://linear.app/acme/project/mobile-onboarding-6e8e0f8f0f1d" },
+        { "url": "https://linear.app/acme/project/mobile-onboarding-6e8e0f8f0f1d/overview" }
+      ]
+    },
+    {
+      "type": "document",
+      "patterns": ["https://linear.app/:workspace/document/:slug"],
+      "examples": [{ "url": "https://linear.app/acme/document/rfc-permission-gateway-38359beef67c" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://linear.app/acme/team/ENG/active" },
+    { "url": "https://linear.app/acme/projects/all" },
+    { "url": "https://linear.app/pricing" },
+    { "url": "https://linear.app/docs/creating-issues" }
+  ],
+  "nonExamples": ["https://linearstatus.com"]
+}

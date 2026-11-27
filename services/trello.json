@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "trello",
+  "name": "Trello",
+  "homepage": "https://trello.com",
+  "patterns": ["https://trello.com/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)/:slug"],
+      "label": "{slug}",
+      "examples": [
+        { "url": "https://trello.com/c/nqPiDKmw/9-grand-canyon-national-park", "label": "9-grand-canyon-national-park" },
+        {
+          "url": "https://trello.com/c/nqPiDKmw/9-grand-canyon-national-park#comment-5e0a0000000000000000000a",
+          "label": "9-grand-canyon-national-park"
+        }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)"],
+      "examples": [{ "url": "https://trello.com/c/nqPiDKmw" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://trello.com/b/nC8QJJoZ/trello-development-roadmap" },
+    { "url": "https://trello.com/home" },
+    { "url": "https://trello.com/pricing" }
+  ],
+  "nonExamples": ["https://support.atlassian.com/trello/", "https://trello.status.atlassian.com"]
+}
