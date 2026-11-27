@@ -1,0 +1,72 @@
+{
+  "$schema": "./schemas/types.schema.json",
+  "pull-request": {
+    "name": "Pull request"
+  },
+  "commit": {
+    "name": "Commit"
+  },
+  "source-file": {
+    "name": "Source file"
+  },
+  "release": {
+    "name": "Release"
+  },
+  "workflow-run": {
+    "name": "Workflow run"
+  },
+  "discussion": {
+    "name": "Discussion"
+  },
+  "issue": {
+    "name": "Issue"
+  },
+  "project": {
+    "name": "Project"
+  },
+  "document": {
+    "name": "Document"
+  },
+  "spreadsheet": {
+    "name": "Spreadsheet"
+  },
+  "presentation": {
+    "name": "Presentation"
+  },
+  "folder": {
+    "name": "Folder"
+  },
+  "file": {
+    "name": "File"
+  },
+  "design": {
+    "name": "Design"
+  },
+  "whiteboard": {
+    "name": "Whiteboard"
+  },
+  "prototype": {
+    "name": "Prototype"
+  },
+  "message": {
+    "name": "Message"
+  },
+  "channel": {
+    "name": "Channel"
+  },
+  "video": {
+    "name": "Video"
+  },
+  "error": {
+    "name": "Error"
+  },
+  "dashboard": {
+    "name": "Dashboard"
+  },
+  "incident": {
+    "name": "Incident"
+  },
+  "conversation": {
+    "name": "Conversation"
+  }
+}

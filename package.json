@@ -1,0 +1,26 @@
+{
+  "name": "urldex",
+  "version": "0.0.0",
+  "description": "Maps a URL to a service, a type, and a label, as data.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "urldex.json",
+    "types.json",
+    "schemas/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chatoo2412/urldex.git"
+  },
+  "scripts": {
+    "test": "node --test tools/",
+    "build": "node tools/build.ts"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}
