@@ -225,6 +225,10 @@ describe('requiredGroupNames', () => {
   test('reads the modifier after a regexp group', () => {
     assert.deepEqual(requiredGroupNames('https://x.test/o/:k([0-9]+)/:opt([0-9]+)?'), ['k'])
   })
+
+  test('reads the modifier after a regexp group with a fixed count', () => {
+    assert.deepEqual(requiredGroupNames('https://x.test/o/:k([0-9]{4})/:opt([0-9]{2})?'), ['k'])
+  })
 })
 
 describe('regexpGroups', () => {
@@ -240,8 +244,13 @@ describe('isPortableRegexpGroup', () => {
     assert.equal(isPortableRegexpGroup('[A-Za-z0-9_.-]+'), true)
   })
 
+  test('accepts one ASCII character class with a fixed count', () => {
+    assert.equal(isPortableRegexpGroup('[0-9a-f]{32}'), true)
+    assert.equal(isPortableRegexpGroup('[A-Z]{1}'), true)
+  })
+
   test('rejects anything else', () => {
-    for (const body of ['\\d+', '[0-9]*', 'a|b', '[0-9]+x', '.+', '[^/]+', '[가-힣]+']) {
+    for (const body of ['\\d+', '[0-9]*', '[0-9]?', '[0-9]{0}', '[0-9]{2,}', '[0-9]{2,4}', '[0-9]{}', '[0-9]{32}+', 'a|b', '[0-9]+x', '.+', '[^/]+', '[가-힣]+']) {
       assert.equal(isPortableRegexpGroup(body), false, body)
     }
   })

@@ -78,9 +78,9 @@ export function regexpGroups(pattern: string): string[] {
   return bodies
 }
 
-/** One ASCII character class, not negated and without escapes, and `+`: such a class means the same in every regex dialect. */
+/** One ASCII character class, not negated and without escapes, followed by `+` or a fixed count `{N}`: such a group means the same in every regex dialect. */
 export function isPortableRegexpGroup(body: string): boolean {
-  return /^\[[\x20-\x5A\x5E-\x7E]+\]\+$/.test(body) && !body.startsWith('[^')
+  return /^\[[\x20-\x5A\x5E-\x7E]+\](?:\+|\{[1-9][0-9]*\})$/.test(body) && !body.startsWith('[^')
 }
 
 /** Group names every match fills: neither the group nor its `{…}` block is followed by `?` or `*`. */
