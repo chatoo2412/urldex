@@ -177,7 +177,7 @@ https://docs.github.com/en/actions    → no result
 
 Rules for patterns, checked in CI where they can be:
 
-- A regexp group holds one ASCII character class and `+`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`. Decision: the person approved on 2026-11-27 using URLPattern's regexp groups this far, so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
+- A regexp group holds one ASCII character class and `+`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`. A negated class (`[^/]`) and an escape inside the class are not ASCII classes and are rejected. Decision: the person approved on 2026-11-27 using URLPattern's regexp groups this far, so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
 - Every URL a type pattern matches is of that type. A pattern whose path is groups only is allowed only where the service serves nothing else at those paths (`https://youtu.be/:id`), and its `nonExamples` show the reserved paths it does not reach.
 - Type patterns lie inside their service's `patterns`: every type example also matches the service.
 - Patterns name the scheme and host explicitly. Hosts with a tenant part use a named group: `https://:site.atlassian.net/browse/:key`.
