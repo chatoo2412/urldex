@@ -177,7 +177,7 @@ https://docs.github.com/en/actions    → no result
 
 Rules for patterns, checked in CI where they can be:
 
-- No regexp groups.
+- A regexp group holds one ASCII character class and `+`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`. Decision: the person approved on 2026-11-27 using URLPattern's regexp groups this far, so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
 - Every URL a type pattern matches is of that type. A pattern whose path is groups only is allowed only where the service serves nothing else at those paths (`https://youtu.be/:id`), and its `nonExamples` show the reserved paths it does not reach.
 - Type patterns lie inside their service's `patterns`: every type example also matches the service.
 - Patterns name the scheme and host explicitly. Hosts with a tenant part use a named group: `https://:site.atlassian.net/browse/:key`.
@@ -228,7 +228,7 @@ CI runs on every pull request:
 - Each type example gives exactly its service, type, and label, or no label where it lists none.
 - Each service example gives its service and no type; each non-example gives no result.
 - No example of one service matches another service.
-- No pattern uses a regexp group; every label name exists in its patterns.
+- Every regexp group is one ASCII character class with `+`; every label name is a required group of its patterns.
 
 The check is written in one language. The examples are the conformance suite for any other implementation.
 
