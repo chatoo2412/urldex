@@ -205,7 +205,16 @@ SPEC.md              matching and label rules, for implementers
 tests/               the CI check, in one language
 ```
 
-Releases attach `url-types.json`, every service and the vocabulary in one file, versioned with SemVer:
+## Distribution
+
+Decision: two channels, chosen by the person on 2026-11-27.
+
+- **GitHub Releases.** Each tag attaches `url-types.json`, every service and the vocabulary in one file, and the schemas.
+- **npm, data only.** A package holding the same JSON and schemas, with no code, the way `mime-db` ships its data. JavaScript users get version ranges and update notices from their tools.
+
+Other languages get no package from this project; a wrapper for one is left to its users, as with the Public Suffix List. No other URL is documented as a place to fetch the data. Schema `$id` values are absolute URIs under the repository and are not promised to resolve.
+
+Both channels carry the same version, under SemVer:
 
 - Major: a type is removed or renamed; a service is split, merged, removed, or its `id` changes; the result shape changes.
 - Minor: a service, a type, or an optional field is added.
