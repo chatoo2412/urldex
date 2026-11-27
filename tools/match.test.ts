@@ -1,0 +1,161 @@
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import { groupNames, match } from './match.ts'
+import type { Service } from './match.ts'
+
+const services: Service[] = [
+  {
+    id: 'github',
+    name: 'GitHub',
+    homepage: 'https://github.com',
+    patterns: ['https://github.com/*'],
+    types: [
+      {
+        type: 'pull-request',
+        patterns: ['https://github.com/:owner/:repo/pull/:number{/*}?'],
+        label: '{owner}/{repo}#{number}',
+        examples: [{ url: 'https://github.com/acme/web/pull/42' }],
+      },
+      {
+        type: 'source-file',
+        patterns: ['https://github.com/:owner/:repo/blob/:ref/:path+'],
+        label: '{path}',
+        examples: [{ url: 'https://github.com/acme/web/blob/main/a.ts' }],
+      },
+    ],
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    homepage: 'https://www.figma.com',
+    patterns: ['https://www.figma.com/*'],
+    types: [
+      {
+        type: 'design',
+        patterns: ['https://www.figma.com/design/:key/:title'],
+        search: { node: 'node-id' },
+        label: '{title}',
+        examples: [{ url: 'https://www.figma.com/design/K/My-File?node-id=1-2' }],
+      },
+    ],
+  },
+]
+
+describe('match', () => {
+  test('gives service, type, label, and groups', () => {
+    assert.deepStrictEqual(match('https://github.com/acme/web/pull/42', services), {
+      service: 'github',
+      type: 'pull-request',
+      label: 'acme/web#42',
+      groups: { owner: 'acme', repo: 'web', number: '42' },
+    })
+  })
+
+  test('ignores host case, trailing slash, query, and fragment', () => {
+    assert.deepStrictEqual(
+      match('https://GitHub.com/acme/web/pull/42/?x=1#y', services),
+      match('https://github.com/acme/web/pull/42', services),
+    )
+  })
+
+  test('deeper pages of the same object give the same result', () => {
+    assert.deepStrictEqual(
+      match('https://github.com/acme/web/pull/42/files', services)?.label,
+      'acme/web#42',
+    )
+  })
+
+  test('percent-encoded values reach the label decoded', () => {
+    assert.equal(match('https://github.com/acme/web/blob/main/a%20b.ts', services)?.label, 'a b.ts')
+  })
+
+  test('a malformed percent escape keeps the value as written', () => {
+    assert.equal(match('https://github.com/acme/web/blob/main/%E0%A4', services)?.label, '%E0%A4')
+  })
+
+  test('a service page without a type gives the service alone', () => {
+    assert.deepStrictEqual(match('https://github.com/acme/web/wiki', services), {
+      service: 'github',
+    })
+  })
+
+  test('a documentation host of the same name gives no result', () => {
+    assert.equal(match('https://docs.github.com/en', services), undefined)
+  })
+
+  test('input that is not an http(s) URL gives no result', () => {
+    assert.equal(match('not a url', services), undefined)
+    assert.equal(match('mailto:a@b.c', services), undefined)
+    assert.equal(match('file:///etc/hosts', services), undefined)
+  })
+
+  test('search values join the groups and the label', () => {
+    assert.deepStrictEqual(
+      match('https://www.figma.com/design/K/My-File?t=x&node-id=1-2', services),
+      {
+        service: 'figma',
+        type: 'design',
+        label: 'My-File',
+        groups: { key: 'K', title: 'My-File', node: '1-2' },
+      },
+    )
+  })
+
+  test('an empty search parameter does not match the type', () => {
+    assert.deepStrictEqual(match('https://www.figma.com/design/K/My-File?node-id=', services), {
+      service: 'figma',
+    })
+  })
+
+  test('a missing search parameter does not match the type', () => {
+    assert.deepStrictEqual(match('https://www.figma.com/design/K/My-File', services), {
+      service: 'figma',
+    })
+  })
+
+  test('a typed result without a label template has no label key', () => {
+    const bare: Service[] = [
+      {
+        id: 'x',
+        name: 'X',
+        homepage: 'https://x.test',
+        patterns: ['https://x.test/*'],
+        types: [{ type: 'item', patterns: ['https://x.test/i/:id'], examples: [{ url: 'https://x.test/i/1' }] }],
+      },
+    ]
+    assert.deepStrictEqual(match('https://x.test/i/1', bare), {
+      service: 'x',
+      type: 'item',
+      groups: { id: '1' },
+    })
+  })
+
+  test('reads group names from the host', () => {
+    const tenant: Service[] = [
+      {
+        id: 'atl',
+        name: 'Atl',
+        homepage: 'https://atlassian.com',
+        patterns: ['https://:site.atlassian.net/*'],
+        types: [
+          {
+            type: 'issue',
+            patterns: ['https://:site.atlassian.net/browse/:key'],
+            label: '{key}',
+            examples: [{ url: 'https://acme.atlassian.net/browse/A-1' }],
+          },
+        ],
+      },
+    ]
+    assert.deepStrictEqual(match('https://acme.atlassian.net/browse/A-1', tenant)?.groups, {
+      site: 'acme',
+      key: 'A-1',
+    })
+  })
+})
+
+describe('groupNames', () => {
+  test('lists named groups across the pattern', () => {
+    assert.deepEqual(groupNames('https://:site.atlassian.net/browse/:key{/*}?'), ['site', 'key'])
+  })
+})
