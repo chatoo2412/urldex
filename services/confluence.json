@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "confluence",
+  "name": "Confluence",
+  "homepage": "https://www.atlassian.com/software/confluence",
+  "patterns": ["https://:site.atlassian.net/wiki{/*}?"],
+  "types": [
+    {
+      "type": "document",
+      "patterns": ["https://:site.atlassian.net/wiki/spaces/:space/pages/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://acme.atlassian.net/wiki/spaces/ENG/pages/164430000" },
+        { "url": "https://acme.atlassian.net/wiki/spaces/ENG/pages/164430000/Release+Checklist" }
+      ]
+    },
+    {
+      "type": "whiteboard",
+      "patterns": ["https://:site.atlassian.net/wiki/spaces/:space/whiteboard/:id([0-9]+)"],
+      "examples": [{ "url": "https://acme.atlassian.net/wiki/spaces/ENG/whiteboard/164430001" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://acme.atlassian.net/wiki" },
+    { "url": "https://acme.atlassian.net/wiki/spaces/ENG/overview" },
+    { "url": "https://acme.atlassian.net/wiki/spaces/ENG/pages/edit-v2/164430000" },
+    { "url": "https://acme.atlassian.net/wiki/x/LgXNCQ" }
+  ],
+  "nonExamples": [
+    "https://support.atlassian.com/confluence-cloud/",
+    "https://confluence.status.atlassian.com",
+    "https://www.atlassian.com/software/confluence/pricing"
+  ]
+}

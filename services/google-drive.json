@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-drive",
+  "name": "Google Drive",
+  "homepage": "https://workspace.google.com/products/drive/",
+  "patterns": ["https://drive.google.com/*"],
+  "types": [
+    {
+      "type": "folder",
+      "patterns": ["https://drive.google.com/drive/folders/:id", "https://drive.google.com/drive/u/:user([0-9]+)/folders/:id"],
+      "examples": [
+        { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345" },
+        { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345?usp=sharing" },
+        { "url": "https://drive.google.com/drive/u/1/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345" }
+      ]
+    },
+    {
+      "type": "file",
+      "patterns": ["https://drive.google.com/file/d/:id{/*}?"],
+      "examples": [
+        { "url": "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view" },
+        { "url": "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://drive.google.com/drive/my-drive" },
+    { "url": "https://drive.google.com/drive/u/0/shared-with-me" },
+    { "url": "https://drive.google.com/open?id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345" }
+  ],
+  "nonExamples": ["https://support.google.com/drive", "https://workspace.google.com/products/drive/"]
+}

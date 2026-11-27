@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-docs",
+  "name": "Google Docs",
+  "homepage": "https://workspace.google.com/products/docs/",
+  "patterns": ["https://docs.google.com/document{/*}?"],
+  "types": [
+    {
+      "type": "document",
+      "patterns": [
+        "https://docs.google.com/document/d/e/:id{/*}?",
+        "https://docs.google.com/document/d/:id{/*}?",
+        "https://docs.google.com/document/u/:user([0-9]+)/d/:id{/*}?"
+      ],
+      "examples": [
+        { "url": "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit" },
+        { "url": "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit?usp=sharing" },
+        { "url": "https://docs.google.com/document/u/1/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit" },
+        { "url": "https://docs.google.com/document/d/e/2PACX-1vQAbCdEfGhIjKlMnOpQrStUvWxYz/pub" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://docs.google.com/document/u/0/" }, { "url": "https://docs.google.com/document/create" }],
+  "nonExamples": ["https://support.google.com/docs", "https://workspace.google.com/products/docs/"]
+}

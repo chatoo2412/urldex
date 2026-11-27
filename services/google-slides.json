@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-slides",
+  "name": "Google Slides",
+  "homepage": "https://workspace.google.com/products/slides/",
+  "patterns": ["https://docs.google.com/presentation{/*}?"],
+  "types": [
+    {
+      "type": "presentation",
+      "patterns": [
+        "https://docs.google.com/presentation/d/e/:id{/*}?",
+        "https://docs.google.com/presentation/d/:id{/*}?",
+        "https://docs.google.com/presentation/u/:user([0-9]+)/d/:id{/*}?"
+      ],
+      "examples": [
+        { "url": "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit" },
+        { "url": "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit?usp=sharing" },
+        { "url": "https://docs.google.com/presentation/u/1/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcd/edit" },
+        { "url": "https://docs.google.com/presentation/d/e/2PACX-1vQAbCdEfGhIjKlMnOpQrStUvWxYz/pub" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://docs.google.com/presentation/u/0/" }, { "url": "https://docs.google.com/presentation/create" }],
+  "nonExamples": ["https://support.google.com/slides", "https://workspace.google.com/products/slides/"]
+}
