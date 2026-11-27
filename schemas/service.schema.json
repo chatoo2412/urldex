@@ -15,6 +15,7 @@
     },
     "examples": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "properties": {
@@ -26,10 +27,11 @@
     },
     "nonExamples": {
       "type": "array",
+      "minItems": 1,
       "items": { "$ref": "#/$defs/url" }
     }
   },
-  "required": ["id", "name", "homepage", "patterns", "types", "examples", "nonExamples"],
+  "required": ["id", "name", "homepage", "patterns", "types"],
   "additionalProperties": false,
   "$defs": {
     "url": { "type": "string", "pattern": "^https?://" },

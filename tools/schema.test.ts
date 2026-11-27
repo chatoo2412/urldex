@@ -67,6 +67,12 @@ describe('schemas', () => {
     assert.ok(valid, JSON.stringify(validateService.errors, null, 2))
   })
 
+  test('a service without examples and nonExamples validates', () => {
+    const { examples, nonExamples, ...service } = validService()
+    const valid = validateService(service)
+    assert.ok(valid, JSON.stringify(validateService.errors, null, 2))
+  })
+
   test('the schema rejects an unknown property', () => {
     assert.equal(validateService({ ...validService(), colour: 'x' }), false)
   })
