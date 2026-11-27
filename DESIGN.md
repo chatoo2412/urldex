@@ -1,10 +1,10 @@
-# url-types design
+# urldex design
 
 ## Intent
 
 Given a URL, tell what it points to: the **service** (GitHub, Jira, Google Docs, …), the **type** of the thing at that URL (a pull request, an issue, a document, a message, …), and a short **label** a person can read in place of the URL (`acme/web#42`).
 
-Apps that show links to people need this: a chat client that draws link chips, a panel that groups the links an answer named, a note app that shows `ABC-123` instead of a Jira URL. Each of them writes its own table today, usually for GitHub and one or two trackers, and stops there. url-types is that table, written once, as data any language can read.
+Apps that show links to people need this: a chat client that draws link chips, a panel that groups the links an answer named, a note app that shows `ABC-123` instead of a Jira URL. Each of them writes its own table today, usually for GitHub and one or two trackers, and stops there. urldex is that table, written once, as data any language can read.
 
 The first consumer is the References panel of the `annotations` Claude Code mod, which groups the links in an answer by service and names a bare URL by its label.
 
@@ -209,7 +209,7 @@ tests/               the CI check, in one language
 
 Decision: two channels, chosen by the person on 2026-11-27.
 
-- **GitHub Releases.** Each tag attaches `url-types.json`, every service and the vocabulary in one file, and the schemas.
+- **GitHub Releases.** Each tag attaches `urldex.json`, every service and the vocabulary in one file, and the schemas.
 - **npm, data only.** A package holding the same JSON and schemas, with no code, the way `mime-db` ships its data. JavaScript users get version ranges and update notices from their tools.
 
 Other languages get no package from this project; a wrapper for one is left to its users, as with the Public Suffix List. No other URL is documented as a place to fetch the data. Schema `$id` values are absolute URIs under the repository and are not promised to resolve.
