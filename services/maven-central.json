@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "maven-central",
+  "name": "Maven Central",
+  "homepage": "https://central.sonatype.com",
+  "patterns": ["https://central.sonatype.com/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://central.sonatype.com/artifact/:group/:artifact{/*}?"],
+      "label": "{group}:{artifact}",
+      "examples": [
+        { "url": "https://central.sonatype.com/artifact/com.google.guava/guava", "label": "com.google.guava:guava" },
+        { "url": "https://central.sonatype.com/artifact/com.google.guava/guava/", "label": "com.google.guava:guava" },
+        {
+          "url": "https://central.sonatype.com/artifact/com.google.guava/guava/33.0.0-jre/overview",
+          "label": "com.google.guava:guava"
+        }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://central.sonatype.com/" }, { "url": "https://central.sonatype.com/search?q=guava" }],
+  "nonExamples": ["https://central.sonatype.org/", "https://status.maven.org"]
+}

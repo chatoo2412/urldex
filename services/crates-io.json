@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "crates-io",
+  "name": "crates.io",
+  "homepage": "https://crates.io",
+  "patterns": ["https://crates.io/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://crates.io/crates/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://crates.io/crates/serde", "label": "serde" },
+        { "url": "https://crates.io/crates/serde/", "label": "serde" },
+        { "url": "https://crates.io/crates/serde/1.0.0", "label": "serde" },
+        { "url": "https://crates.io/crates/serde/versions", "label": "serde" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://crates.io/" }, { "url": "https://crates.io/search?q=serde" }, { "url": "https://crates.io/users/dtolnay" }],
+  "nonExamples": ["https://doc.rust-lang.org/cargo/", "https://status.crates.io"]
+}

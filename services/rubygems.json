@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "rubygems",
+  "name": "RubyGems",
+  "homepage": "https://rubygems.org",
+  "patterns": ["https://rubygems.org/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://rubygems.org/gems/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://rubygems.org/gems/rails", "label": "rails" },
+        { "url": "https://rubygems.org/gems/rails/", "label": "rails" },
+        { "url": "https://rubygems.org/gems/rails/versions/7.1.0", "label": "rails" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://rubygems.org/" }, { "url": "https://rubygems.org/search?query=rails" }, { "url": "https://rubygems.org/profiles/dhh" }],
+  "nonExamples": ["https://guides.rubygems.org/", "https://status.rubygems.org"]
+}

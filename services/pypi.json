@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "pypi",
+  "name": "PyPI",
+  "homepage": "https://pypi.org",
+  "patterns": ["https://pypi.org/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://pypi.org/project/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://pypi.org/project/requests/", "label": "requests" },
+        { "url": "https://pypi.org/project/requests", "label": "requests" },
+        { "url": "https://pypi.org/project/requests/2.31.0/", "label": "requests" },
+        { "url": "https://pypi.org/project/Django/#history", "label": "Django" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://pypi.org/" }, { "url": "https://pypi.org/search/?q=requests" }, { "url": "https://pypi.org/user/acme/" }],
+  "nonExamples": ["https://docs.pypi.org/", "https://status.python.org", "https://test.pypi.org/project/requests/"]
+}

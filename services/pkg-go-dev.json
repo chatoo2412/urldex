@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "pkg-go-dev",
+  "name": "pkg.go.dev",
+  "homepage": "https://pkg.go.dev",
+  "patterns": ["https://pkg.go.dev/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://pkg.go.dev/" },
+    { "url": "https://pkg.go.dev/net/http" },
+    { "url": "https://pkg.go.dev/github.com/gorilla/mux" },
+    { "url": "https://pkg.go.dev/github.com/gorilla/mux@v1.8.1" },
+    { "url": "https://pkg.go.dev/search?q=http" },
+    { "url": "https://pkg.go.dev/about" }
+  ],
+  "nonExamples": ["https://go.dev/doc/"]
+}

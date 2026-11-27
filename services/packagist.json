@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "packagist",
+  "name": "Packagist",
+  "homepage": "https://packagist.org",
+  "patterns": ["https://packagist.org/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://packagist.org/" },
+    { "url": "https://packagist.org/packages/monolog/monolog" },
+    { "url": "https://packagist.org/packages/monolog/monolog.json" }
+  ],
+  "nonExamples": ["https://getcomposer.org/doc/", "https://status.packagist.org"]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "docker-hub",
+  "name": "Docker Hub",
+  "homepage": "https://hub.docker.com",
+  "patterns": ["https://hub.docker.com/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://hub.docker.com/_/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://hub.docker.com/_/nginx", "label": "nginx" },
+        { "url": "https://hub.docker.com/_/nginx/", "label": "nginx" },
+        { "url": "https://hub.docker.com/_/nginx/tags", "label": "nginx" }
+      ]
+    },
+    {
+      "type": "package",
+      "patterns": ["https://hub.docker.com/r/:namespace/:name{/*}?"],
+      "label": "{namespace}/{name}",
+      "examples": [
+        { "url": "https://hub.docker.com/r/grafana/grafana", "label": "grafana/grafana" },
+        { "url": "https://hub.docker.com/r/grafana/grafana/tags", "label": "grafana/grafana" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://hub.docker.com/" },
+    { "url": "https://hub.docker.com/u/grafana" },
+    { "url": "https://hub.docker.com/search?q=nginx" },
+    { "url": "https://hub.docker.com/repository/docker/acme/web/general" }
+  ],
+  "nonExamples": [
+    "https://docs.docker.com/docker-hub/",
+    "https://www.dockerstatus.com",
+    "https://www.docker.com/products/docker-hub/"
+  ]
+}

@@ -71,5 +71,8 @@
   },
   "snippet": {
     "name": "Snippet"
+  },
+  "package": {
+    "name": "Package"
   }
 }

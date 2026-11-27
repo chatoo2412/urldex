@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "npm",
+  "name": "npm",
+  "homepage": "https://www.npmjs.com",
+  "patterns": ["https://{www.}?npmjs.com/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": ["https://{www.}?npmjs.com/package/@:scope/:name{/*}?"],
+      "label": "@{scope}/{name}",
+      "examples": [
+        { "url": "https://www.npmjs.com/package/@types/node", "label": "@types/node" },
+        { "url": "https://www.npmjs.com/package/@types/node/v/20.0.0", "label": "@types/node" },
+        { "url": "https://www.npmjs.com/package/@types/node?activeTab=versions", "label": "@types/node" }
+      ]
+    },
+    {
+      "type": "package",
+      "patterns": ["https://{www.}?npmjs.com/package/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://www.npmjs.com/package/react", "label": "react" },
+        { "url": "https://www.npmjs.com/package/react/", "label": "react" },
+        { "url": "https://www.npmjs.com/package/react/v/18.2.0", "label": "react" },
+        { "url": "https://npmjs.com/package/lodash.debounce", "label": "lodash.debounce" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.npmjs.com/" },
+    { "url": "https://www.npmjs.com/search?q=react" },
+    { "url": "https://www.npmjs.com/~acme" },
+    { "url": "https://www.npmjs.com/org/acme" }
+  ],
+  "nonExamples": ["https://docs.npmjs.com/", "https://status.npmjs.org", "https://registry.npmjs.org/react"]
+}

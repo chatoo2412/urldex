@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "nuget",
+  "name": "NuGet",
+  "homepage": "https://www.nuget.org",
+  "patterns": ["https://{www.}?nuget.org/*"],
+  "types": [
+    {
+      "type": "package",
+      "patterns": [
+        "https://{www.}?nuget.org/packages/:id{/}?",
+        "https://{www.}?nuget.org/packages/:id/:version([0-9.]+){/*}?"
+      ],
+      "label": "{id}",
+      "examples": [
+        { "url": "https://www.nuget.org/packages/Newtonsoft.Json", "label": "Newtonsoft.Json" },
+        { "url": "https://www.nuget.org/packages/Newtonsoft.Json/", "label": "Newtonsoft.Json" },
+        { "url": "https://www.nuget.org/packages/Newtonsoft.Json#versions-body-tab", "label": "Newtonsoft.Json" },
+        { "url": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.3", "label": "Newtonsoft.Json" },
+        { "url": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.3/ReportAbuse", "label": "Newtonsoft.Json" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.nuget.org/" },
+    { "url": "https://www.nuget.org/packages?q=json" },
+    { "url": "https://www.nuget.org/packages/manage/upload" },
+    { "url": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.4-beta1" },
+    { "url": "https://www.nuget.org/profiles/jamesnk" }
+  ],
+  "nonExamples": ["https://learn.microsoft.com/en-us/nuget/", "https://status.nuget.org", "https://api.nuget.org/v3/index.json"]
+}
