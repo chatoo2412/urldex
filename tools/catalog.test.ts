@@ -170,7 +170,7 @@ describe('catalog', () => {
     assert.deepStrictEqual(problems, [])
   })
 
-  test('every type in types.json is used by some service', { todo: true }, () => {
+  test('every type in types.json is used by some service', () => {
     const used = new Set(catalog.services.flatMap((service) => service.types.map((it) => it.type)))
     assert.deepStrictEqual(
       Object.keys(catalog.types).filter((it) => !used.has(it)),
