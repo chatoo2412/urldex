@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "codesandbox",
+  "name": "CodeSandbox",
+  "homepage": "https://codesandbox.io",
+  "patterns": ["https://codesandbox.io/s/*", "https://codesandbox.io/p/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://codesandbox.io/s/new" },
+    { "url": "https://codesandbox.io/p/sandbox/dev-sandbox-bb3f7" },
+    { "url": "https://codesandbox.io/p/devbox/s34nmy" }
+  ],
+  "nonExamples": ["https://codesandbox.io/docs/learn", "https://status.codesandbox.io"]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "stack-overflow",
+  "name": "Stack Overflow",
+  "homepage": "https://stackoverflow.com",
+  "patterns": ["https://stackoverflow.com/*"],
+  "types": [
+    {
+      "type": "question",
+      "patterns": ["https://stackoverflow.com/questions/:id([0-9]+)/:slug{/*}?"],
+      "label": "{slug}",
+      "examples": [
+        {
+          "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+          "label": "why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array/11227902#11227902",
+          "label": "why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "patterns": ["https://stackoverflow.com/questions/:id([0-9]+){/}?", "https://stackoverflow.com/q/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://stackoverflow.com/questions/11227809" },
+        { "url": "https://stackoverflow.com/questions/11227809/" },
+        { "url": "https://stackoverflow.com/q/11227809" },
+        { "url": "https://stackoverflow.com/q/11227809/1234567" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://stackoverflow.com/" },
+    { "url": "https://stackoverflow.com/questions" },
+    { "url": "https://stackoverflow.com/questions/ask" },
+    { "url": "https://stackoverflow.com/questions/tagged/python" },
+    { "url": "https://stackoverflow.com/a/11227902" },
+    { "url": "https://stackoverflow.com/users/1/jeff-atwood" }
+  ],
+  "nonExamples": ["https://stackoverflow.blog/", "https://meta.stackoverflow.com/", "https://stackoverflow.co/teams/"]
+}

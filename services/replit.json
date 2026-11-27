@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "replit",
+  "name": "Replit",
+  "homepage": "https://replit.com",
+  "patterns": ["https://replit.com/*"],
+  "types": [],
+  "examples": [{ "url": "https://replit.com/" }, { "url": "https://replit.com/@replit" }, { "url": "https://replit.com/@replit/Python" }],
+  "nonExamples": ["https://docs.replit.com/", "https://blog.replit.com/", "https://status.replit.com"]
+}

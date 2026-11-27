@@ -155,6 +155,7 @@ The first vocabulary:
 | | `dashboard` | Grafana, Datadog dashboards |
 | | `incident` | PagerDuty, incident.io incidents |
 | AI | `conversation` | claude.ai, ChatGPT conversations |
+| Community | `question` | Stack Overflow questions |
 
 The groups are for reading this table; they are not in the data. A repository or a user page is not a type yet: on the services named here its pattern would be groups only. A type for it can come with a service that marks it in the path.
 
