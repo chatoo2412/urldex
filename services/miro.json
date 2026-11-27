@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "miro",
+  "name": "Miro",
+  "homepage": "https://miro.com",
+  "patterns": ["https://miro.com/app{/*}?"],
+  "types": [
+    {
+      "type": "whiteboard",
+      "patterns": ["https://miro.com/app/board/:id{/}?"],
+      "examples": [
+        { "url": "https://miro.com/app/board/uXjVOD50NUI=/" },
+        { "url": "https://miro.com/app/board/o9J_l9_I58Q=" },
+        { "url": "https://miro.com/app/board/uXjVOD50NUI=/?moveToWidget=3458764521234567890" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://miro.com/app/dashboard/" }],
+  "nonExamples": ["https://help.miro.com/hc/en-us", "https://status.miro.com", "https://miro.com/pricing/"]
+}

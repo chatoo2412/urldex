@@ -1,0 +1,61 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "figma",
+  "name": "Figma",
+  "homepage": "https://www.figma.com",
+  "patterns": [
+    "https://www.figma.com/design{/*}?",
+    "https://www.figma.com/file{/*}?",
+    "https://www.figma.com/proto{/*}?",
+    "https://www.figma.com/files{/*}?"
+  ],
+  "types": [
+    {
+      "type": "design",
+      "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/branch/:branch([A-Za-z0-9]+)/:name{/*}?"],
+      "label": "{name}",
+      "examples": [{ "url": "https://www.figma.com/design/abc123/branch/def456/MyFile?node-id=10-20", "label": "MyFile" }]
+    },
+    {
+      "type": "design",
+      "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/branch/:branch([A-Za-z0-9]+)"],
+      "examples": [{ "url": "https://www.figma.com/design/abc123/branch/def456" }]
+    },
+    {
+      "type": "design",
+      "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://www.figma.com/design/BAZsTPbh6W1r66Bdo/Example-file-name", "label": "Example-file-name" },
+        { "url": "https://www.figma.com/design/BAZsTPbh6W1r66Bdo/Example-file-name?node-id=5-3", "label": "Example-file-name" },
+        { "url": "https://www.figma.com/design/BAZsTPbh6W1r66Bdo/Example-file-name?node-id=5-3&m=dev", "label": "Example-file-name" }
+      ]
+    },
+    {
+      "type": "design",
+      "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)"],
+      "examples": [{ "url": "https://www.figma.com/design/BAZsTPbh6W1r66Bdo" }]
+    },
+    {
+      "type": "prototype",
+      "patterns": ["https://www.figma.com/proto/:key([A-Za-z0-9]+)/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        {
+          "url": "https://www.figma.com/proto/AZBcScMePxSpiX9j/Prototype-examples-for-embed?node-id=2654-15",
+          "label": "Prototype-examples-for-embed"
+        }
+      ]
+    },
+    {
+      "type": "prototype",
+      "patterns": ["https://www.figma.com/proto/:key([A-Za-z0-9]+)"],
+      "examples": [{ "url": "https://www.figma.com/proto/AZBcScMePxSpiX9j" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.figma.com/file/BAZsTPbh6W1r66Bdo/Example-file-name" },
+    { "url": "https://www.figma.com/files/recents-and-sharing" }
+  ],
+  "nonExamples": ["https://help.figma.com/hc/en-us", "https://status.figma.com", "https://www.figma.com/pricing/"]
+}

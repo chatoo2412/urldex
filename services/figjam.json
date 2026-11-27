@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "figjam",
+  "name": "FigJam",
+  "homepage": "https://www.figma.com/figjam/",
+  "patterns": ["https://www.figma.com/board{/*}?"],
+  "types": [
+    {
+      "type": "whiteboard",
+      "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+)/:name{/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo/Sprint-Retro", "label": "Sprint-Retro" },
+        { "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo/Sprint-Retro?node-id=0-1", "label": "Sprint-Retro" }
+      ]
+    },
+    {
+      "type": "whiteboard",
+      "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+)"],
+      "examples": [{ "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo" }]
+    }
+  ],
+  "nonExamples": ["https://www.figma.com/figjam/", "https://help.figma.com/hc/en-us/categories/1500002404141-FigJam"]
+}
