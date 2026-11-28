@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "microsoft-powerpoint",
+  "name": "Microsoft PowerPoint",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+  "patterns": [
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:p\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:p\\:{/*}?",
+    "https://1drv.ms/p{/*}?"
+  ],
+  "types": [
+    {
+      "type": "presentation",
+      "patterns": [
+        "https://:tenant([a-z0-9]+).sharepoint.com/\\:p\\:/*",
+        "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:p\\:/*",
+        "https://1drv.ms/p/*"
+      ],
+      "examples": [
+        { "url": "https://contoso.sharepoint.com/:p:/s/Marketing/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+        { "url": "https://contoso-my.sharepoint.com/:p:/g/personal/user_contoso_com/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+        { "url": "https://1drv.ms/p/s!AvGvMjf2TNATib1uBPyCpE25UjxeGw?e=9s4vLY" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://1drv.ms/p" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+    "https://support.microsoft.com/en-us/powerpoint"
+  ]
+}

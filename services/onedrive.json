@@ -1,0 +1,46 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "onedrive",
+  "name": "OneDrive",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
+  "patterns": [
+    "https://onedrive.live.com/*",
+    "https://1drv.ms/f{/*}?",
+    "https://1drv.ms/u{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/personal/*",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/_layouts/*",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:f\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:b\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:u\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:i\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:v\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:t\\:{/*}?"
+  ],
+  "types": [
+    {
+      "type": "folder",
+      "patterns": [
+        "https://1drv.ms/f/*",
+        "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:f\\:/*"
+      ],
+      "examples": [
+        { "url": "https://1drv.ms/f/s!ArOXzVQUkKVyudo32DXEn2z1ti8SEQ?e=upC70b" },
+        { "url": "https://1drv.ms/f/c/735d865081dc940c/EuJq5smgfctMvqypPdjrLW0B1RZMK8TErtm2h1pYw9nP-w?e=nZBBqJ" },
+        { "url": "https://contoso-my.sharepoint.com/:f:/g/personal/user_contoso_com/EsCYEdnX-1lElxqXjdoSG2wBtz3JsARV7T1V1y8bGDH4Yg?e=kNrp5D" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://onedrive.live.com/?id=root&cid=1CD9E551555DAF3C" },
+    { "url": "https://1drv.ms/u/s!ahh8boul25n9akkpmqzutsisou4" },
+    { "url": "https://contoso-my.sharepoint.com/" },
+    { "url": "https://contoso-my.sharepoint.com/personal/user_contoso_com/Documents/Forms/All.aspx" },
+    { "url": "https://contoso-my.sharepoint.com/personal/user_contoso_com/_layouts/15/Doc.aspx?sourcedoc=%7B0123ABCD-0000-0000-0000-000000000000%7D&action=default" },
+    { "url": "https://contoso-my.sharepoint.com/:b:/g/personal/user_contoso_com/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
+    "https://support.microsoft.com/en-us/onedrive"
+  ]
+}

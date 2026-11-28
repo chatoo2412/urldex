@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "microsoft-word",
+  "name": "Microsoft Word",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-365/word",
+  "patterns": [
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:w\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:w\\:{/*}?",
+    "https://1drv.ms/w{/*}?"
+  ],
+  "types": [
+    {
+      "type": "document",
+      "patterns": [
+        "https://:tenant([a-z0-9]+).sharepoint.com/\\:w\\:/*",
+        "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:w\\:/*",
+        "https://1drv.ms/w/*"
+      ],
+      "examples": [
+        { "url": "https://contoso.sharepoint.com/:w:/r/sites/Marketing/Shared%20Documents/Plan.docx?d=w82af6e57974b4590975fad3205d14418&csf=1&e=mXYB20" },
+        { "url": "https://contoso.sharepoint.com/:w:/s/Marketing/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+        { "url": "https://contoso-my.sharepoint.com/:w:/g/personal/user_contoso_com/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+        { "url": "https://1drv.ms/w/s!AjtW1NRrxel8mYVJZTIxUy8QzPL" },
+        { "url": "https://1drv.ms/w/c/1cd9e551555daf3c/ESB_HqMQ6kNDql6VSGVHZcwBKTQxAgAPsBz-95S8QQ2Vww" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://1drv.ms/w" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-365/word",
+    "https://support.microsoft.com/en-us/word"
+  ]
+}

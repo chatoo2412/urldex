@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "microsoft-excel",
+  "name": "Microsoft Excel",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-365/excel",
+  "patterns": [
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:x\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:x\\:{/*}?",
+    "https://1drv.ms/x{/*}?"
+  ],
+  "types": [
+    {
+      "type": "spreadsheet",
+      "patterns": [
+        "https://:tenant([a-z0-9]+).sharepoint.com/\\:x\\:/*",
+        "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:x\\:/*",
+        "https://1drv.ms/x/*"
+      ],
+      "examples": [
+        { "url": "https://contoso.sharepoint.com/:x:/r/sites/siteName/libraryName/fileName.xlsx?d=w82af6e57974b4590975fad3205d14418&csf=1&e=mXYB20" },
+        { "url": "https://contoso-my.sharepoint.com/:x:/g/personal/user_contoso_com/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+        { "url": "https://1drv.ms/x/s!AjGRD1TlwpAGmXd17TUj8EPg8nED?e=b3ENwR" },
+        { "url": "https://1drv.ms/x/c/80b0e5c8d40a83ef/IQAn2IxiOBDpSJBIIZCfPj3TAexy2EEPYT5VjpDkcpTzpB4?e=S4NEuo" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://1drv.ms/x" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-365/excel",
+    "https://support.microsoft.com/en-us/excel"
+  ]
+}

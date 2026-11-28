@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "microsoft-loop",
+  "name": "Microsoft Loop",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-loop",
+  "patterns": [
+    "https://loop.cloud.microsoft/*",
+    "https://loop.microsoft.com/*",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:fl\\:{/*}?",
+    "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:fl\\:{/*}?"
+  ],
+  "types": [],
+  "examples": [
+    { "url": "https://loop.cloud.microsoft/" },
+    { "url": "https://loop.cloud.microsoft/p/eyJ1IjoiaHR0cHM6Ly9jb250b3NvLnNoYXJlcG9pbnQuY29tIn0" },
+    { "url": "https://contoso.sharepoint.com/:fl:/s/6405bb1e-d41b-4df2-a433-e7e3d60d7a2a" },
+    { "url": "https://contoso.sharepoint.com/:fl:/r/contentstorage/CSP_021d819c-6a54-42a0-ba61-0329dba1df76/Document%20Library/LoopAppData/Get%20Inspired.fluid" },
+    { "url": "https://m365x924162-my.sharepoint.com/:fl:/g/personal/chrish_m365x924162_onmicrosoft_com/EXGBdvQCjFpAspP_NvJ78TcBYnPpa8S9L4_GhLRhcwmC-w" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-loop",
+    "https://support.microsoft.com/en-us/loop"
+  ]
+}

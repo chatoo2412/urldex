@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "box",
+  "name": "Box",
+  "homepage": "https://www.box.com",
+  "patterns": ["https://{:site.}?app.box.com/*"],
+  "types": [
+    {
+      "type": "file",
+      "patterns": ["https://{:site.}?app.box.com/file/:id([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://app.box.com/file/33456445430" },
+        { "url": "https://app.box.com/file/33456445430/" },
+        { "url": "https://cloud.app.box.com/file/33456445430" }
+      ]
+    },
+    {
+      "type": "folder",
+      "patterns": ["https://{:site.}?app.box.com/folder/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://app.box.com/folder/123456789" }, { "url": "https://acme.app.box.com/folder/123456789/" }]
+    },
+    {
+      "type": "document",
+      "patterns": ["https://{:site.}?app.box.com/notes/:id([0-9]+){/}?"],
+      "examples": [
+        { "url": "https://cloud.app.box.com/notes/384896487495" },
+        { "url": "https://app.box.com/notes/384896487495/" },
+        { "url": "https://byu.app.box.com/notes/384896487495?isReadonly=1&is_preview=1" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.box.com/notes/create_note" },
+    { "url": "https://app.box.com/s/kwio6b4ovt1264rnfbyqo1" },
+    { "url": "https://app.box.com/shared/static/kwio6b4ovt1264rnfbyqo1.pdf" }
+  ],
+  "nonExamples": ["https://support.box.com/hc/en-us", "https://developer.box.com/guides/files/get", "https://www.box.com/pricing"]
+}

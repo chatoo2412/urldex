@@ -111,7 +111,7 @@ One file per service, `services/<id>.json`:
 | `examples` | URLs that must give this service and no type. |
 | `nonExamples` | URLs near this service that must give no result: documentation, status, and marketing hosts. |
 
-A product is one service even when it shares a host with another: `jira` and `confluence` on `:site.atlassian.net` (Confluence under `/wiki`), `figma` and `figjam` on `www.figma.com` (FigJam under `/board`), and `google-docs`, `google-sheets`, `google-slides` on `docs.google.com`. Service `patterns` tell them apart by path.
+A product is one service even when it shares a host with another: `jira` and `confluence` on `:site.atlassian.net` (Confluence under `/wiki`), `figma` and `figjam` on `www.figma.com` (FigJam under `/board`), and `google-docs`, `google-sheets`, `google-slides` on `docs.google.com`, and `sharepoint`, `onedrive`, `microsoft-word`, `microsoft-excel`, `microsoft-powerpoint`, `microsoft-loop` on `*.sharepoint.com` (Office share links under `/:w:/`, `/:x:/`, `/:p:/`, Loop under `/:fl:/`; OneDrive on the `-my` host). Service `patterns` tell them apart by path.
 
 ### The type vocabulary
 
@@ -145,8 +145,8 @@ The first vocabulary:
 | | `presentation` | Google Slides |
 | | `database` | Airtable bases and tables |
 | | `form` | Google Forms, Airtable forms |
-| | `folder` | Google Drive folders |
-| | `file` | Other files in Google Drive, Dropbox |
+| | `folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
+| | `file` | Other files in Google Drive, Dropbox, Box |
 | Design | `design` | Figma design files |
 | | `whiteboard` | FigJam, Miro boards |
 | | `prototype` | Figma prototypes |

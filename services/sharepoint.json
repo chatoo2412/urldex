@@ -1,0 +1,42 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "sharepoint",
+  "name": "SharePoint",
+  "homepage": "https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration",
+  "patterns": [
+    "https://:tenant([a-z0-9]+).sharepoint.com/",
+    "https://:tenant([a-z0-9]+).sharepoint.com/sites/*",
+    "https://:tenant([a-z0-9]+).sharepoint.com/teams/*",
+    "https://:tenant([a-z0-9]+).sharepoint.com/_layouts/*",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:f\\:{/*}?",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:b\\:{/*}?",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:u\\:{/*}?",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:i\\:{/*}?",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:v\\:{/*}?",
+    "https://:tenant([a-z0-9]+).sharepoint.com/\\:t\\:{/*}?"
+  ],
+  "types": [
+    {
+      "type": "folder",
+      "patterns": [
+        "https://:tenant([a-z0-9]+).sharepoint.com/\\:f\\:/*"
+      ],
+      "examples": [
+        { "url": "https://contoso.sharepoint.com/:f:/s/siteName/EsCYEdnX-1lElxqXjdoSG2wBtz3JsARV7T1V1y8bGDH4Yg?e=kNrp5D" },
+        { "url": "https://contoso.sharepoint.com/:f:/r/sites/Marketing/Shared%20Documents/Plans?csf=1&web=1&e=abc123" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://contoso.sharepoint.com/" },
+    { "url": "https://contoso.sharepoint.com/sites/Marketing" },
+    { "url": "https://contoso.sharepoint.com/sites/Marketing/_layouts/15/Doc.aspx?sourcedoc=%7B0123ABCD-0000-0000-0000-000000000000%7D&file=Plan.docx&action=default" },
+    { "url": "https://contoso.sharepoint.com/:b:/s/Marketing/EaBcDeFgHiJkLmNoPqRsTuV?e=xyz123" },
+    { "url": "https://contoso.sharepoint.com/:u:/r/sites/Marketing/Shared%20Documents/Flow.vsdx?d=w0123&csf=1" }
+  ],
+  "nonExamples": [
+    "https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration",
+    "https://learn.microsoft.com/en-us/sharepoint/",
+    "https://contoso-admin.sharepoint.com/"
+  ]
+}
