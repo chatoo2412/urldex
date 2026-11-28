@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-meet",
+  "name": "Google Meet",
+  "homepage": "https://workspace.google.com/products/meet/",
+  "patterns": ["https://meet.google.com/*"],
+  "types": [
+    {
+      "type": "meeting",
+      "patterns": ["https://meet.google.com/:a([a-z]{3})-:b([a-z]{4})-:c([a-z]{3}){/}?"],
+      "examples": [
+        { "url": "https://meet.google.com/abc-defg-hij" },
+        { "url": "https://meet.google.com/abc-defg-hij/" },
+        { "url": "https://meet.google.com/abc-defg-hij?authuser=1&hs=122" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://meet.google.com/" }, { "url": "https://meet.google.com/landing" }, { "url": "https://meet.google.com/new" }],
+  "nonExamples": ["https://support.google.com/meet", "https://workspace.google.com/products/meet/"]
+}

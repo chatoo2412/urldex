@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "zoom",
+  "name": "Zoom",
+  "homepage": "https://zoom.us",
+  "patterns": [
+    "https://{:sub.}?zoom.us/j/*",
+    "https://{:sub.}?zoom.us/w/*",
+    "https://{:sub.}?zoom.us/s/*",
+    "https://{:sub.}?zoom.us/my/*",
+    "https://{:sub.}?zoom.us/rec/*",
+    "https://{:sub.}?zoom.us/webinar/*"
+  ],
+  "types": [
+    {
+      "type": "meeting",
+      "patterns": ["https://{:sub.}?zoom.us/j/:id([0-9]+){/}?", "https://{:sub.}?zoom.us/w/:id([0-9]+){/}?", "https://{:sub.}?zoom.us/s/:id([0-9]+){/}?"],
+      "examples": [
+        { "url": "https://zoom.us/j/12345678901" },
+        { "url": "https://zoom.us/j/12345678901/" },
+        { "url": "https://us02web.zoom.us/j/12345678901?pwd=AbCdEfGhIjKlMnOpQrStUvWxYz.1" },
+        { "url": "https://acme.zoom.us/j/987654321" },
+        { "url": "https://us06web.zoom.us/w/12345678901?tk=AbCdEf" },
+        { "url": "https://zoom.us/s/12345678901" }
+      ]
+    },
+    {
+      "type": "meeting",
+      "patterns": ["https://{:sub.}?zoom.us/my/:name{/}?"],
+      "label": "{name}",
+      "examples": [{ "url": "https://zoom.us/my/jane.doe", "label": "jane.doe" }, { "url": "https://acme.zoom.us/my/teamroom?pwd=abc", "label": "teamroom" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://us02web.zoom.us/rec/share/AbCdEfGhIjKlMnOpQrStUvWxYz.0123456789" },
+    { "url": "https://us02web.zoom.us/webinar/register/WN_AbCdEfGhIjKlMnOpQrSt" },
+    { "url": "https://zoom.us/j/" }
+  ],
+  "nonExamples": ["https://support.zoom.com/hc/en", "https://zoom.us/pricing", "https://developers.zoom.us/docs/"]
+}

@@ -158,6 +158,7 @@ The first vocabulary:
 | | `dashboard` | Grafana, Datadog, Smartsheet dashboards |
 | | `incident` | PagerDuty, incident.io incidents |
 | Calendar | `event` | Google Calendar events |
+| | `meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
 | AI | `conversation` | claude.ai, ChatGPT conversations |
 | Community | `question` | Stack Overflow questions |
 

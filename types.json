@@ -89,5 +89,8 @@
   },
   "event": {
     "name": "Event"
+  },
+  "meeting": {
+    "name": "Meeting"
   }
 }

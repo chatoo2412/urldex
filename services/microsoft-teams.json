@@ -27,6 +27,21 @@
         },
         { "url": "https://teams.microsoft.com/l/channel/19%3a3997a8734ee5432bb9cdedb7c432ae7d%40thread.tacv2/Release%20Planning?ngc=true", "label": "Release Planning" }
       ]
+    },
+    {
+      "type": "meeting",
+      "patterns": [
+        "https://teams.microsoft.com/l/meetup-join/:thread/:n([0-9]+){/}?",
+        "https://teams.microsoft.com/meet/:id{/}?",
+        "https://teams.live.com/meet/:id{/}?"
+      ],
+      "examples": [
+        {
+          "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_NzQ4ZjE2YTgtYjM5Ny00YzE5LWFiOTMtM2QwZWJhYmM1ZDQ2%40thread.v2/0?context=%7b%22Tid%22%3a%2272f988bf-86f1-41af%22%2c%22Oid%22%3a%2245e2c8c1%22%7d"
+        },
+        { "url": "https://teams.microsoft.com/meet/2345678901234?p=AbCdEfGhIjKlMnOp" },
+        { "url": "https://teams.live.com/meet/9876543210987?p=AbCdEfGhIjKlMnOp" }
+      ]
     }
   ],
   "examples": [{ "url": "https://teams.microsoft.com/v2/" }, { "url": "https://teams.microsoft.com/l/chat/0/0?users=someone@example.com" }],
