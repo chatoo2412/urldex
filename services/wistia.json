@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "wistia",
+  "name": "Wistia",
+  "homepage": "https://wistia.com",
+  "patterns": ["https://:account.wistia.com/medias/*", "https://:account.wistia.com/s/*"],
+  "types": [
+    {
+      "type": "video",
+      "patterns": ["https://:account.wistia.com/medias/:id([a-z0-9]{10}){/*}?"],
+      "examples": [
+        { "url": "https://wistia-help-center-videos.wistia.com/medias/o757lrz0cs" },
+        { "url": "https://wistia-help-center-videos.wistia.com/medias/o757lrz0cs?wtime=30s" },
+        { "url": "https://bloomhq.wistia.com/medias/isn557vwk9/manage" },
+        { "url": "https://your-subdomain.wistia.com/medias/e4a27b971d/" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://bloomhq.wistia.com/s/c8ur9k3216u0hf6" }],
+  "nonExamples": ["https://wistia.com/", "https://support.wistia.com/en/articles/8234473-share-your-wistia-videos", "https://docs.wistia.com/docs/wistia-and-oembed"]
+}

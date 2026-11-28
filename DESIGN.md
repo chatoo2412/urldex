@@ -153,7 +153,7 @@ The first vocabulary:
 | | `diagram` | Lucidchart diagrams |
 | Conversation | `message` | Slack, Discord, Microsoft Teams, Google Chat, Zulip, Telegram, Mattermost messages; Slack and Google Chat thread links included |
 | | `channel` | Slack, Discord, Microsoft Teams, Mattermost channels; Google Chat spaces |
-| Video | `video` | YouTube, Loom |
+| Video | `video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
 | Operations | `error` | Sentry issues |
 | | `dashboard` | Grafana, Datadog, Smartsheet dashboards |
 | | `incident` | PagerDuty, incident.io incidents |

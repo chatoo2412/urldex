@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "twitch",
+  "name": "Twitch",
+  "homepage": "https://www.twitch.tv",
+  "patterns": ["https://{www.}?twitch.tv/*", "https://m.twitch.tv/*", "https://clips.twitch.tv/*"],
+  "types": [
+    {
+      "type": "video",
+      "patterns": [
+        "https://{www.}?twitch.tv/videos/:id([0-9]+){/}?",
+        "https://m.twitch.tv/videos/:id([0-9]+){/}?",
+        "https://{www.}?twitch.tv/:channel/clip/:clip{/}?",
+        "https://m.twitch.tv/:channel/clip/:clip{/}?"
+      ],
+      "examples": [
+        { "url": "https://www.twitch.tv/videos/1234567890" },
+        { "url": "https://www.twitch.tv/videos/1234567890?t=1h2m3s" },
+        { "url": "https://twitch.tv/videos/1234567890/" },
+        { "url": "https://m.twitch.tv/videos/1234567890" },
+        { "url": "https://www.twitch.tv/acme/clip/AwkwardHelplessSalamanderSwiftRage" },
+        { "url": "https://www.twitch.tv/acme/clip/ClipNameSlug-AbCdEfGhIjKlMnOp" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.twitch.tv/acme" },
+    { "url": "https://www.twitch.tv/acme/videos" },
+    { "url": "https://clips.twitch.tv/AwkwardHelplessSalamanderSwiftRage" },
+    { "url": "https://clips.twitch.tv/embed?clip=AwkwardHelplessSalamanderSwiftRage" }
+  ],
+  "nonExamples": ["https://help.twitch.tv/s/", "https://dev.twitch.tv/docs/", "https://status.twitch.tv/"]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "vimeo",
+  "name": "Vimeo",
+  "homepage": "https://vimeo.com",
+  "patterns": ["https://{www.}?vimeo.com/*", "https://player.vimeo.com/*"],
+  "types": [
+    {
+      "type": "video",
+      "patterns": [
+        "https://{www.}?vimeo.com/:id([0-9]+){/}?",
+        "https://{www.}?vimeo.com/:id([0-9]+)/:hash([0-9a-f]+){/}?",
+        "https://player.vimeo.com/video/:id([0-9]+){/}?"
+      ],
+      "examples": [
+        { "url": "https://vimeo.com/12345678" },
+        { "url": "https://vimeo.com/12345678/" },
+        { "url": "https://vimeo.com/12345678/de9b6aaf88" },
+        { "url": "https://vimeo.com/12345678?h=de9b6aaf88" },
+        { "url": "https://player.vimeo.com/video/12345678?h=de9b6aaf88&title=0&byline=0&portrait=0&color=ffffff" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://vimeo.com/" }, { "url": "https://vimeo.com/channels/staffpicks" }, { "url": "https://vimeo.com/user12345678" }],
+  "nonExamples": ["https://help.vimeo.com/hc/en-us/articles/12426285089681-About-embedding-background-and-Chromeless-videos", "https://developer.vimeo.com/"]
+}
