@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-calendar",
+  "name": "Google Calendar",
+  "homepage": "https://workspace.google.com/products/calendar/",
+  "patterns": ["https://calendar.google.com/*"],
+  "types": [
+    {
+      "type": "event",
+      "patterns": ["https://calendar.google.com/calendar/event{/}?"],
+      "search": { "id": "eid" },
+      "examples": [
+        { "url": "https://calendar.google.com/calendar/event?eid=MjB0cTZqNDBhbWw0NWRhMjQ4OGtzdGE0cjAgYWNtZUBleGFtcGxlLmNvbQ" },
+        { "url": "https://calendar.google.com/calendar/event/?eid=MjB0cTZqNDBhbWw0NWRhMjQ4OGtzdGE0cjAgYWNtZUBleGFtcGxlLmNvbQ" },
+        { "url": "https://calendar.google.com/calendar/event?action=VIEW&eid=MjB0cTZqNDBhbWw0NWRhMjQ4OGtzdGE0cjAgYWNtZUBleGFtcGxlLmNvbQ" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://calendar.google.com/calendar/u/0/r" },
+    { "url": "https://calendar.google.com/calendar/event" },
+    { "url": "https://calendar.google.com/calendar/event?eid=" }
+  ],
+  "nonExamples": ["https://support.google.com/calendar/answer/13839531", "https://workspace.google.com/products/calendar/"]
+}

@@ -77,5 +77,14 @@
   },
   "question": {
     "name": "Question"
+  },
+  "database": {
+    "name": "Database"
+  },
+  "form": {
+    "name": "Form"
+  },
+  "event": {
+    "name": "Event"
   }
 }

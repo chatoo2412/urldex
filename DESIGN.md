@@ -141,8 +141,10 @@ The first vocabulary:
 | Work tracking | `issue` | GitHub, GitLab, Linear, Jira issues; Asana tasks; Trello cards |
 | | `project` | Linear, Jira, GitHub projects |
 | Documents | `document` | Notion pages (databases included, since Notion URLs do not tell them apart), Google Docs, Confluence pages |
-| | `spreadsheet` | Google Sheets |
+| | `spreadsheet` | Google Sheets, Smartsheet sheets |
 | | `presentation` | Google Slides |
+| | `database` | Airtable bases and tables |
+| | `form` | Google Forms, Airtable forms |
 | | `folder` | Google Drive folders |
 | | `file` | Other files in Google Drive, Dropbox |
 | Design | `design` | Figma design files |
@@ -152,8 +154,9 @@ The first vocabulary:
 | | `channel` | Slack, Discord channels |
 | Video | `video` | YouTube, Loom |
 | Operations | `error` | Sentry issues |
-| | `dashboard` | Grafana, Datadog dashboards |
+| | `dashboard` | Grafana, Datadog, Smartsheet dashboards |
 | | `incident` | PagerDuty, incident.io incidents |
+| Calendar | `event` | Google Calendar events |
 | AI | `conversation` | claude.ai, ChatGPT conversations |
 | Community | `question` | Stack Overflow questions |
 

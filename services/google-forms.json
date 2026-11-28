@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-forms",
+  "name": "Google Forms",
+  "homepage": "https://workspace.google.com/products/forms/",
+  "patterns": ["https://docs.google.com/forms{/*}?", "https://forms.gle/*"],
+  "types": [
+    {
+      "type": "form",
+      "patterns": ["https://docs.google.com/forms/d/e/:id{/*}?", "https://docs.google.com/forms/d/:id{/*}?", "https://forms.gle/:id{/}?"],
+      "examples": [
+        { "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0iBLPh4suZoGW938EU1WIxzObQv_jXto0nT2U8HH2KsI5dg/viewform" },
+        { "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0iBLPh4suZoGW938EU1WIxzObQv_jXto0nT2U8HH2KsI5dg/viewform?usp=sf_link" },
+        { "url": "https://docs.google.com/forms/d/1KMHW4lRgtHSoaUBMce0djPmD_y-CWXn2NCPoclstGVI/edit" },
+        { "url": "https://forms.gle/AbCdEfGhIjKlMnOp9" },
+        { "url": "https://forms.gle/AbCdEfGhIjKlMnOp9/" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://docs.google.com/forms/u/0/" }],
+  "nonExamples": ["https://support.google.com/docs/answer/6281888", "https://workspace.google.com/products/forms/"]
+}

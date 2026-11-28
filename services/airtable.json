@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "airtable",
+  "name": "Airtable",
+  "homepage": "https://www.airtable.com",
+  "patterns": ["https://airtable.com/app:base([A-Za-z0-9]{14}){/*}?", "https://airtable.com/shr:share([A-Za-z0-9]{14}){/*}?"],
+  "types": [
+    {
+      "type": "form",
+      "patterns": ["https://airtable.com/app:base([A-Za-z0-9]{14})/pag:page([A-Za-z0-9]{14})/form{/}?"],
+      "examples": [
+        { "url": "https://airtable.com/apprta66SECDgTlZW/pag4RB4c1ajwbDelq/form" },
+        { "url": "https://airtable.com/apprta66SECDgTlZW/pag4RB4c1ajwbDelq/form/" },
+        { "url": "https://airtable.com/apprta66SECDgTlZW/pag4RB4c1ajwbDelq/form?prefill_Client%20ID=3&hide_Client%20ID=true" }
+      ]
+    },
+    {
+      "type": "database",
+      "patterns": [
+        "https://airtable.com/app:base([A-Za-z0-9]{14})/tbl:table([A-Za-z0-9]{14}){/*}?",
+        "https://airtable.com/app:base([A-Za-z0-9]{14}){/}?"
+      ],
+      "examples": [
+        { "url": "https://airtable.com/apprta66SECDgTlZW" },
+        { "url": "https://airtable.com/apprta66SECDgTlZW/" },
+        { "url": "https://airtable.com/apprta66SECDgTlZW/tblOUnZVLFWbemTP1/viw3qtF76bRQC3wKx" },
+        { "url": "https://airtable.com/apprta66SECDgTlZW/tblOUnZVLFWbemTP1/viw3qtF76bRQC3wKx/rec9khXgeTotgCQ62?blocks=hide" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://airtable.com/apprta66SECDgTlZW/pag4RB4c1ajwbDelq" }, { "url": "https://airtable.com/shrAbCdEfGhIjKlMn" }],
+  "nonExamples": [
+    "https://airtable.com/pricing",
+    "https://support.airtable.com/articles/9431794285-building-and-sharing-forms-in-airtable",
+    "https://community.airtable.com/other-questions-13/default-view-in-a-table-15890"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "smartsheet",
+  "name": "Smartsheet",
+  "homepage": "https://www.smartsheet.com",
+  "patterns": ["https://app.smartsheet.com/*", "https://app.smartsheet.eu/*"],
+  "types": [
+    {
+      "type": "spreadsheet",
+      "patterns": ["https://app.smartsheet.com/sheets/:id([A-Za-z0-9]+){/}?"],
+      "examples": [
+        { "url": "https://app.smartsheet.com/sheets/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71" },
+        { "url": "https://app.smartsheet.com/sheets/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71/" },
+        { "url": "https://app.smartsheet.com/sheets/1234567?view=grid&rowId=1231241244" }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "patterns": ["https://app.smartsheet.com/dashboards/:id([A-Za-z0-9]+){/}?"],
+      "examples": [
+        { "url": "https://app.smartsheet.com/dashboards/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71" },
+        { "url": "https://app.smartsheet.com/dashboards/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71/" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.smartsheet.com/b/home" },
+    { "url": "https://app.smartsheet.com/reports/c8gJxw87cXpRCvCC5PPw6jFhFRrf5r8PxCrxvW21" },
+    { "url": "https://app.smartsheet.eu/b/home" }
+  ],
+  "nonExamples": [
+    "https://help.smartsheet.com/articles/522078-publishing-smartsheet-items",
+    "https://www.smartsheet.com/pricing",
+    "https://developers.smartsheet.com/api/smartsheet/openapi/dashboards"
+  ]
+}
