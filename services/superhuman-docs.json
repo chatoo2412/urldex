@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "superhuman-docs",
+  "name": "Superhuman Docs",
+  "homepage": "https://docs.superhuman.com",
+  "patterns": [
+    "https://docs.superhuman.com/d/*",
+    "https://docs.superhuman.com/@*",
+    "https://docs.superhuman.com/docs{/*}?",
+    "https://coda.io/d/*",
+    "https://coda.io/@*"
+  ],
+  "types": [
+    {
+      "type": "document",
+      "patterns": ["https://docs.superhuman.com/d/:doc{/*}?", "https://coda.io/d/:doc{/*}?"],
+      "examples": [
+        { "url": "https://docs.superhuman.com/d/_dAbCDeFGH" },
+        { "url": "https://docs.superhuman.com/d/_dAbCDeFGH/" },
+        { "url": "https://docs.superhuman.com/d/Project-Tracker_dAbCDeFGH/Launch-Status_sumnO#Tasks_tuhOD/r2" },
+        { "url": "https://coda.io/d/Coda-URLs-Explained_d0CodpUjxQa/Example-Setup_suObM" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://docs.superhuman.com/docs" },
+    { "url": "https://docs.superhuman.com/@ben/coda-urls-explained" },
+    { "url": "https://coda.io/@ben/coda-urls-explained" }
+  ],
+  "nonExamples": ["https://coda.io/", "https://docs.superhuman.com/developers/apis/v1", "https://help.superhuman.com/hc/en-us"]
+}

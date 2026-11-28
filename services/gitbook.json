@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "gitbook",
+  "name": "GitBook",
+  "homepage": "https://www.gitbook.com",
+  "patterns": ["https://app.gitbook.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://app.gitbook.com/o/50mEth1Ng/s/RaNd0Mstr1NG" },
+    { "url": "https://app.gitbook.com/o/50mEth1Ng/s/RaNd0Mstr1NG/getting-started/quickstart" },
+    { "url": "https://app.gitbook.com/s/RaNd0Mstr1NG/getting-started" }
+  ],
+  "nonExamples": ["https://gitbook.com/docs/developers/gitbook-api/find-your-ids", "https://www.gitbook.com/pricing"]
+}

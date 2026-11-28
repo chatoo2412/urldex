@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "slite",
+  "name": "Slite",
+  "homepage": "https://slite.com",
+  "patterns": ["https://:site.slite.com/app{/*}?"],
+  "types": [
+    {
+      "type": "document",
+      "patterns": ["https://:site.slite.com/app/docs/:id{/}?"],
+      "examples": [{ "url": "https://acme.slite.com/app/docs/abc123xyz" }, { "url": "https://acme.slite.com/app/docs/abc123xyz/" }]
+    }
+  ],
+  "examples": [{ "url": "https://acme.slite.com/app" }],
+  "nonExamples": ["https://slite.com/pricing", "https://slite.com/"]
+}

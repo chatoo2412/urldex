@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "quip",
+  "name": "Quip",
+  "homepage": "https://quip.com",
+  "patterns": ["https://quip.com/*", "https://:site.quip.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://quip.com/BDZdAyQlcDnb" },
+    { "url": "https://quip.com/N5aaOTih0VYy/TeamFolder" },
+    { "url": "https://corp.quip.com/klUsAqWxr8Ne" },
+    { "url": "https://quip.com/account/login" }
+  ],
+  "nonExamples": ["https://help.salesforce.com/s/articleView?id=001685146&language=en_US&type=1"]
+}
