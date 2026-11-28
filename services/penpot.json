@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "penpot",
+  "name": "Penpot",
+  "homepage": "https://penpot.app",
+  "patterns": ["https://design.penpot.app/*"],
+  "types": [
+    {
+      "type": "design",
+      "patterns": ["https://design.penpot.app/#/workspace\\?*"],
+      "examples": [
+        {
+          "url": "https://design.penpot.app/#/workspace?team-id=19c47d73-0a5d-8067-8008-ba097a5c9b12&file-id=71b39894-c9c5-81cd-8008-ba09a7fc113c&page-id=3e030be0-5604-800c-8008-bc93174b7104"
+        }
+      ]
+    },
+    {
+      "type": "prototype",
+      "patterns": ["https://design.penpot.app/#/view\\?*", "https://design.penpot.app/#/view/*"],
+      "examples": [
+        {
+          "url": "https://design.penpot.app/#/view?file-id=95ecf5e0-91fe-80de-8007-f3d0d6b5282d&page-id=3c8aedee-ce88-80f9-8008-95b82f8c3244&section=interactions&index=0&share-id=32428f3b-b26c-4ba6-aec9-070018655991"
+        },
+        { "url": "https://design.penpot.app/#/view/95ecf5e0-91fe-80de-8007-f3d0d6b5282d?page-id=3c8aedee-ce88-80f9-8008-95b82f8c3244&section=interactions&index=0" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://design.penpot.app/#/dashboard/recent?team-id=19c47d73-0a5d-8067-8008-ba097a5c9b12" }, { "url": "https://design.penpot.app/" }],
+  "nonExamples": ["https://penpot.app/", "https://help.penpot.app/user-guide/view-mode/"]
+}

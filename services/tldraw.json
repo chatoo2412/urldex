@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "tldraw",
+  "name": "tldraw",
+  "homepage": "https://www.tldraw.com",
+  "patterns": ["https://{www.}?tldraw.com/*"],
+  "types": [
+    {
+      "type": "whiteboard",
+      "patterns": [
+        "https://{www.}?tldraw.com/f/:file{/*}?",
+        "https://{www.}?tldraw.com/p/:file{/}?",
+        "https://{www.}?tldraw.com/lf/:file{/}?",
+        "https://{www.}?tldraw.com/r/:room{/*}?",
+        "https://{www.}?tldraw.com/s/:room{/}?",
+        "https://{www.}?tldraw.com/ro/:room{/}?",
+        "https://{www.}?tldraw.com/v/:room{/}?"
+      ],
+      "examples": [
+        { "url": "https://www.tldraw.com/f/aBcDeFgHiJkLmNoPqRsTu" },
+        { "url": "https://www.tldraw.com/f/aBcDeFgHiJkLmNoPqRsTu?d=v0.0.1000.800.page" },
+        { "url": "https://www.tldraw.com/f/aBcDeFgHiJkLmNoPqRsTu/history" },
+        { "url": "https://tldraw.com/p/aBcDeFgHiJkLmNoPqRsTu/" },
+        { "url": "https://www.tldraw.com/lf/aBcDeFgHiJkLmNoPqRsTu" },
+        { "url": "https://www.tldraw.com/r/1646406308736" },
+        { "url": "https://www.tldraw.com/s/v2_c_JsxJk8dag6QsrqExukis4" },
+        { "url": "https://www.tldraw.com/ro/v2_c_JsxJk8dag6QsrqExukis4" },
+        { "url": "https://www.tldraw.com/v/v2_c_JsxJk8dag6QsrqExukis4" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://www.tldraw.com/" }, { "url": "https://www.tldraw.com/new" }, { "url": "https://www.tldraw.com/lf" }],
+  "nonExamples": ["https://tldraw.dev/", "https://tldraw.dev/docs/editor"]
+}

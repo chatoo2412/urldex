@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "canva",
+  "name": "Canva",
+  "homepage": "https://www.canva.com",
+  "patterns": ["https://www.canva.com/design{/*}?"],
+  "types": [
+    {
+      "type": "design",
+      "patterns": ["https://www.canva.com/design/DA:id([A-Za-z0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://www.canva.com/design/DAFVztcvd9z/edit" },
+        { "url": "https://www.canva.com/design/DAFVztcvd9z/AbCdEfGhIjKlMnOpQrStUv/view" },
+        { "url": "https://www.canva.com/design/DAFVztcvd9z/AbCdEfGhIjKlMnOpQrStUv/edit?utm_content=DAFVztcvd9z&utm_source=sharebutton" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://www.canva.com/design" }],
+  "nonExamples": ["https://www.canva.com/help/collaborate-with-anyone/", "https://www.canva.com/pricing/", "https://www.canva.dev/docs/connect/"]
+}

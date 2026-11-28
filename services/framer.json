@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "framer",
+  "name": "Framer",
+  "homepage": "https://www.framer.com",
+  "patterns": ["https://{www.}?framer.com/projects/*"],
+  "types": [
+    {
+      "type": "design",
+      "patterns": ["https://{www.}?framer.com/projects/:name--:id([A-Za-z0-9]+){/*}?"],
+      "label": "{name}",
+      "examples": [
+        { "url": "https://framer.com/projects/Sites--aabbccddeeff", "label": "Sites" },
+        { "url": "https://framer.com/projects/your-site--abc123?node=augiA20Il", "label": "your-site" },
+        { "url": "https://www.framer.com/projects/your-site--abc123/", "label": "your-site" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://framer.com/projects/new?duplicate=RzzfD7poXg8yN4HWbd4F" }],
+  "nonExamples": ["https://www.framer.com/", "https://www.framer.com/developers/server-api-quick-start", "https://acme.framer.website/"]
+}

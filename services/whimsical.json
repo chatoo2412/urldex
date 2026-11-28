@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "whimsical",
+  "name": "Whimsical",
+  "homepage": "https://whimsical.com",
+  "patterns": ["https://whimsical.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://whimsical.com/embedkit-example-9VL5WuygDRCgPvxMSBN3mj" },
+    { "url": "https://whimsical.com/workspace/apps" },
+    { "url": "https://whimsical.com/learn/shortcuts/pc" }
+  ],
+  "nonExamples": ["https://help.whimsical.com/article/647-integrating-whimsical-and-github"]
+}

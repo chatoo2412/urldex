@@ -48,6 +48,9 @@
   "prototype": {
     "name": "Prototype"
   },
+  "diagram": {
+    "name": "Diagram"
+  },
   "message": {
     "name": "Message"
   },

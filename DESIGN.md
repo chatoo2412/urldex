@@ -147,9 +147,10 @@ The first vocabulary:
 | | `form` | Google Forms, Airtable forms |
 | | `folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
 | | `file` | Other files in Google Drive, Dropbox, Box |
-| Design | `design` | Figma design files |
-| | `whiteboard` | FigJam, Miro boards |
-| | `prototype` | Figma prototypes |
+| Design | `design` | Figma, Canva, Penpot design files; Framer projects; Zeplin screens |
+| | `whiteboard` | FigJam, Miro, Mural boards; Excalidraw, tldraw drawings |
+| | `prototype` | Figma, Penpot prototypes |
+| | `diagram` | Lucidchart diagrams |
 | Conversation | `message` | Slack, Discord messages; Slack thread links included |
 | | `channel` | Slack, Discord channels |
 | Video | `video` | YouTube, Loom |

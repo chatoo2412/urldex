@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "mural",
+  "name": "Mural",
+  "homepage": "https://www.mural.co",
+  "patterns": ["https://app.mural.co/t/*"],
+  "types": [
+    {
+      "type": "whiteboard",
+      "patterns": ["https://app.mural.co/t/:team/m/:owner/:id([0-9]+)/:hash([0-9a-f]+){/}?"],
+      "examples": [
+        { "url": "https://app.mural.co/t/georgiatecharts4308/m/georgiatecharts4308/1586203058886/a8f43ac3e54cc43b528faf3b1625adc2184e734e" },
+        { "url": "https://app.mural.co/t/muralsuccess6079/m/muralsuccess6079/1629772767324/453ae0c83b7454857cb7fc59341818b34454dfe8?sender=hello8090" },
+        { "url": "https://app.mural.co/t/muralsuccess6079/m/muralsuccess6079/1629772767324/453ae0c83b7454857cb7fc59341818b34454dfe8/" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.mural.co/t/teamideas1234/r/1234567890123" }],
+  "nonExamples": ["https://www.mural.co/", "https://support.mural.co/en/articles/2113777-invite-and-remove-collaborators-from-a-mural"]
+}
