@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "telegram",
+  "name": "Telegram",
+  "homepage": "https://telegram.org",
+  "patterns": ["https://t.me/*", "https://telegram.me/*", "https://web.telegram.org/*"],
+  "types": [
+    {
+      "type": "message",
+      "patterns": [
+        "https://t.me/c/:chat([0-9]+)/:message([0-9]+){/}?",
+        "https://t.me/c/:chat([0-9]+)/:thread([0-9]+)/:message([0-9]+){/}?",
+        "https://t.me/:chat/:thread([0-9]+)/:message([0-9]+){/}?",
+        "https://telegram.me/c/:chat([0-9]+)/:message([0-9]+){/}?",
+        "https://telegram.me/c/:chat([0-9]+)/:thread([0-9]+)/:message([0-9]+){/}?",
+        "https://telegram.me/:chat/:thread([0-9]+)/:message([0-9]+){/}?"
+      ],
+      "examples": [
+        { "url": "https://t.me/c/1234567890/42" },
+        { "url": "https://t.me/c/1234567890/42?single&thread=7" },
+        { "url": "https://t.me/c/1234567890/42/" },
+        { "url": "https://t.me/c/1234567890/7/42" },
+        { "url": "https://t.me/acmegroup/7/42?comment=3" },
+        { "url": "https://telegram.me/c/1234567890/42" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://t.me/durov" },
+    { "url": "https://t.me/durov/123" },
+    { "url": "https://t.me/s/durov" },
+    { "url": "https://t.me/+AbCdEfGhIjK12345" },
+    { "url": "https://t.me/joinchat/AbCdEfGhIjK12345" },
+    { "url": "https://t.me/durov/s/12" },
+    { "url": "https://t.me/login/12345" },
+    { "url": "https://t.me/bg/000000" },
+    { "url": "https://t.me/c/1234567890?boost" },
+    { "url": "https://web.telegram.org/k/" }
+  ],
+  "nonExamples": ["https://telegram.org/faq", "https://core.telegram.org/api/links"]
+}

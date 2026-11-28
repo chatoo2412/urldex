@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "zulip",
+  "name": "Zulip",
+  "homepage": "https://zulip.com",
+  "patterns": ["https://:org.zulipchat.com/*", "https://chat.zulip.org/*"],
+  "types": [
+    {
+      "type": "message",
+      "patterns": [
+        "https://:org.zulipchat.com/#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)",
+        "https://chat.zulip.org/#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)"
+      ],
+      "examples": [
+        { "url": "https://example.zulipchat.com/#narrow/channel/7-test-here/topic/test/near/42" },
+        { "url": "https://chat.zulip.org/#narrow/channel/9-issues/topic/general.20chat/near/2073481" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://example.zulipchat.com/" },
+    { "url": "https://example.zulipchat.com/#narrow/channel/7-test-here" },
+    { "url": "https://example.zulipchat.com/#narrow/channel/7-test-here/topic/test/with/42" },
+    { "url": "https://chat.zulip.org/#narrow/is/starred/sender/17/-channel/14" }
+  ],
+  "nonExamples": ["https://zulip.com/help/link-to-a-message-or-conversation", "https://docs.zulip.com/api/zulip-urls"]
+}

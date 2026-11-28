@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-chat",
+  "name": "Google Chat",
+  "homepage": "https://workspace.google.com/products/chat/",
+  "patterns": ["https://chat.google.com/*", "https://mail.google.com/chat{/*}?"],
+  "types": [
+    {
+      "type": "message",
+      "patterns": [
+        "https://chat.google.com/room/:space/:thread/:message{/}?",
+        "https://chat.google.com/room/:space/:thread{/}?",
+        "https://chat.google.com/dm/:space/:thread/:message{/}?",
+        "https://chat.google.com/dm/:space/:thread{/}?"
+      ],
+      "examples": [
+        { "url": "https://chat.google.com/room/AAAAbCdEfGh/RT2w_FQ4ERN/RT2w_FQ4ERN?cls=10" },
+        { "url": "https://chat.google.com/room/XYZKLMabCde/RT2w_FQ4ERN" },
+        { "url": "https://chat.google.com/room/XYZKLMabCde/RT2w_FQ4ERN/" },
+        { "url": "https://chat.google.com/dm/AbCdEfGhIjK/RT2w_FQ4ERN/RT2w_FQ4ERN?cls=10" }
+      ]
+    },
+    {
+      "type": "channel",
+      "patterns": ["https://chat.google.com/room/:space{/}?"],
+      "examples": [{ "url": "https://chat.google.com/room/XYZKLMabCde" }, { "url": "https://chat.google.com/room/XYZKLMabCde?cls=7" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://chat.google.com/" },
+    { "url": "https://chat.google.com/dm/AbCdEfGhIjK" },
+    { "url": "https://mail.google.com/chat/u/0/#chat/space/XYZKLMabCde" }
+  ],
+  "nonExamples": ["https://support.google.com/chat/answer/13783975", "https://developers.google.com/workspace/chat", "https://mail.google.com/mail/u/0/"]
+}

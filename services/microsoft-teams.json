@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "homepage": "https://www.microsoft.com/microsoft-teams",
+  "patterns": ["https://teams.microsoft.com/*", "https://teams.live.com/*"],
+  "types": [
+    {
+      "type": "message",
+      "patterns": ["https://teams.microsoft.com/l/message/:thread/:message([0-9]+){/}?"],
+      "examples": [
+        {
+          "url": "https://teams.microsoft.com/l/message/19:3997a8734ee5432bb9cdedb7c432ae7d@thread.tacv2/1648741500652?tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47&groupId=71ea6b7d-1b1e-4d5f-9d6a-8ae8a4c8b1f2&parentMessageId=1648741500652&teamName=Acme&channelName=General&createdTime=1648741500652"
+        },
+        { "url": "https://teams.microsoft.com/l/message/19:3997a8734ee5432bb9cdedb7c432ae7d@thread.tacv2/1648741500652/" },
+        { "url": "https://teams.microsoft.com/l/message/19:a1b2c3d4_e5f6@unq.gbl.spaces/1648741500652?context=%7B%22contextType%22%3A%22chat%22%7D" }
+      ]
+    },
+    {
+      "type": "channel",
+      "patterns": ["https://teams.microsoft.com/l/channel/:thread/:name{/}?"],
+      "label": "{name}",
+      "examples": [
+        {
+          "url": "https://teams.microsoft.com/l/channel/19%3a3997a8734ee5432bb9cdedb7c432ae7d%40thread.tacv2/General?groupId=71ea6b7d-1b1e-4d5f-9d6a-8ae8a4c8b1f2&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47",
+          "label": "General"
+        },
+        { "url": "https://teams.microsoft.com/l/channel/19%3a3997a8734ee5432bb9cdedb7c432ae7d%40thread.tacv2/Release%20Planning?ngc=true", "label": "Release Planning" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://teams.microsoft.com/v2/" }, { "url": "https://teams.microsoft.com/l/chat/0/0?users=someone@example.com" }],
+  "nonExamples": [
+    "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/deep-link-teams",
+    "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
+  ]
+}

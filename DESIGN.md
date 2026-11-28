@@ -151,8 +151,8 @@ The first vocabulary:
 | | `whiteboard` | FigJam, Miro, Mural boards; Excalidraw, tldraw drawings |
 | | `prototype` | Figma, Penpot prototypes |
 | | `diagram` | Lucidchart diagrams |
-| Conversation | `message` | Slack, Discord messages; Slack thread links included |
-| | `channel` | Slack, Discord channels |
+| Conversation | `message` | Slack, Discord, Microsoft Teams, Google Chat, Zulip, Telegram, Mattermost messages; Slack and Google Chat thread links included |
+| | `channel` | Slack, Discord, Microsoft Teams, Mattermost channels; Google Chat spaces |
 | Video | `video` | YouTube, Loom |
 | Operations | `error` | Sentry issues |
 | | `dashboard` | Grafana, Datadog, Smartsheet dashboards |

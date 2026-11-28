@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "mattermost",
+  "name": "Mattermost",
+  "homepage": "https://mattermost.com",
+  "patterns": ["https://community.mattermost.com/*"],
+  "types": [
+    {
+      "type": "message",
+      "patterns": ["https://community.mattermost.com/:team/pl/:post([a-z0-9]{26}){/}?"],
+      "examples": [
+        { "url": "https://community.mattermost.com/core/pl/jcj11chi1pg85jpp8difhsj4eh" },
+        { "url": "https://community.mattermost.com/core/pl/zf1hsu3ppf8rjxg4kepn5hoh7o/" },
+        { "url": "https://community.mattermost.com/_redirect/pl/jcj11chi1pg85jpp8difhsj4eh" }
+      ]
+    },
+    {
+      "type": "channel",
+      "patterns": ["https://community.mattermost.com/:team/channels/:channel{/}?"],
+      "label": "{channel}",
+      "examples": [
+        { "url": "https://community.mattermost.com/core/channels/town-square", "label": "town-square" },
+        { "url": "https://community.mattermost.com/core/channels/developers/", "label": "developers" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://community.mattermost.com/" }, { "url": "https://community.mattermost.com/core/messages/@someone" }],
+  "nonExamples": ["https://mattermost.com/", "https://docs.mattermost.com/end-user-guide/collaborate/share-links.html"]
+}
