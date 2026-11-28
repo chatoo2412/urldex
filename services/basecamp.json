@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "basecamp",
+  "name": "Basecamp",
+  "homepage": "https://basecamp.com",
+  "patterns": ["https://3.basecamp.com/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": [
+        "https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/todos/:id([0-9]+){/}?",
+        "https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/card_tables/cards/:id([0-9]+){/}?"
+      ],
+      "examples": [
+        { "url": "https://3.basecamp.com/195539477/buckets/2085958505/todos/1069480015" },
+        { "url": "https://3.basecamp.com/195539477/buckets/2085958505/todos/1069480015/" },
+        { "url": "https://3.basecamp.com/195539477/buckets/2085958505/card_tables/cards/1069480041#__recording_1069480042" }
+      ]
+    },
+    {
+      "type": "document",
+      "patterns": ["https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/documents/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://3.basecamp.com/195539477/buckets/2085958502/documents/1069479521" }, { "url": "https://3.basecamp.com/195539477/buckets/2085958502/documents/1069479521/" }]
+    },
+    {
+      "type": "project",
+      "patterns": ["https://3.basecamp.com/:account([0-9]+)/projects/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://3.basecamp.com/195539477/projects/2085958504" }, { "url": "https://3.basecamp.com/195539477/projects/2085958504/" }]
+    }
+  ],
+  "examples": [
+    { "url": "https://3.basecamp.com/195539477/buckets/2085958505/messages/1069479842" },
+    { "url": "https://3.basecamp.com/195539477/buckets/2085958505/todolists/1069480012" },
+    { "url": "https://3.basecamp.com/195539477/buckets/2085958502/vaults/1069479520" },
+    { "url": "https://3.basecamp.com/195539477/buckets/2085958504/chats/1069479833" }
+  ],
+  "nonExamples": ["https://basecamp.com/pricing", "https://3.basecampapi.com/195539477/buckets/2085958505/todos/1069480015.json"]
+}

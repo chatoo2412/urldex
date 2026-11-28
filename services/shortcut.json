@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "shortcut",
+  "name": "Shortcut",
+  "homepage": "https://www.shortcut.com",
+  "patterns": ["https://app.shortcut.com/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://app.shortcut.com/:workspace/story/:id([0-9]+){/*}?"],
+      "label": "sc-{id}",
+      "examples": [
+        { "url": "https://app.shortcut.com/acme/story/12345", "label": "sc-12345" },
+        { "url": "https://app.shortcut.com/acme/story/12345/", "label": "sc-12345" },
+        { "url": "https://app.shortcut.com/acme/story/12345/fix-login-redirect", "label": "sc-12345" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.shortcut.com/acme/epic/678" }, { "url": "https://app.shortcut.com/login" }],
+  "nonExamples": ["https://www.shortcut.com/help/integrations/github/", "https://www.shortcut.com/blog/alternatives-to-height-app/"]
+}

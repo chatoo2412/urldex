@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "monday",
+  "name": "monday.com",
+  "homepage": "https://monday.com",
+  "patterns": ["https://:site.monday.com/boards{/*}?", "https://:site.monday.com/docs{/*}?"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://:site.monday.com/boards/:board([0-9]+)/pulses/:item([0-9]+){/*}?"],
+      "examples": [
+        { "url": "https://acme.monday.com/boards/3713040192/pulses/13157515785" },
+        { "url": "https://acme.monday.com/boards/3713040192/pulses/13157515785/" },
+        { "url": "https://acme.monday.com/boards/3713040192/pulses/13157515785/posts/789789798" }
+      ]
+    },
+    {
+      "type": "document",
+      "patterns": ["https://:site.monday.com/docs/:id([0-9]+){/}?"],
+      "examples": [{ "url": "https://acme.monday.com/docs/18412502542" }, { "url": "https://acme.monday.com/docs/18412502542/" }]
+    }
+  ],
+  "examples": [{ "url": "https://acme.monday.com/boards/3713040192" }, { "url": "https://acme.monday.com/boards/3713040192/views/987654321" }],
+  "nonExamples": ["https://monday.com/pricing", "https://support.monday.com/hc/en-us", "https://developer.monday.com/api-reference/reference/document"]
+}

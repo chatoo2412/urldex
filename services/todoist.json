@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "todoist",
+  "name": "Todoist",
+  "homepage": "https://www.todoist.com",
+  "patterns": ["https://app.todoist.com/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://app.todoist.com/app/task/:task{/}?"],
+      "examples": [
+        { "url": "https://app.todoist.com/app/task/6XR4GqQQCW6Gv9h4" },
+        { "url": "https://app.todoist.com/app/task/6XR4GqQQCW6Gv9h4/" },
+        { "url": "https://app.todoist.com/app/task/buy-milk-8Jx4mVr72kPn3QwB" }
+      ]
+    },
+    {
+      "type": "project",
+      "patterns": ["https://app.todoist.com/app/project/:project{/}?"],
+      "examples": [{ "url": "https://app.todoist.com/app/project/inbox-6XR4GqQQCW6Gv9h4" }, { "url": "https://app.todoist.com/app/project/6XR4GqQQCW6Gv9h4/" }]
+    }
+  ],
+  "examples": [{ "url": "https://app.todoist.com/app/today" }, { "url": "https://app.todoist.com/app/upcoming" }],
+  "nonExamples": ["https://www.todoist.com/help", "https://developer.todoist.com/guides/"]
+}

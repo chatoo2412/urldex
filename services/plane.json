@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "plane",
+  "name": "Plane",
+  "homepage": "https://plane.so",
+  "patterns": ["https://app.plane.so/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://app.plane.so/:workspace/browse/:project([A-Z0-9]+)-:number([0-9]+){/}?"],
+      "label": "{project}-{number}",
+      "examples": [
+        { "url": "https://app.plane.so/my-team/browse/WEB-42", "label": "WEB-42" },
+        { "url": "https://app.plane.so/my-team/browse/WEB-42/", "label": "WEB-42" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.plane.so/work-items/new?project=WEB&title=Fix" }, { "url": "https://app.plane.so/my-team/projects/" }],
+  "nonExamples": ["https://docs.plane.so/core-concepts/issues/work-item-url", "https://plane.so/changelog/cloud-mar-19-2025", "https://developers.plane.so/api-reference/link/overview"]
+}

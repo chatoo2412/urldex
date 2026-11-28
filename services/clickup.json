@@ -1,0 +1,42 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "clickup",
+  "name": "ClickUp",
+  "homepage": "https://clickup.com",
+  "patterns": ["https://app.clickup.com/*", "https://doc.clickup.com/*"],
+  "types": [
+    {
+      "type": "issue",
+      "patterns": ["https://app.clickup.com/t/:team([0-9]+)/:prefix([A-Za-z0-9]+)-:number([0-9]+){/}?"],
+      "label": "{prefix}-{number}",
+      "examples": [
+        { "url": "https://app.clickup.com/t/9015123456/DEV-123", "label": "DEV-123" },
+        { "url": "https://app.clickup.com/t/9015123456/DEV-123/", "label": "DEV-123" }
+      ]
+    },
+    {
+      "type": "issue",
+      "patterns": ["https://app.clickup.com/t/:team([0-9]+)/:id([a-z0-9]+){/}?", "https://app.clickup.com/t/:id([a-z0-9]+){/}?"],
+      "examples": [
+        { "url": "https://app.clickup.com/t/86a1b2c3d" },
+        { "url": "https://app.clickup.com/t/86a1b2c3d/" },
+        { "url": "https://app.clickup.com/t/9015123456/86a1b2c3d" }
+      ]
+    },
+    {
+      "type": "document",
+      "patterns": ["https://app.clickup.com/:team([0-9]+)/docs/:doc{/*}?", "https://app.clickup.com/:team([0-9]+)/v/dc/:doc{/*}?"],
+      "examples": [
+        { "url": "https://app.clickup.com/9015123456/docs/8cdu0bk-1234" },
+        { "url": "https://app.clickup.com/9015123456/docs/8cdu0bk-1234/8cdu0bk-5678" },
+        { "url": "https://app.clickup.com/9015123456/v/dc/8cdu0bk-1234/8cdu0bk-5678" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.clickup.com/9015123456/v/li/901500000001" },
+    { "url": "https://app.clickup.com/9015123456/home" },
+    { "url": "https://doc.clickup.com/9015123456/d/h/8cdu0bk-1234/0123456789abcdef" }
+  ],
+  "nonExamples": ["https://help.clickup.com/hc/en-us", "https://clickup.com/pricing", "https://developer.clickup.com/reference/addtasklink"]
+}
