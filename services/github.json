@@ -41,7 +41,7 @@
     },
     {
       "type": "code/source-file",
-      "patterns": ["https://github.com/:owner/:repo/blob/:ref{/:dir}*/:file{/}?"],
+      "patterns": ["https://github.com/:owner/:repo/blob/:path+/:file{/}?"],
       "label": "{file}",
       "examples": [
         { "url": "https://github.com/acme/web/blob/main/src/a.ts", "label": "a.ts" },

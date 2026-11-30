@@ -41,7 +41,7 @@
     },
     {
       "type": "code/source-file",
-      "patterns": ["https://gitlab.com/:path+/-/blob/:ref{/:dir}*/:file{/}?"],
+      "patterns": ["https://gitlab.com/:project+/-/blob/:path+/:file{/}?"],
       "label": "{file}",
       "examples": [
         { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts", "label": "a.ts" },

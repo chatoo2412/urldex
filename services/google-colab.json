@@ -7,7 +7,7 @@
   "types": [
     {
       "type": "code/notebook",
-      "patterns": ["https://colab.research.google.com/github/:owner/:repo/blob/:ref{/:dir}*/:file{/}?"],
+      "patterns": ["https://colab.research.google.com/github/:owner/:repo/blob/:path+/:file{/}?"],
       "label": "{file}",
       "examples": [
         {
