@@ -98,7 +98,7 @@ One file per service, `services/<id>.json`:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Stable identifier, kebab-case. Never reused for another service. |
+| `id` | Identifier from the product's current name, kebab-case. Never reused for another service. |
 | `name` | Display name of the product. |
 | `homepage` | The product's URL, for people reading the data. |
 | `patterns` | URLPatterns covering every page of the product's app. Documentation and marketing hosts are left out. |
@@ -110,6 +110,8 @@ One file per service, `services/<id>.json`:
 | `types[].examples` | URLs this entry must match, each with the label it must give, or no label. At least one. |
 | `examples` | URLs that must give this service and no type. |
 | `nonExamples` | URLs near this service that must give no result: documentation, status, and marketing hosts. |
+
+Decision: `id` and `name` follow the product's current name; when the product is renamed, both change with it and the old hosts stay in its `patterns` (Coda is `superhuman-docs`). The person decided on 2026-11-30.
 
 A product is one service even when it shares a host with another: `jira` and `confluence` on `:site.atlassian.net` (Confluence under `/wiki`), `figma` and `figjam` on `www.figma.com` (FigJam under `/board`), and `google-docs`, `google-sheets`, `google-slides` on `docs.google.com`, and `sharepoint`, `onedrive`, `microsoft-word`, `microsoft-excel`, `microsoft-powerpoint`, `microsoft-loop` on `*.sharepoint.com` (Office share links under `/:w:/`, `/:x:/`, `/:p:/`, Loop under `/:fl:/`; OneDrive on the `-my` host). Service `patterns` tell them apart by path.
 
