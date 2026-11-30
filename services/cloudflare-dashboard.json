@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "cloudflare-dashboard",
+  "name": "Cloudflare dashboard",
+  "homepage": "https://dash.cloudflare.com",
+  "patterns": ["https://dash.cloudflare.com/*"],
+  "types": [],
+  "examples": [{ "url": "https://dash.cloudflare.com/" }, { "url": "https://dash.cloudflare.com/0123456789abcdef0123456789abcdef/example.com/dns/records" }],
+  "nonExamples": ["https://developers.cloudflare.com/fundamentals/", "https://www.cloudflarestatus.com", "https://www.cloudflare.com/plans/"]
+}

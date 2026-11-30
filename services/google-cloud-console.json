@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-cloud-console",
+  "name": "Google Cloud console",
+  "homepage": "https://console.cloud.google.com",
+  "patterns": ["https://console.cloud.google.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://console.cloud.google.com/home/dashboard?project=acme-prod" },
+    { "url": "https://console.cloud.google.com/run/detail/us-central1/web/metrics?project=acme-prod" }
+  ],
+  "nonExamples": ["https://cloud.google.com/docs", "https://status.cloud.google.com", "https://cloud.google.com/pricing"]
+}

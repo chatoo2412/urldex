@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "azure-portal",
+  "name": "Azure portal",
+  "homepage": "https://portal.azure.com",
+  "patterns": ["https://portal.azure.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://portal.azure.com/" },
+    { "url": "https://portal.azure.com/#home" },
+    { "url": "https://portal.azure.com/#@contoso.onmicrosoft.com/resource/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/web/overview" }
+  ],
+  "nonExamples": [
+    "https://learn.microsoft.com/en-us/azure/azure-portal/",
+    "https://azure.status.microsoft/en-us/status",
+    "https://azure.microsoft.com/en-us/pricing/"
+  ]
+}

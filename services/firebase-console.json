@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "firebase-console",
+  "name": "Firebase console",
+  "homepage": "https://console.firebase.google.com",
+  "patterns": ["https://console.firebase.google.com/*"],
+  "types": [
+    {
+      "type": "ops/error",
+      "patterns": [
+        "https://console.firebase.google.com/project/:project/crashlytics/app/:app/issues/:id([0-9a-f]{32}){/*}?",
+        "https://console.firebase.google.com/u/:user([0-9]+)/project/:project/crashlytics/app/:app/issues/:id([0-9a-f]{32}){/*}?"
+      ],
+      "examples": [
+        {
+          "url": "https://console.firebase.google.com/u/0/project/api-project-322300403941/crashlytics/app/android:org.odk.collect.android/issues/c391c85a8e449275a3924de0c17c8237"
+        },
+        { "url": "https://console.firebase.google.com/project/acme-app/crashlytics/app/ios:com.acme.app/issues/c391c85a8e449275a3924de0c17c8237/" },
+        {
+          "url": "https://console.firebase.google.com/project/acme-app/crashlytics/app/android:com.acme.app/issues/c391c85a8e449275a3924de0c17c8237?time=last-seven-days"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://console.firebase.google.com/project/acme-app/overview" },
+    { "url": "https://console.firebase.google.com/u/0/project/acme-app/crashlytics/app/android:com.acme.app/issues" }
+  ],
+  "nonExamples": ["https://firebase.google.com/docs/crashlytics", "https://status.firebase.google.com", "https://firebase.google.com/pricing"]
+}

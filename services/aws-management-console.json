@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "aws-management-console",
+  "name": "AWS Management Console",
+  "homepage": "https://aws.amazon.com/console/",
+  "patterns": ["https://console.aws.amazon.com/*", "https://:region.console.aws.amazon.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://console.aws.amazon.com/console/home" },
+    { "url": "https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Instances:" },
+    { "url": "https://s3.console.aws.amazon.com/s3/buckets/acme-assets?region=us-west-2" }
+  ],
+  "nonExamples": [
+    "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/learn-whats-new.html",
+    "https://health.aws.amazon.com/health/status",
+    "https://aws.amazon.com/pricing/"
+  ]
+}

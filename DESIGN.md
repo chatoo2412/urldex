@@ -167,7 +167,7 @@ The person approved the domains and their types on 2026-11-30:
 | `calendar` | `calendar/event` | Google Calendar events |
 | | `calendar/meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
 | `media` | `media/video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
-| `ops` | `ops/error` | Sentry, PostHog issues; BugSnag errors; Rollbar items |
+| `ops` | `ops/error` | Sentry, PostHog, Firebase Crashlytics issues; BugSnag errors; Rollbar items |
 | | `ops/dashboard` | Grafana, Datadog, New Relic, PostHog, Smartsheet dashboards; Honeycomb, Mixpanel boards |
 | | `ops/incident` | PagerDuty, incident.io, Opsgenie incidents |
 | | `ops/chart` | PostHog insights, Amplitude charts, Mixpanel Insights reports |

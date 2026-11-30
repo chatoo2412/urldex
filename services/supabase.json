@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "supabase",
+  "name": "Supabase",
+  "homepage": "https://supabase.com",
+  "patterns": ["https://supabase.com/dashboard{/*}?"],
+  "types": [],
+  "examples": [
+    { "url": "https://supabase.com/dashboard" },
+    { "url": "https://supabase.com/dashboard/org" },
+    { "url": "https://supabase.com/dashboard/project/abcdefghijklmnopqrst/editor" }
+  ],
+  "nonExamples": ["https://supabase.com/docs", "https://status.supabase.com", "https://supabase.com/pricing"]
+}
