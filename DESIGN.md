@@ -79,7 +79,7 @@ One file per service, `services/<id>.json`:
   "patterns": ["https://github.com/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://github.com/:owner/:repo/pull/:number{/*}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
@@ -117,54 +117,64 @@ A product is one service even when it shares a host with another: `jira` and `co
 
 ### The type vocabulary
 
-`types.json` lists every type with its display name; the schema closes `types[].type` to these values. A new type comes by pull request.
+A type is one string, `<domain>/<kind>`: `code/pull-request`, `work/issue`, `ops/error`. The domain says which area of work the object belongs to; the kind says what it is there. A consumer groups by the part before the slash and compares whole strings.
+
+Decision: two levels in one string, the shape of MIME types (RFC 6838) and Open Graph's `video.movie`. The person chose it on 2026-11-30.
+- Basis: a kind needs to be unique only within its domain, so different areas can use their own word for their own concept (a spreadsheet-like base in `data`, an infrastructure database elsewhere); and a consumer that does not know a kind still knows its domain.
+- Basis for one string over a separate field: the string alone identifies the type, so comparing types cannot mix two domains by mistake.
+- Cost: renaming a domain renames every type in it (a major change).
+
+`types.json` lists every domain and every type with display names; the schema closes `types[].type` to the listed types. A new type or domain comes by pull request.
 
 ```json
-{ "pull-request": { "name": "Pull request" }, "issue": { "name": "Issue" } }
+{
+  "domains": { "code": { "name": "Code" }, "work": { "name": "Work" } },
+  "types": { "code/pull-request": { "name": "Pull request" }, "work/issue": { "name": "Issue" } }
+}
 ```
 
-Two naming rules:
+Two naming rules, applied within a domain:
 
-- One concept across services gets one name, the one most tools use. A GitLab merge request is a `pull-request`.
-- The same word for different concepts gets different names. A Sentry "issue" is a group of errors, so it is an `error`, not an `issue`.
+- One concept across services gets one name, the one most tools use. A GitLab merge request is a `code/pull-request`.
+- The same word for different concepts gets different names. A Sentry "issue" is a group of errors, so it is an `ops/error`, not a `work/issue`.
 
-The first vocabulary:
+The person approved the domains and their types on 2026-11-30:
 
-| Group | Type | Examples |
+| Domain | Type | Examples |
 | --- | --- | --- |
-| Code | `pull-request` | GitHub pull requests, GitLab merge requests, Bitbucket pull requests |
-| | `commit` | Commits |
-| | `source-file` | A file or line at a ref (`/blob/…#L12`) |
-| | `release` | Releases, tags |
-| | `workflow-run` | GitHub Actions runs, GitLab pipelines |
-| | `discussion` | GitHub Discussions |
-| | `snippet` | GitHub Gists, sourcehut pastes |
-| Packages | `package` | npm, PyPI, crates.io, RubyGems, NuGet packages; Maven Central artifacts; Docker Hub images |
-| Work tracking | `issue` | GitHub, GitLab, Linear, Jira issues; Asana tasks; Trello cards |
-| | `project` | Linear, Jira, GitHub projects |
-| Documents | `document` | Notion pages (databases included, since Notion URLs do not tell them apart), Google Docs, Confluence pages |
-| | `spreadsheet` | Google Sheets, Smartsheet sheets |
-| | `presentation` | Google Slides |
-| | `database` | Airtable bases and tables |
-| | `form` | Google Forms, Airtable forms |
-| | `folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
-| | `file` | Other files in Google Drive, Dropbox, Box |
-| Design | `design` | Figma, Canva, Penpot design files; Framer projects; Zeplin screens |
-| | `whiteboard` | FigJam, Miro, Mural boards; Excalidraw, tldraw drawings |
-| | `prototype` | Figma, Penpot prototypes |
-| | `diagram` | Lucidchart diagrams |
-| Conversation | `message` | Slack, Discord, Microsoft Teams, Google Chat, Zulip, Telegram, Mattermost messages; Slack and Google Chat thread links included |
-| | `channel` | Slack, Discord, Microsoft Teams, Mattermost channels; Google Chat spaces |
-| Video | `video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
-| Operations | `error` | Sentry issues |
-| | `dashboard` | Grafana, Datadog, Smartsheet dashboards |
-| | `incident` | PagerDuty, incident.io incidents |
-| Calendar | `event` | Google Calendar events |
-| | `meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
-| AI | `conversation` | claude.ai, ChatGPT conversations |
-| Community | `question` | Stack Overflow questions |
+| `code` | `code/pull-request` | GitHub pull requests, GitLab merge requests, Bitbucket pull requests |
+| | `code/commit` | Commits |
+| | `code/source-file` | A file or line at a ref (`/blob/…#L12`) |
+| | `code/release` | Releases, tags |
+| | `code/workflow-run` | GitHub Actions runs, GitLab pipelines |
+| | `code/snippet` | GitHub Gists, sourcehut pastes |
+| | `code/package` | npm, PyPI, crates.io, RubyGems, NuGet packages; Maven Central artifacts; Docker Hub images |
+| `work` | `work/issue` | GitHub, GitLab, Linear, Jira issues; Asana tasks; Trello cards |
+| | `work/project` | Linear, Jira, GitHub projects |
+| `doc` | `doc/document` | Notion pages (databases included, since Notion URLs do not tell them apart), Google Docs, Confluence pages |
+| | `doc/presentation` | Google Slides |
+| | `doc/form` | Google Forms, Airtable forms |
+| `data` | `data/spreadsheet` | Google Sheets, Smartsheet sheets |
+| | `data/database` | Airtable bases and tables |
+| `storage` | `storage/folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
+| | `storage/file` | Other files in Google Drive, Dropbox, Box |
+| `design` | `design/design` | Figma, Canva, Penpot design files; Framer projects; Zeplin screens |
+| | `design/whiteboard` | FigJam, Miro, Mural boards; Excalidraw, tldraw drawings |
+| | `design/prototype` | Figma, Penpot prototypes |
+| | `design/diagram` | Lucidchart diagrams |
+| `chat` | `chat/message` | Slack, Discord, Microsoft Teams, Google Chat, Zulip, Telegram, Mattermost messages; Slack and Google Chat thread links included |
+| | `chat/channel` | Slack, Discord, Microsoft Teams, Mattermost channels; Google Chat spaces |
+| `calendar` | `calendar/event` | Google Calendar events |
+| | `calendar/meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
+| `media` | `media/video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
+| `ops` | `ops/error` | Sentry issues |
+| | `ops/dashboard` | Grafana, Datadog, Smartsheet dashboards |
+| | `ops/incident` | PagerDuty, incident.io incidents |
+| `community` | `community/question` | Stack Overflow questions |
+| | `community/discussion` | GitHub Discussions |
+| `ai` | `ai/conversation` | claude.ai, ChatGPT conversations |
 
-The groups are for reading this table; they are not in the data. A repository or a user page is not a type yet: on the services named here its pattern would be groups only. A type for it can come with a service that marks it in the path.
+A repository or a user page is not a type yet: on the services named here its pattern would be groups only. A type for it can come with a service that marks it in the path.
 
 ## Matching
 
@@ -179,8 +189,8 @@ Given a URL:
 The result:
 
 ```
-https://github.com/acme/web/pull/42   → { service: "github", type: "pull-request", label: "acme/web#42", groups: { owner, repo, number } }
-https://docs.google.com/document/d/…  → { service: "google-docs", type: "document", groups: { id } }
+https://github.com/acme/web/pull/42   → { service: "github", type: "code/pull-request", label: "acme/web#42", groups: { owner, repo, number } }
+https://docs.google.com/document/d/…  → { service: "google-docs", type: "doc/document", groups: { id } }
 https://github.com/acme/web/wiki      → { service: "github" }
 https://docs.github.com/en/actions    → no result
 ```
