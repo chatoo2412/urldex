@@ -6,7 +6,7 @@ Given a URL, tell what it points to: the **service** (GitHub, Jira, Google Docs,
 
 Apps that show links to people need this: a chat client that draws link chips, a panel that groups the links an answer named, a note app that shows `ABC-123` instead of a Jira URL. Each of them writes its own table today, usually for GitHub and one or two trackers, and stops there. urldex is that table, written once, as data any language can read.
 
-The first consumer is the References panel of the `annotations` Claude Code mod, which groups the links in an answer by service and names a bare URL by its label.
+The first consumer is a link panel in a desktop app, which groups the links in a text by service and names a bare URL by its label.
 
 ## Goals
 
@@ -20,7 +20,7 @@ The first consumer is the References panel of the `annotations` Claude Code mod,
 
 - Fetching anything: page titles, oEmbed, favicons, logos.
 - Classifying arbitrary websites (news, shops, blogs). A URL no service claims gives no result.
-- Grouping by company (Google, Atlassian). The person decided on 2026-11-27 that the unit is the product a person works in; a `company` field can be added later as a minor change if a consumer needs it.
+- Grouping by company (Google, Atlassian). Decided on 2026-11-27: the unit is the product a person works in; a `company` field can be added later as a minor change if a consumer needs it.
 - Translating display names. Names are in English.
 
 ## Anti-goals
@@ -41,11 +41,11 @@ The first consumer is the References panel of the `annotations` Claude Code mod,
   - `{/*}?` cannot follow a hostname: `https://github.com{/*}?` does not parse. `https://github.com/*` matches the root and every path.
   - A search pattern matches the whole query string in order, so one parameter among others in any order (`?t=x&node-id=1-2`) cannot be read with it.
 - Constraint: Services reserve top-level paths for their own pages (`github.com/features`, `/pricing`, `/settings`, …), hundreds of them, and add more without notice. A pattern whose path is groups only (`https://github.com/:owner/:repo`) matches those pages too.
-- Constraint: The `annotations` mod cannot import npm packages and has no `URLPattern` global; it has to bundle the data as a module file and a URLPattern polyfill (`urlpattern-polyfill`, MIT).
+- Constraint: A runtime without npm packages or a `URLPattern` global bundles the data as a module file and a URLPattern polyfill (`urlpattern-polyfill`, MIT).
 
 ## Approaches
 
-**Pattern syntax.** Decision: URLPattern. The person chose it on 2026-11-27 among three:
+**Pattern syntax.** Decision: URLPattern, chosen on 2026-11-27 among three:
 
 | Approach | GitHub pull request | Trade-off |
 | --- | --- | --- |
@@ -55,17 +55,17 @@ The first consumer is the References panel of the `annotations` Claude Code mod,
 
 RFC 6570 URI Templates define how to build a URL from values, not how to match one, and oEmbed's `*` schemes cannot extract values; neither was a candidate.
 
-**File format.** Decision: JSON validated by JSON Schema. The person chose it on 2026-11-27 over YAML (converted to JSON for release) and TOML. Basis: every language reads JSON with its standard library, and JSON Schema validates contributions in CI.
+**File format.** Decision: JSON validated by JSON Schema, chosen on 2026-11-27 over YAML (converted to JSON for release) and TOML. Basis: every language reads JSON with its standard library, and JSON Schema validates contributions in CI.
 
 **Using an existing dataset or API.** Not taken. v2fly `domain-list-community` (MIT, 1,558 lists) maps domains to companies for traffic routing and has no display names, no types, and no documentation-site split. oEmbed's provider list (411 providers) covers media sites, not work tools. Brand data APIs (Context.dev, formerly Brand.dev) answer per domain over the network and return companies, not products.
 
-**Patterns whose path is groups only.** Decision: such a pattern is not allowed where the service also serves its own pages at those paths. GitHub repositories and user pages get the service and no type. The person decided on 2026-11-27, over listing every reserved path in an exclusion field.
+**Patterns whose path is groups only.** Decision: such a pattern is not allowed where the service also serves its own pages at those paths. GitHub repositories and user pages get the service and no type. Decided on 2026-11-27, over listing every reserved path in an exclusion field.
 - Basis: an exclusion list is never known to be complete, and each path the service adds gives wrong types until someone notices.
 - Cost: `github.com/acme/web` gives `{ service: github }` with no type.
 
 ## Data model
 
-The person decided on 2026-11-27: the names `service`, `type`, and `label`, the repository name, one level of service per product, and the three decisions in Matching. The rest is the agent's call, open to change.
+Decided on 2026-11-27: the names `service`, `type`, and `label`, the repository name, one level of service per product, and the three decisions in Matching. The rest is open to change.
 
 ### A service
 
@@ -111,7 +111,7 @@ One file per service, `services/<id>.json`:
 | `examples` | URLs that must give this service and no type. |
 | `nonExamples` | URLs near this service that must give no result: documentation, status, and marketing hosts. |
 
-Decision: `id` and `name` follow the product's current name; when the product is renamed, both change with it and the old hosts stay in its `patterns` (Coda is `superhuman-docs`). The person decided on 2026-11-30.
+Decision: `id` and `name` follow the product's current name; when the product is renamed, both change with it and the old hosts stay in its `patterns` (Coda is `superhuman-docs`). Decided on 2026-11-30.
 
 A product is one service even when it shares a host with another: `jira` and `confluence` on `:site.atlassian.net` (Confluence under `/wiki`), `figma` and `figjam` on `www.figma.com` (FigJam under `/board`), and `google-docs`, `google-sheets`, `google-slides` on `docs.google.com`, and `sharepoint`, `onedrive`, `microsoft-word`, `microsoft-excel`, `microsoft-powerpoint`, `microsoft-loop` on `*.sharepoint.com` (Office share links under `/:w:/`, `/:x:/`, `/:p:/`, Loop under `/:fl:/`; OneDrive on the `-my` host). Service `patterns` tell them apart by path.
 
@@ -119,7 +119,7 @@ A product is one service even when it shares a host with another: `jira` and `co
 
 A type is one string, `<domain>/<kind>`: `code/pull-request`, `work/issue`, `ops/error`. The domain says which area of work the object belongs to; the kind says what it is there. A consumer groups by the part before the slash and compares whole strings.
 
-Decision: two levels in one string, the shape of MIME types (RFC 6838) and Open Graph's `video.movie`. The person chose it on 2026-11-30.
+Decision: two levels in one string, the shape of MIME types (RFC 6838) and Open Graph's `video.movie`, chosen on 2026-11-30.
 - Basis: a kind needs to be unique only within its domain, so different areas can use their own word for their own concept (a spreadsheet-like base in `data`, an infrastructure database elsewhere); and a consumer that does not know a kind still knows its domain.
 - Basis for one string over a separate field: the string alone identifies the type, so comparing types cannot mix two domains by mistake.
 - Cost: renaming a domain renames every type in it (a major change).
@@ -138,7 +138,7 @@ Two naming rules, applied within a domain:
 - One concept across services gets one name, the one most tools use. A GitLab merge request is a `code/pull-request`.
 - The same word for different concepts gets different names. A Sentry "issue" is a group of errors, so it is an `ops/error`, not a `work/issue`.
 
-The person approved the domains and their types on 2026-11-30, and `code/notebook`, `data/dataset`, `data/chart`, `data/dashboard`, and `ops/feature-flag` on 2026-12-01:
+The domains and their types were decided on 2026-11-30, and `code/notebook`, `data/dataset`, `data/chart`, `data/dashboard`, and `ops/feature-flag` on 2026-12-01:
 
 | Domain | Type | Examples |
 | --- | --- | --- |
@@ -185,9 +185,9 @@ A repository or a user page is not a type yet: on the services named here its pa
 
 Given a URL:
 
-1. Parse it with the WHATWG URL parser. A string that does not parse gives no result.
+1. Parse it with the WHATWG URL parser. A string that does not parse, or a scheme other than `http` and `https`, gives no result.
 2. Find the service whose `patterns` match. No URL may match two services; CI checks this with every example. None matches: no result.
-3. Try that service's type entries in order, and each entry's patterns in order. For a pattern that matches, read each `search` entry's query parameter with `URLSearchParams`; if one is missing, go on with the next pattern. The first pattern that passes decides the type. None passes: the result is the service alone.
+3. Try that service's type entries in order, and each entry's patterns in order. For a pattern that matches, read each `search` entry's query parameter with `URLSearchParams`; if one is missing or empty, go on with the next pattern. The first pattern that passes decides the type. None passes: the result is the service alone.
 4. Collect the group values from every URLPattern component, percent-decoded, and the `search` values. A group name appears in at most one component of a pattern.
 5. If the entry has a label template, fill it.
 
@@ -202,7 +202,7 @@ https://docs.github.com/en/actions    → no result
 
 Rules for patterns, checked in CI where they can be:
 
-- A regexp group holds one ASCII character class followed by `+` or a fixed count `{N}`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`, `:id([0-9a-f]{32})`. A negated class (`[^/]`) and an escape inside the class are not ASCII classes and are rejected. Decision: the person approved on 2026-11-27 using URLPattern's regexp groups this far, so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
+- A regexp group holds one ASCII character class followed by `+` or a fixed count `{N}`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`, `:id([0-9a-f]{32})`. A negated class (`[^/]`) and an escape inside the class are not ASCII classes and are rejected. Decision: URLPattern's regexp groups are used this far (2026-11-27), so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
 - Every URL a type pattern matches is of that type. A pattern whose path is groups only is allowed only where the service serves nothing else at those paths (`https://youtu.be/:id`), and its `nonExamples` show the reserved paths it does not reach.
 - Type patterns lie inside their service's `patterns`: every type example also matches the service.
 - Patterns name the scheme and host explicitly. Hosts with a tenant part use a named group: `https://:site.atlassian.net/browse/:key`.
@@ -232,7 +232,7 @@ tests/               the CI check, in one language
 
 ## Distribution
 
-Decision: two channels, chosen by the person on 2026-11-27.
+Decision: two channels, chosen on 2026-11-27.
 
 - **GitHub Releases.** Each tag attaches `urldex.json`, every service and the vocabulary in one file, and the schemas.
 - **npm, data only.** A package holding the same JSON and schemas, with no code, the way `mime-db` ships its data. JavaScript users get version ranges and update notices from their tools.
@@ -259,21 +259,19 @@ The check is written in one language. The examples are the conformance suite for
 
 ## License
 
-Agent's call: CC0-1.0 for the data, so anyone can embed it without attribution; simple-icons publishes its data the same way.
+Decision: CC0-1.0 for the data, so anyone can embed it without attribution; simple-icons publishes its data the same way.
 
 ## First release
 
-- Agent's call: about 100–150 services that developers and product teams link to, chosen for how widely they are used, not from one person's history.
+- About 100–150 services that developers and product teams link to, chosen for how widely they are used, not from one person's history.
 - Each service covers its main work objects first; rarer pages can follow.
 
 ## The first consumer
 
-The `annotations` mod replaces its own `kindOf` and `shortName` (`claude/mods/annotations/hooks/extract.ts` in the `personal` repository) with this data:
+A link panel in a desktop app replaces its own host table with this data:
 
-- Its References panel groups web links by service.
+- It groups web links by service.
 - It names a bare URL by its label, and keeps its present host-and-path form when the result has no label.
-
-That change is its own task in that repository, after the first release.
 
 ## Left to the builder
 
