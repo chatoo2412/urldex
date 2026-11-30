@@ -10,12 +10,7 @@ function readJson(path: string): any {
 }
 
 function serviceFiles(): string[] {
-  try {
-    return readdirSync(new URL('services/', root)).filter((it) => it.endsWith('.json'))
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
-    throw error
-  }
+  return readdirSync(new URL('services/', root)).filter((it) => it.endsWith('.json'))
 }
 
 const ajv = new Ajv2020({ strict: true, allErrors: true })

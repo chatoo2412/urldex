@@ -69,7 +69,7 @@ describe('catalog', () => {
     )
   })
 
-  test('every regexp group is one ASCII character class with `+`', () => {
+  test('every regexp group is one ASCII character class with `+` or a fixed count', () => {
     const problems: string[] = []
     for (const service of catalog.services) {
       for (const pattern of allPatterns(service)) {
