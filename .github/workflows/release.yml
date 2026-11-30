@@ -32,10 +32,10 @@ jobs:
       - run: npm run build
       - name: Copy the bundle to the package root
         run: cp dist/urldex.json urldex.json
+      - name: Publish to npm
+        run: npm publish --provenance --access public
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: gh release create "$TAG" dist/urldex.json types.json schemas/*.json --generate-notes
-      - name: Publish to npm
-        run: npm publish --provenance --access public
