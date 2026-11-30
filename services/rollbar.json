@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "rollbar",
+  "name": "Rollbar",
+  "homepage": "https://rollbar.com",
+  "patterns": ["https://app.rollbar.com/*", "https://rollbar.com/:account/:project/items/*"],
+  "types": [
+    {
+      "type": "ops/error",
+      "patterns": [
+        "https://app.rollbar.com/a/:account/fix/item/:project/:counter([0-9]+){/*}?",
+        "https://rollbar.com/:account/:project/items/:counter([0-9]+){/*}?"
+      ],
+      "label": "{project}#{counter}",
+      "examples": [
+        { "url": "https://app.rollbar.com/a/komagata/fix/item/Bootcamp/2386", "label": "Bootcamp#2386" },
+        { "url": "https://app.rollbar.com/a/komagata/fix/item/Bootcamp/2386/", "label": "Bootcamp#2386" },
+        { "url": "https://app.rollbar.com/a/StorIQ/fix/item/StorIQ-Web/13680/occurrence/372466172341#detail", "label": "StorIQ-Web#13680" },
+        { "url": "https://rollbar.com/rivkah/Test-PHP/items/2/", "label": "Test-PHP#2" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.rollbar.com/a/Twilio/fix/items?from=all&prj=80393&env=stage&isSnoozed=false" }],
+  "nonExamples": ["https://docs.rollbar.com/docs/resolve-via-commits", "https://status.rollbar.com", "https://rollbar.com/pricing/"]
+}

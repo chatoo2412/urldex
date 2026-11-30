@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "logrocket",
+  "name": "LogRocket",
+  "homepage": "https://logrocket.com",
+  "patterns": ["https://app.logrocket.com/*"],
+  "types": [],
+  "examples": [{ "url": "https://app.logrocket.com/" }, { "url": "https://app.logrocket.com/acme/web/sessions" }],
+  "nonExamples": ["https://docs.logrocket.com/docs", "https://status.logrocket.com", "https://logrocket.com/pricing"]
+}

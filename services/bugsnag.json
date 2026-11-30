@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "bugsnag",
+  "name": "BugSnag",
+  "homepage": "https://www.bugsnag.com",
+  "patterns": ["https://app.bugsnag.com/*", "https://app.bugsnag.smartbear.com/*"],
+  "types": [
+    {
+      "type": "ops/error",
+      "patterns": [
+        "https://app.bugsnag.com/:org/:project/errors/:id([0-9a-f]{24}){/*}?",
+        "https://app.bugsnag.smartbear.com/:org/:project/errors/:id([0-9a-f]{24}){/*}?"
+      ],
+      "examples": [
+        { "url": "https://app.bugsnag.com/example-org/example-api/errors/60cb09e86dc3a70007391ba2" },
+        { "url": "https://app.bugsnag.com/example-org/example-api/errors/60cb09e86dc3a70007391ba2/" },
+        { "url": "https://app.bugsnag.com/acme/web-app/errors/66f8e1c2a7b9e10001a1b2c4?event_id=66f8e1c2a7b9e10001a1b2c3" },
+        { "url": "https://app.bugsnag.smartbear.com/acme/web-app/errors/66f8e1c2a7b9e10001a1b2c4" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://app.bugsnag.com/acme/web-app/errors" }, { "url": "https://app.bugsnag.com/accounts/acme" }],
+  "nonExamples": ["https://docs.bugsnag.com/", "https://status.bugsnag.com", "https://www.bugsnag.com/pricing/"]
+}

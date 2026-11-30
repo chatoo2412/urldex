@@ -1,0 +1,43 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "honeycomb",
+  "name": "Honeycomb",
+  "homepage": "https://www.honeycomb.io",
+  "patterns": ["https://ui.honeycomb.io/*", "https://ui.eu1.honeycomb.io/*"],
+  "types": [
+    {
+      "type": "ops/dashboard",
+      "patterns": [
+        "https://ui.honeycomb.io/:team/environments/:env/board/:id([A-Za-z0-9_]+)/:name{/}?",
+        "https://ui.eu1.honeycomb.io/:team/environments/:env/board/:id([A-Za-z0-9_]+)/:name{/}?"
+      ],
+      "label": "{name}",
+      "examples": [
+        {
+          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health",
+          "label": "Service-Health"
+        },
+        {
+          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health/",
+          "label": "Service-Health"
+        },
+        {
+          "url": "https://ui.eu1.honeycomb.io/acme/environments/production/board/3i_AHeVpefRW/overview",
+          "label": "overview"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "url": "https://ui.honeycomb.io/myteam/environments/myenvironment/board/2NeeaE9bBLd"
+    },
+    {
+      "url": "https://ui.honeycomb.io/acme/environments/production/boards"
+    },
+    {
+      "url": "https://ui.honeycomb.io/acme/environments/production/datasets/api/home"
+    }
+  ],
+  "nonExamples": ["https://docs.honeycomb.io/", "https://status.honeycomb.io", "https://www.honeycomb.io/pricing"]
+}

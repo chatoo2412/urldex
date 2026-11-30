@@ -167,9 +167,10 @@ The person approved the domains and their types on 2026-11-30:
 | `calendar` | `calendar/event` | Google Calendar events |
 | | `calendar/meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
 | `media` | `media/video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
-| `ops` | `ops/error` | Sentry issues |
-| | `ops/dashboard` | Grafana, Datadog, Smartsheet dashboards |
-| | `ops/incident` | PagerDuty, incident.io incidents |
+| `ops` | `ops/error` | Sentry issues; BugSnag errors; Rollbar items |
+| | `ops/dashboard` | Grafana, Datadog, New Relic, Smartsheet dashboards; Honeycomb boards |
+| | `ops/incident` | PagerDuty, incident.io, Opsgenie incidents |
+| | `ops/feature-flag` | LaunchDarkly feature flags |
 | `community` | `community/question` | Stack Overflow questions |
 | | `community/discussion` | GitHub Discussions |
 | `ai` | `ai/conversation` | claude.ai, ChatGPT conversations |

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "opsgenie",
+  "name": "Opsgenie",
+  "homepage": "https://www.atlassian.com/software/opsgenie",
+  "patterns": ["https://:account.app.opsgenie.com/*", "https://:account.app.eu.opsgenie.com/*"],
+  "types": [
+    {
+      "type": "ops/incident",
+      "patterns": [
+        "https://:account.app.opsgenie.com/incident/detail/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/*}?",
+        "https://:account.app.eu.opsgenie.com/incident/detail/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/*}?"
+      ],
+      "examples": [
+        { "url": "https://mydomain.app.opsgenie.com/incident/detail/652f14b3-019a-4d4c-8b83-e4da527a416c" },
+        { "url": "https://mydomain.app.opsgenie.com/incident/detail/652f14b3-019a-4d4c-8b83-e4da527a416c/" },
+        { "url": "https://acme.app.eu.opsgenie.com/incident/detail/652f14b3-019a-4d4c-8b83-e4da527a416c" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://acme.app.opsgenie.com/alert/detail/d501a1a7-34a3-4b50-bdc5-65bc247785dd-1643107091053/details" },
+    { "url": "https://acme.app.opsgenie.com/incident/list" }
+  ],
+  "nonExamples": ["https://support.atlassian.com/opsgenie/", "https://docs.opsgenie.com/docs/incident-api", "https://opsgenie.status.atlassian.com"]
+}

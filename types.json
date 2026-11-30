@@ -123,6 +123,9 @@
     "ops/incident": {
       "name": "Incident"
     },
+    "ops/feature-flag": {
+      "name": "Feature flag"
+    },
     "community/question": {
       "name": "Question"
     },

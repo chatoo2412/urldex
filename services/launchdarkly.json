@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "launchdarkly",
+  "name": "LaunchDarkly",
+  "homepage": "https://launchdarkly.com",
+  "patterns": ["https://app.launchdarkly.com/*"],
+  "types": [
+    {
+      "type": "ops/feature-flag",
+      "patterns": ["https://app.launchdarkly.com/:project/:env/features/:flag{/}?"],
+      "label": "{flag}",
+      "examples": [
+        { "url": "https://app.launchdarkly.com/default/my-environment/features/client-side-flag", "label": "client-side-flag" },
+        { "url": "https://app.launchdarkly.com/default/local/features/ld-example-release-new-search/", "label": "ld-example-release-new-search" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.launchdarkly.com/projects/default/flags?env=test&selected-env=test" },
+    { "url": "https://app.launchdarkly.com/settings/sdk-keys?projKey=default&envKey=production" }
+  ],
+  "nonExamples": ["https://launchdarkly.com/docs/home", "https://status.launchdarkly.com", "https://launchdarkly.com/pricing/"]
+}

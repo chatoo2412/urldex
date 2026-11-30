@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "new-relic",
+  "name": "New Relic",
+  "homepage": "https://newrelic.com",
+  "patterns": ["https://one.newrelic.com/*", "https://one.eu.newrelic.com/*"],
+  "types": [
+    {
+      "type": "ops/dashboard",
+      "patterns": ["https://one.newrelic.com/dashboards/detail/:guid{/}?", "https://one.eu.newrelic.com/dashboards/detail/:guid{/}?"],
+      "examples": [
+        { "url": "https://one.newrelic.com/dashboards/detail/NTI0OTgwOXxWSVp8REFTSEJPQVJEfGRhOjEwMzk0MzI2" },
+        { "url": "https://one.newrelic.com/dashboards/detail/NTI0OTgwOXxWSVp8REFTSEJPQVJEfGRhOjEwMzk0MzI2/" },
+        {
+          "url": "https://one.newrelic.com/dashboards/detail/NTI0OTgwOXxWSVp8REFTSEJPQVJEfGRhOjEwMzk0MzI2?account=5249809&begin=1777440847819&end=1777484047819&state=a10e33a8-a2c9-3dee-999b-887ef9fa5b21"
+        },
+        { "url": "https://one.eu.newrelic.com/dashboards/detail/NTI0OTgwOXxWSVp8REFTSEJPQVJEfGRhOjEwMzk0MzI2" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://one.newrelic.com/dashboards" }, { "url": "https://one.newrelic.com/errors-inbox" }],
+  "nonExamples": [
+    "https://docs.newrelic.com/docs/query-your-data/explore-query-data/dashboards/introduction-dashboards/",
+    "https://status.newrelic.com",
+    "https://newrelic.com/pricing"
+  ]
+}
