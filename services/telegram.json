@@ -6,7 +6,7 @@
   "patterns": ["https://t.me/*", "https://telegram.me/*", "https://web.telegram.org/*"],
   "types": [
     {
-      "type": "message",
+      "type": "chat/message",
       "patterns": [
         "https://t.me/c/:chat([0-9]+)/:message([0-9]+){/}?",
         "https://t.me/c/:chat([0-9]+)/:thread([0-9]+)/:message([0-9]+){/}?",

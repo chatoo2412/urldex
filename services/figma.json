@@ -11,18 +11,18 @@
   ],
   "types": [
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/branch/:branch([A-Za-z0-9]+)/:name{/*}?"],
       "label": "{name}",
       "examples": [{ "url": "https://www.figma.com/design/abc123/branch/def456/MyFile?node-id=10-20", "label": "MyFile" }]
     },
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/branch/:branch([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://www.figma.com/design/abc123/branch/def456" }, { "url": "https://www.figma.com/design/abc123/branch/def456/" }]
     },
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+)/:name{/*}?"],
       "label": "{name}",
       "examples": [
@@ -32,12 +32,12 @@
       ]
     },
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://www.figma.com/design/:key([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://www.figma.com/design/BAZsTPbh6W1r66Bdo" }]
     },
     {
-      "type": "prototype",
+      "type": "design/prototype",
       "patterns": ["https://www.figma.com/proto/:key([A-Za-z0-9]+)/:name{/*}?"],
       "label": "{name}",
       "examples": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "type": "prototype",
+      "type": "design/prototype",
       "patterns": ["https://www.figma.com/proto/:key([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://www.figma.com/proto/AZBcScMePxSpiX9j" }]
     }

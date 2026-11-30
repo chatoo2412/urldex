@@ -6,7 +6,7 @@
   "patterns": ["https://drive.google.com/*"],
   "types": [
     {
-      "type": "folder",
+      "type": "storage/folder",
       "patterns": ["https://drive.google.com/drive/folders/:id{/}?", "https://drive.google.com/drive/u/:user([0-9]+)/folders/:id{/}?"],
       "examples": [
         { "url": "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345" },
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "file",
+      "type": "storage/file",
       "patterns": ["https://drive.google.com/file/d/:id{/*}?"],
       "examples": [
         { "url": "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view" },

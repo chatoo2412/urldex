@@ -6,7 +6,7 @@
   "patterns": ["https://:account.wistia.com/medias/*", "https://:account.wistia.com/s/*"],
   "types": [
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": ["https://:account.wistia.com/medias/:id([a-z0-9]{10}){/*}?"],
       "examples": [
         { "url": "https://wistia-help-center-videos.wistia.com/medias/o757lrz0cs" },

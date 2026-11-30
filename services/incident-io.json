@@ -6,7 +6,7 @@
   "patterns": ["https://app.incident.io/*"],
   "types": [
     {
-      "type": "incident",
+      "type": "ops/incident",
       "patterns": ["https://app.incident.io/:org/incidents/:number([0-9]+){/}?"],
       "examples": [
         { "url": "https://app.incident.io/acme/incidents/123" },

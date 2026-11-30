@@ -6,7 +6,7 @@
   "patterns": ["https://app.todoist.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://app.todoist.com/app/task/:task{/}?"],
       "examples": [
         { "url": "https://app.todoist.com/app/task/6XR4GqQQCW6Gv9h4" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "project",
+      "type": "work/project",
       "patterns": ["https://app.todoist.com/app/project/:project{/}?"],
       "examples": [{ "url": "https://app.todoist.com/app/project/inbox-6XR4GqQQCW6Gv9h4" }, { "url": "https://app.todoist.com/app/project/6XR4GqQQCW6Gv9h4/" }]
     }

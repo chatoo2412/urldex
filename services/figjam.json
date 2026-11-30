@@ -6,7 +6,7 @@
   "patterns": ["https://www.figma.com/board{/*}?"],
   "types": [
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+)/:name{/*}?"],
       "label": "{name}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": ["https://www.figma.com/board/:key([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo" }, { "url": "https://www.figma.com/board/BAZsTPbh6W1r66Bdo/" }]
     }

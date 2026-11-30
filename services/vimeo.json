@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?vimeo.com/*", "https://player.vimeo.com/*"],
   "types": [
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": [
         "https://{www.}?vimeo.com/:id([0-9]+){/}?",
         "https://{www.}?vimeo.com/:id([0-9]+)/:hash([0-9a-f]+){/}?",

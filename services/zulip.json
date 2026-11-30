@@ -6,7 +6,7 @@
   "patterns": ["https://:org.zulipchat.com/*", "https://chat.zulip.org/*"],
   "types": [
     {
-      "type": "message",
+      "type": "chat/message",
       "patterns": [
         "https://:org.zulipchat.com/?*#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)",
         "https://chat.zulip.org/?*#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)"

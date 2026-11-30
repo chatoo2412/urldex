@@ -6,7 +6,7 @@
   "patterns": ["https://rubygems.org/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://rubygems.org/gems/:name{/*}?"],
       "label": "{name}",
       "examples": [

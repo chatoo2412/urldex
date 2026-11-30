@@ -6,7 +6,7 @@
   "patterns": ["https://gitlab.com/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://gitlab.com/:path+/-/merge_requests/:number([0-9]+){/*}?"],
       "label": "{path}!{number}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://gitlab.com/:path+/-/issues/:number([0-9]+){/}?"],
       "label": "{path}#{number}",
       "examples": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://gitlab.com/:path+/-/commit/:sha([0-9a-f]+){/*}?"],
       "label": "{path}@{sha:7}",
       "examples": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "type": "source-file",
+      "type": "code/source-file",
       "patterns": ["https://gitlab.com/:path+/-/blob/:ref{/:dir}*/:file{/}?"],
       "label": "{file}",
       "examples": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://gitlab.com/:path+/-/pipelines/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://gitlab.com/acme/web/-/pipelines/1234567890" },

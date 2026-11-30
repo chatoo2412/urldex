@@ -6,7 +6,7 @@
   "patterns": ["https://pypi.org/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://pypi.org/project/:name{/*}?"],
       "label": "{name}",
       "examples": [

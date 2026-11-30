@@ -6,7 +6,7 @@
   "patterns": ["https://miro.com/app{/*}?"],
   "types": [
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": ["https://miro.com/app/board/:id{/}?"],
       "examples": [
         { "url": "https://miro.com/app/board/uXjVOD50NUI=/" },

@@ -10,7 +10,7 @@
   ],
   "types": [
     {
-      "type": "message",
+      "type": "chat/message",
       "patterns": [
         "https://:workspace.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+){/}?",
         "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+)/p:ts([0-9]+){/}?"
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "type": "channel",
+      "type": "chat/channel",
       "patterns": [
         "https://:workspace.slack.com/archives/:channel([A-Z0-9]+){/}?",
         "https://:workspace.enterprise.slack.com/archives/:channel([A-Z0-9]+){/}?",

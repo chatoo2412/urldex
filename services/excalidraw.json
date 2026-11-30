@@ -6,7 +6,7 @@
   "patterns": ["https://excalidraw.com/*"],
   "types": [
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": ["https://excalidraw.com/?*#json=:id,:key", "https://excalidraw.com/?*#room=:room,:key"],
       "examples": [
         { "url": "https://excalidraw.com/#json=5aBcD-eFgHiJkLmNoPqRs,Tu_VwXyZ0123456789abcd" },

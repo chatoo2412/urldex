@@ -6,7 +6,7 @@
   "patterns": ["https://lucid.app/lucidchart/*"],
   "types": [
     {
-      "type": "diagram",
+      "type": "design/diagram",
       "patterns": ["https://lucid.app/lucidchart/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/*}?"],
       "examples": [
         { "url": "https://lucid.app/lucidchart/a93c54cd-56fd-48e4-824f-9793fd9bf93f/edit?viewport_loc=-60%2C-104%2C3655%2C2970%2C0_0&invitationId=inv_a93c54cd" },

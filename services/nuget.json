@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?nuget.org/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": [
         "https://{www.}?nuget.org/packages/:id{/}?",
         "https://{www.}?nuget.org/packages/:id/:version([0-9.]+){/*}?"

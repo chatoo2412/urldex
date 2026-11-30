@@ -6,7 +6,7 @@
   "patterns": ["https://:site.slite.com/app{/*}?"],
   "types": [
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://:site.slite.com/app/docs/:id{/}?"],
       "examples": [{ "url": "https://acme.slite.com/app/docs/abc123xyz" }, { "url": "https://acme.slite.com/app/docs/abc123xyz/" }]
     }

@@ -6,7 +6,7 @@
   "patterns": ["https://stackoverflow.com/*"],
   "types": [
     {
-      "type": "question",
+      "type": "community/question",
       "patterns": ["https://stackoverflow.com/questions/:id([0-9]+)/:slug{/*}?"],
       "label": "{slug}",
       "examples": [
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "type": "question",
+      "type": "community/question",
       "patterns": ["https://stackoverflow.com/questions/:id([0-9]+){/}?", "https://stackoverflow.com/q/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://stackoverflow.com/questions/11227809" },

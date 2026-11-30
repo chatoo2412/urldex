@@ -6,7 +6,7 @@
   "patterns": ["https://app.plane.so/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://app.plane.so/:workspace/browse/:project([A-Z0-9]+)-:number([0-9]+){/}?"],
       "label": "{project}-{number}",
       "examples": [

@@ -6,7 +6,7 @@
   "patterns": ["https://docs.google.com/spreadsheets{/*}?"],
   "types": [
     {
-      "type": "spreadsheet",
+      "type": "data/spreadsheet",
       "patterns": [
         "https://docs.google.com/spreadsheets/d/e/:id{/*}?",
         "https://docs.google.com/spreadsheets/d/:id{/*}?",

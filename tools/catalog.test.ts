@@ -56,6 +56,19 @@ describe('catalog', () => {
     assert.deepStrictEqual(problems, [])
   })
 
+  test('every type belongs to a domain in types.json', () => {
+    const problems = Object.keys(catalog.types).filter((it) => !Object.hasOwn(catalog.domains, it.split('/')[0]!))
+    assert.deepStrictEqual(problems, [])
+  })
+
+  test('every domain in types.json is used by some type', () => {
+    const used = new Set(Object.keys(catalog.types).map((it) => it.split('/')[0]))
+    assert.deepStrictEqual(
+      Object.keys(catalog.domains).filter((it) => !used.has(it)),
+      [],
+    )
+  })
+
   test('every regexp group is one ASCII character class with `+`', () => {
     const problems: string[] = []
     for (const service of catalog.services) {
@@ -186,7 +199,7 @@ describe('label name check', () => {
       name: 'X',
       homepage: 'https://x.test',
       patterns: ['https://x.test/*'],
-      types: [{ type: 'item', patterns: [pattern], label, examples: [{ url: 'https://x.test/o/k' }] }],
+      types: [{ type: 'work/item', patterns: [pattern], label, examples: [{ url: 'https://x.test/o/k' }] }],
     }
   }
 

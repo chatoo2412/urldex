@@ -6,7 +6,7 @@
   "patterns": ["https://buildkite.com/:org/:pipeline/builds{/*}?"],
   "types": [
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://buildkite.com/:org/:pipeline/builds/:number([0-9]+){/}?"],
       "examples": [
         { "url": "https://buildkite.com/acme/web/builds/457" },

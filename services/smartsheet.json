@@ -6,7 +6,7 @@
   "patterns": ["https://app.smartsheet.com/*", "https://app.smartsheet.eu/*"],
   "types": [
     {
-      "type": "spreadsheet",
+      "type": "data/spreadsheet",
       "patterns": ["https://app.smartsheet.com/sheets/:id([A-Za-z0-9]+){/}?"],
       "examples": [
         { "url": "https://app.smartsheet.com/sheets/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": ["https://app.smartsheet.com/dashboards/:id([A-Za-z0-9]+){/}?"],
       "examples": [
         { "url": "https://app.smartsheet.com/dashboards/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71" },

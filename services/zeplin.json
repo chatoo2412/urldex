@@ -6,7 +6,7 @@
   "patterns": ["https://app.zeplin.io/*", "https://zpl.io/*"],
   "types": [
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://app.zeplin.io/project/:project([0-9a-f]{24})/screen/:screen([0-9a-f]{24}){/*}?"],
       "examples": [
         { "url": "https://app.zeplin.io/project/5dc58aab3e642c2378109a03/screen/5e1e1b8a45d97eab11c0ffee" },

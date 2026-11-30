@@ -6,7 +6,7 @@
   "patterns": ["https://dev.azure.com/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://dev.azure.com/:org/:project/_git/:repo/pullrequest/:number([0-9]+){/}?"],
       "label": "{project}/{repo}!{number}",
       "examples": [
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://dev.azure.com/:org/:project/_workitems/edit/:id([0-9]+){/}?"],
       "label": "{project}#{id}",
       "examples": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://dev.azure.com/:org/:project/_git/:repo/commit/:sha([0-9a-f]+){/}?"],
       "label": "{project}/{repo}@{sha:7}",
       "examples": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://dev.azure.com/:org/:project/_build/results{/}?"],
       "search": { "id": "buildId" },
       "examples": [

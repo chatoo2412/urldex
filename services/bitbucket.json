@@ -6,7 +6,7 @@
   "patterns": ["https://bitbucket.org/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://bitbucket.org/:workspace/:repo/pull-requests/:number([0-9]+){/*}?"],
       "label": "{workspace}/{repo}#{number}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://bitbucket.org/:workspace/:repo/issues/:number([0-9]+){/*}?"],
       "label": "{workspace}/{repo}#{number}",
       "examples": [
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://bitbucket.org/:workspace/:repo/commits/:sha([0-9a-f]+){/}?"],
       "label": "{workspace}/{repo}@{sha:7}",
       "examples": [
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://bitbucket.org/:workspace/:repo/pipelines/results/:number([0-9]+){/*}?"],
       "examples": [
         { "url": "https://bitbucket.org/acme/web/pipelines/results/123" },

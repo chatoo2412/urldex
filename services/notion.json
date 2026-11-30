@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?notion.so/*", "https://:site.notion.site/*"],
   "types": [
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": [
         "https://{www.}?notion.so/:workspace/:title-:id([0-9a-f]{32}){/}?",
         "https://{www.}?notion.so/:title-:id([0-9a-f]{32}){/}?",

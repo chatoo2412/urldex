@@ -6,7 +6,7 @@
   "patterns": ["https://www.canva.com/design{/*}?"],
   "types": [
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://www.canva.com/design/DA:id([A-Za-z0-9]+){/*}?"],
       "examples": [
         { "url": "https://www.canva.com/design/DAFVztcvd9z/edit" },

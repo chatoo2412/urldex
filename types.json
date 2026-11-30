@@ -1,96 +1,136 @@
 {
   "$schema": "./schemas/types.schema.json",
-  "pull-request": {
-    "name": "Pull request"
+  "domains": {
+    "code": {
+      "name": "Code"
+    },
+    "work": {
+      "name": "Work"
+    },
+    "doc": {
+      "name": "Documents"
+    },
+    "data": {
+      "name": "Data"
+    },
+    "storage": {
+      "name": "Storage"
+    },
+    "design": {
+      "name": "Design"
+    },
+    "chat": {
+      "name": "Chat"
+    },
+    "calendar": {
+      "name": "Calendar"
+    },
+    "media": {
+      "name": "Media"
+    },
+    "ops": {
+      "name": "Operations"
+    },
+    "community": {
+      "name": "Community"
+    },
+    "ai": {
+      "name": "AI"
+    }
   },
-  "commit": {
-    "name": "Commit"
-  },
-  "source-file": {
-    "name": "Source file"
-  },
-  "release": {
-    "name": "Release"
-  },
-  "workflow-run": {
-    "name": "Workflow run"
-  },
-  "discussion": {
-    "name": "Discussion"
-  },
-  "issue": {
-    "name": "Issue"
-  },
-  "project": {
-    "name": "Project"
-  },
-  "document": {
-    "name": "Document"
-  },
-  "spreadsheet": {
-    "name": "Spreadsheet"
-  },
-  "presentation": {
-    "name": "Presentation"
-  },
-  "folder": {
-    "name": "Folder"
-  },
-  "file": {
-    "name": "File"
-  },
-  "design": {
-    "name": "Design"
-  },
-  "whiteboard": {
-    "name": "Whiteboard"
-  },
-  "prototype": {
-    "name": "Prototype"
-  },
-  "diagram": {
-    "name": "Diagram"
-  },
-  "message": {
-    "name": "Message"
-  },
-  "channel": {
-    "name": "Channel"
-  },
-  "video": {
-    "name": "Video"
-  },
-  "error": {
-    "name": "Error"
-  },
-  "dashboard": {
-    "name": "Dashboard"
-  },
-  "incident": {
-    "name": "Incident"
-  },
-  "conversation": {
-    "name": "Conversation"
-  },
-  "snippet": {
-    "name": "Snippet"
-  },
-  "package": {
-    "name": "Package"
-  },
-  "question": {
-    "name": "Question"
-  },
-  "database": {
-    "name": "Database"
-  },
-  "form": {
-    "name": "Form"
-  },
-  "event": {
-    "name": "Event"
-  },
-  "meeting": {
-    "name": "Meeting"
+  "types": {
+    "code/pull-request": {
+      "name": "Pull request"
+    },
+    "code/commit": {
+      "name": "Commit"
+    },
+    "code/source-file": {
+      "name": "Source file"
+    },
+    "code/release": {
+      "name": "Release"
+    },
+    "code/workflow-run": {
+      "name": "Workflow run"
+    },
+    "code/snippet": {
+      "name": "Snippet"
+    },
+    "code/package": {
+      "name": "Package"
+    },
+    "work/issue": {
+      "name": "Issue"
+    },
+    "work/project": {
+      "name": "Project"
+    },
+    "doc/document": {
+      "name": "Document"
+    },
+    "doc/presentation": {
+      "name": "Presentation"
+    },
+    "doc/form": {
+      "name": "Form"
+    },
+    "data/spreadsheet": {
+      "name": "Spreadsheet"
+    },
+    "data/database": {
+      "name": "Database"
+    },
+    "storage/folder": {
+      "name": "Folder"
+    },
+    "storage/file": {
+      "name": "File"
+    },
+    "design/design": {
+      "name": "Design"
+    },
+    "design/whiteboard": {
+      "name": "Whiteboard"
+    },
+    "design/prototype": {
+      "name": "Prototype"
+    },
+    "design/diagram": {
+      "name": "Diagram"
+    },
+    "chat/message": {
+      "name": "Message"
+    },
+    "chat/channel": {
+      "name": "Channel"
+    },
+    "calendar/event": {
+      "name": "Event"
+    },
+    "calendar/meeting": {
+      "name": "Meeting"
+    },
+    "media/video": {
+      "name": "Video"
+    },
+    "ops/error": {
+      "name": "Error"
+    },
+    "ops/dashboard": {
+      "name": "Dashboard"
+    },
+    "ops/incident": {
+      "name": "Incident"
+    },
+    "community/question": {
+      "name": "Question"
+    },
+    "community/discussion": {
+      "name": "Discussion"
+    },
+    "ai/conversation": {
+      "name": "Conversation"
+    }
   }
 }

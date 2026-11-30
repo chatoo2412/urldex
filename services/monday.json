@@ -6,7 +6,7 @@
   "patterns": ["https://:site.monday.com/boards{/*}?", "https://:site.monday.com/docs{/*}?"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://:site.monday.com/boards/:board([0-9]+)/pulses/:item([0-9]+){/*}?"],
       "examples": [
         { "url": "https://acme.monday.com/boards/3713040192/pulses/13157515785" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://:site.monday.com/docs/:id([0-9]+){/}?"],
       "examples": [{ "url": "https://acme.monday.com/docs/18412502542" }, { "url": "https://acme.monday.com/docs/18412502542/" }]
     }

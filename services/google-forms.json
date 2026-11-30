@@ -6,7 +6,7 @@
   "patterns": ["https://docs.google.com/forms{/*}?", "https://forms.gle/*"],
   "types": [
     {
-      "type": "form",
+      "type": "doc/form",
       "patterns": ["https://docs.google.com/forms/d/e/:id{/*}?", "https://docs.google.com/forms/d/:id{/*}?", "https://forms.gle/:id{/}?"],
       "examples": [
         { "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0iBLPh4suZoGW938EU1WIxzObQv_jXto0nT2U8HH2KsI5dg/viewform" },

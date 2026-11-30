@@ -6,7 +6,7 @@
   "patterns": ["https://app.clickup.com/*", "https://doc.clickup.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://app.clickup.com/t/:team([0-9]+)/:prefix([A-Za-z0-9]+)-:number([0-9]+){/}?"],
       "label": "{prefix}-{number}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://app.clickup.com/t/:team([0-9]+)/:id([a-z0-9]+){/}?", "https://app.clickup.com/t/:id([a-z0-9]+){/}?"],
       "examples": [
         { "url": "https://app.clickup.com/t/86a1b2c3d" },
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://app.clickup.com/:team([0-9]+)/docs/:doc{/*}?", "https://app.clickup.com/:team([0-9]+)/v/dc/:doc{/*}?"],
       "examples": [
         { "url": "https://app.clickup.com/9015123456/docs/8cdu0bk-1234" },

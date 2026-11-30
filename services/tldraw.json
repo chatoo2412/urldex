@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?tldraw.com/*"],
   "types": [
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": [
         "https://{www.}?tldraw.com/f/:file{/*}?",
         "https://{www.}?tldraw.com/p/:file{/}?",

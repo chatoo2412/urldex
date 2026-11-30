@@ -6,7 +6,7 @@
   "patterns": ["https://app.asana.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": [
         "https://app.asana.com/1/:workspace([0-9]+)/project/:project([0-9]+)/task/:task([0-9]+){/*}?",
         "https://app.asana.com/1/:workspace([0-9]+)/task/:task([0-9]+){/*}?",
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "type": "project",
+      "type": "work/project",
       "patterns": ["https://app.asana.com/1/:workspace([0-9]+)/project/:project([0-9]+){/}?"],
       "examples": [
         { "url": "https://app.asana.com/1/9876543/project/1200000000000001" },

@@ -6,7 +6,7 @@
   "patterns": ["https://www.loom.com/*"],
   "types": [
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": ["https://www.loom.com/share/:id{/}?", "https://www.loom.com/embed/:id{/}?"],
       "examples": [
         { "url": "https://www.loom.com/share/4c0c4d7396a543b8a55d67bcf5c0f41c" },

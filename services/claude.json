@@ -6,7 +6,7 @@
   "patterns": ["https://claude.ai/*"],
   "types": [
     {
-      "type": "conversation",
+      "type": "ai/conversation",
       "patterns": ["https://claude.ai/chat/:id{/}?", "https://claude.ai/share/:id{/}?"],
       "examples": [
         { "url": "https://claude.ai/chat/0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0" },

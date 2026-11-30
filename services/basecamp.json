@@ -6,7 +6,7 @@
   "patterns": ["https://3.basecamp.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": [
         "https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/todos/:id([0-9]+){/}?",
         "https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/card_tables/cards/:id([0-9]+){/}?"
@@ -18,12 +18,12 @@
       ]
     },
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://3.basecamp.com/:account([0-9]+)/buckets/:project([0-9]+)/documents/:id([0-9]+){/}?"],
       "examples": [{ "url": "https://3.basecamp.com/195539477/buckets/2085958502/documents/1069479521" }, { "url": "https://3.basecamp.com/195539477/buckets/2085958502/documents/1069479521/" }]
     },
     {
-      "type": "project",
+      "type": "work/project",
       "patterns": ["https://3.basecamp.com/:account([0-9]+)/projects/:id([0-9]+){/}?"],
       "examples": [{ "url": "https://3.basecamp.com/195539477/projects/2085958504" }, { "url": "https://3.basecamp.com/195539477/projects/2085958504/" }]
     }

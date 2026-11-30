@@ -17,7 +17,7 @@
   ],
   "types": [
     {
-      "type": "folder",
+      "type": "storage/folder",
       "patterns": [
         "https://:tenant([a-z0-9]+).sharepoint.com/\\:f\\:/*"
       ],

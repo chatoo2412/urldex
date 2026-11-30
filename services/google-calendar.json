@@ -6,7 +6,7 @@
   "patterns": ["https://calendar.google.com/*"],
   "types": [
     {
-      "type": "event",
+      "type": "calendar/event",
       "patterns": ["https://calendar.google.com/calendar/event{/}?"],
       "search": { "id": "eid" },
       "examples": [

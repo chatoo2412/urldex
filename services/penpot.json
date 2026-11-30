@@ -6,7 +6,7 @@
   "patterns": ["https://design.penpot.app/*"],
   "types": [
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://design.penpot.app/?*#/workspace\\?*"],
       "examples": [
         {
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "prototype",
+      "type": "design/prototype",
       "patterns": ["https://design.penpot.app/?*#/view\\?*", "https://design.penpot.app/?*#/view/*"],
       "examples": [
         {

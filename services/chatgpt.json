@@ -6,7 +6,7 @@
   "patterns": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
   "types": [
     {
-      "type": "conversation",
+      "type": "ai/conversation",
       "patterns": [
         "https://chatgpt.com/c/:id{/}?",
         "https://chatgpt.com/share/:id{/}?",

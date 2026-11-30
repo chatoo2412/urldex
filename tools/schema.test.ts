@@ -30,7 +30,7 @@ function validService(): any {
     patterns: ['https://github.com/*'],
     types: [
       {
-        type: 'pull-request',
+        type: 'code/pull-request',
         patterns: ['https://github.com/:owner/:repo/pull/:number{/*}?'],
         label: '{owner}/{repo}#{number}',
         examples: [{ url: 'https://github.com/acme/web/pull/42', label: 'acme/web#42' }],
@@ -75,6 +75,26 @@ describe('schemas', () => {
 
   test('the schema rejects an unknown property', () => {
     assert.equal(validateService({ ...validService(), colour: 'x' }), false)
+  })
+
+  test('the schema rejects a type without a domain', () => {
+    const service = validService()
+    service.types[0].type = 'pull-request'
+    assert.equal(validateService(service), false)
+  })
+
+  test('the types schema rejects a type key without a domain', () => {
+    const types = readJson('types.json')
+    assert.equal(validateTypes({ ...types, types: { ...types.types, issue: { name: 'Issue' } } }), false)
+  })
+
+  test('the types schema rejects a domain key with a slash', () => {
+    const types = readJson('types.json')
+    assert.equal(validateTypes({ ...types, domains: { ...types.domains, 'a/b': { name: 'AB' } } }), false)
+  })
+
+  test('the types schema rejects an unknown top-level property', () => {
+    assert.equal(validateTypes({ ...readJson('types.json'), colour: 'x' }), false)
   })
 
   test('the schema rejects a type entry without examples', () => {

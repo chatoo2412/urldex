@@ -6,7 +6,7 @@
   "patterns": ["https://app.datadoghq.com/*", "https://app.datadoghq.eu/*"],
   "types": [
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": [
         "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name{/}?",
         "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+)/:name{/}?"
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": [
         "https://app.datadoghq.com/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+){/}?",
         "https://app.datadoghq.eu/dashboard/:a([a-z0-9]+)-:b([a-z0-9]+)-:c([a-z0-9]+){/}?"

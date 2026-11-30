@@ -4,10 +4,26 @@
   "title": "urldex type vocabulary",
   "type": "object",
   "properties": {
-    "$schema": { "type": "string" }
+    "$schema": { "type": "string" },
+    "domains": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": { "$ref": "#/$defs/named" }
+      },
+      "additionalProperties": false
+    },
+    "types": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$": { "$ref": "#/$defs/named" }
+      },
+      "additionalProperties": false
+    }
   },
-  "patternProperties": {
-    "^[a-z][a-z0-9-]*$": {
+  "required": ["domains", "types"],
+  "additionalProperties": false,
+  "$defs": {
+    "named": {
       "type": "object",
       "properties": {
         "name": { "type": "string", "minLength": 1 }
@@ -15,6 +31,5 @@
       "required": ["name"],
       "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  }
 }

@@ -12,7 +12,7 @@
   ],
   "types": [
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://docs.superhuman.com/d/:doc{/*}?", "https://coda.io/d/:doc{/*}?"],
       "examples": [
         { "url": "https://docs.superhuman.com/d/_dAbCDeFGH" },

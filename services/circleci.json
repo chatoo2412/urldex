@@ -6,7 +6,7 @@
   "patterns": ["https://app.circleci.com/*"],
   "types": [
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://app.circleci.com/pipelines/:vcs/:org/:project/:number([0-9]+){/*}?"],
       "examples": [
         { "url": "https://app.circleci.com/pipelines/github/cypress-io/cypress-example-kitchensink/2212" },

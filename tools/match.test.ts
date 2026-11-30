@@ -11,13 +11,13 @@ const services: Service[] = [
     patterns: ['https://github.com/*'],
     types: [
       {
-        type: 'pull-request',
+        type: 'code/pull-request',
         patterns: ['https://github.com/:owner/:repo/pull/:number{/*}?'],
         label: '{owner}/{repo}#{number}',
         examples: [{ url: 'https://github.com/acme/web/pull/42' }],
       },
       {
-        type: 'source-file',
+        type: 'code/source-file',
         patterns: ['https://github.com/:owner/:repo/blob/:ref/:path+'],
         label: '{path}',
         examples: [{ url: 'https://github.com/acme/web/blob/main/a.ts' }],
@@ -31,7 +31,7 @@ const services: Service[] = [
     patterns: ['https://www.figma.com/*'],
     types: [
       {
-        type: 'design',
+        type: 'design/design',
         patterns: ['https://www.figma.com/design/:key/:title'],
         search: { node: 'node-id' },
         label: '{title}',
@@ -45,7 +45,7 @@ describe('match', () => {
   test('gives service, type, label, and groups', () => {
     assert.deepStrictEqual(match('https://github.com/acme/web/pull/42', services), {
       service: 'github',
-      type: 'pull-request',
+      type: 'code/pull-request',
       label: 'acme/web#42',
       groups: { owner: 'acme', repo: 'web', number: '42' },
     })
@@ -94,7 +94,7 @@ describe('match', () => {
       match('https://www.figma.com/design/K/My-File?t=x&node-id=1-2', services),
       {
         service: 'figma',
-        type: 'design',
+        type: 'design/design',
         label: 'My-File',
         groups: { key: 'K', title: 'My-File', node: '1-2' },
       },
@@ -120,12 +120,12 @@ describe('match', () => {
         name: 'X',
         homepage: 'https://x.test',
         patterns: ['https://x.test/*'],
-        types: [{ type: 'item', patterns: ['https://x.test/i/:id'], examples: [{ url: 'https://x.test/i/1' }] }],
+        types: [{ type: 'work/item', patterns: ['https://x.test/i/:id'], examples: [{ url: 'https://x.test/i/1' }] }],
       },
     ]
     assert.deepStrictEqual(match('https://x.test/i/1', bare), {
       service: 'x',
-      type: 'item',
+      type: 'work/item',
       groups: { id: '1' },
     })
   })
@@ -139,7 +139,7 @@ describe('match', () => {
         patterns: ['https://:site.atlassian.net/*'],
         types: [
           {
-            type: 'issue',
+            type: 'work/issue',
             patterns: ['https://:site.atlassian.net/browse/:key'],
             label: '{key}',
             examples: [{ url: 'https://acme.atlassian.net/browse/A-1' }],
@@ -162,14 +162,14 @@ describe('match', () => {
         patterns: ['https://x.test/*'],
         types: [
           {
-            type: 'design',
+            type: 'design/design',
             patterns: ['https://x.test/d/:key', 'https://x.test/d/:key/:title'],
             search: { node: 'node-id' },
             label: '{title}',
             examples: [{ url: 'https://x.test/d/K/T?node-id=1' }],
           },
           {
-            type: 'file',
+            type: 'storage/file',
             patterns: ['https://x.test/d/:key{/*}?'],
             examples: [{ url: 'https://x.test/d/K' }],
           },
@@ -178,18 +178,18 @@ describe('match', () => {
     ]
     assert.deepStrictEqual(match('https://x.test/d/K/T?node-id=1', fallthrough), {
       service: 'x',
-      type: 'design',
+      type: 'design/design',
       label: 'T',
       groups: { key: 'K', title: 'T', node: '1' },
     })
     assert.deepStrictEqual(match('https://x.test/d/K', fallthrough), {
       service: 'x',
-      type: 'file',
+      type: 'storage/file',
       groups: { key: 'K' },
     })
     assert.deepStrictEqual(match('https://x.test/d/K/T', fallthrough), {
       service: 'x',
-      type: 'file',
+      type: 'storage/file',
       groups: { key: 'K' },
     })
   })

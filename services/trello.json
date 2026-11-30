@@ -6,7 +6,7 @@
   "patterns": ["https://trello.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+)/:slug{/}?"],
       "label": "{slug}",
       "examples": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://trello.com/c/:id([A-Za-z0-9]+){/}?"],
       "examples": [{ "url": "https://trello.com/c/nqPiDKmw" }]
     }

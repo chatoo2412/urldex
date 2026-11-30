@@ -6,7 +6,7 @@
   "patterns": ["https://teams.microsoft.com/*", "https://teams.live.com/*"],
   "types": [
     {
-      "type": "message",
+      "type": "chat/message",
       "patterns": ["https://teams.microsoft.com/l/message/:thread/:message([0-9]+){/}?"],
       "examples": [
         {
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "type": "channel",
+      "type": "chat/channel",
       "patterns": ["https://teams.microsoft.com/l/channel/:thread/:name{/}?"],
       "label": "{name}",
       "examples": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "type": "meeting",
+      "type": "calendar/meeting",
       "patterns": [
         "https://teams.microsoft.com/l/meetup-join/:thread/:n([0-9]+){/}?",
         "https://teams.microsoft.com/meet/:id([0-9]+){/}?",

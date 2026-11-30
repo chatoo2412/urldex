@@ -6,7 +6,7 @@
   "patterns": ["https://central.sonatype.com/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://central.sonatype.com/artifact/:group/:artifact{/*}?"],
       "label": "{group}:{artifact}",
       "examples": [

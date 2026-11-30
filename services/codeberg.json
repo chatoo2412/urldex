@@ -6,7 +6,7 @@
   "patterns": ["https://codeberg.org/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://codeberg.org/:owner/:repo/pulls/:number([0-9]+){/*}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://codeberg.org/:owner/:repo/issues/:number([0-9]+){/}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://codeberg.org/:owner/:repo/commit/:sha([0-9a-f]+){/}?"],
       "label": "{owner}/{repo}@{sha:7}",
       "examples": [
@@ -36,13 +36,13 @@
       ]
     },
     {
-      "type": "release",
+      "type": "code/release",
       "patterns": ["https://codeberg.org/:owner/:repo/releases/tag/:tag{/}?"],
       "label": "{owner}/{repo}@{tag}",
       "examples": [{ "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v1.21.0", "label": "forgejo/forgejo@v1.21.0" }]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://codeberg.org/:owner/:repo/actions/runs/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://codeberg.org/forgejo/forgejo/actions/runs/1" },

@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?youtube.com/*", "https://m.youtube.com/*", "https://youtu.be/*"],
   "types": [
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": ["https://{www.}?youtube.com/watch{/}?", "https://m.youtube.com/watch{/}?"],
       "search": { "id": "v" },
       "examples": [
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": [
         "https://{www.}?youtube.com/shorts/:id{/}?",
         "https://{www.}?youtube.com/live/:id{/}?",

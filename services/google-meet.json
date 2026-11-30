@@ -6,7 +6,7 @@
   "patterns": ["https://meet.google.com/*"],
   "types": [
     {
-      "type": "meeting",
+      "type": "calendar/meeting",
       "patterns": ["https://meet.google.com/:a([a-z]{3})-:b([a-z]{4})-:c([a-z]{3}){/}?"],
       "examples": [
         { "url": "https://meet.google.com/abc-defg-hij" },

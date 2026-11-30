@@ -19,7 +19,7 @@
   ],
   "types": [
     {
-      "type": "folder",
+      "type": "storage/folder",
       "patterns": [
         "https://1drv.ms/f/*",
         "https://:tenant([a-z0-9]+)-my.sharepoint.com/\\:f\\:/*"

@@ -6,7 +6,7 @@
   "patterns": ["https://app.shortcut.com/*"],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://app.shortcut.com/:workspace/story/:id([0-9]+){/*}?"],
       "label": "sc-{id}",
       "examples": [

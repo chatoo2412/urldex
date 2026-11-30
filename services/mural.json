@@ -6,7 +6,7 @@
   "patterns": ["https://app.mural.co/t/*"],
   "types": [
     {
-      "type": "whiteboard",
+      "type": "design/whiteboard",
       "patterns": ["https://app.mural.co/t/:team/m/:owner/:id([0-9]+)/:hash([0-9a-f]+){/}?"],
       "examples": [
         { "url": "https://app.mural.co/t/georgiatecharts4308/m/georgiatecharts4308/1586203058886/a8f43ac3e54cc43b528faf3b1625adc2184e734e" },

@@ -6,7 +6,7 @@
   "patterns": ["https://airtable.com/app:base([A-Za-z0-9]{14}){/*}?", "https://airtable.com/shr:share([A-Za-z0-9]{14}){/*}?"],
   "types": [
     {
-      "type": "form",
+      "type": "doc/form",
       "patterns": ["https://airtable.com/app:base([A-Za-z0-9]{14})/pag:page([A-Za-z0-9]{14})/form{/}?"],
       "examples": [
         { "url": "https://airtable.com/apprta66SECDgTlZW/pag4RB4c1ajwbDelq/form" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "database",
+      "type": "data/database",
       "patterns": [
         "https://airtable.com/app:base([A-Za-z0-9]{14})/tbl:table([A-Za-z0-9]{14}){/*}?",
         "https://airtable.com/app:base([A-Za-z0-9]{14}){/}?"

@@ -6,7 +6,7 @@
   "patterns": ["https://:stack.grafana.net/*"],
   "types": [
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": ["https://:stack.grafana.net/d/:uid/:slug{/}?"],
       "label": "{slug}",
       "examples": [
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": ["https://:stack.grafana.net/d/:uid{/}?"],
       "examples": [{ "url": "https://acme.grafana.net/d/a1B2c3D4" }]
     }

@@ -11,7 +11,7 @@
   ],
   "types": [
     {
-      "type": "incident",
+      "type": "ops/incident",
       "patterns": ["https://:account.pagerduty.com/incidents/:id([A-Z0-9]+){/}?"],
       "examples": [
         { "url": "https://acme.pagerduty.com/incidents/PBAZLIU" },

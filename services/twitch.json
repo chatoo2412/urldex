@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?twitch.tv/*", "https://m.twitch.tv/*", "https://clips.twitch.tv/*"],
   "types": [
     {
-      "type": "video",
+      "type": "media/video",
       "patterns": [
         "https://{www.}?twitch.tv/videos/:id([0-9]+){/}?",
         "https://m.twitch.tv/videos/:id([0-9]+){/}?",

@@ -6,7 +6,7 @@
   "patterns": ["https://crates.io/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://crates.io/crates/:name{/*}?"],
       "label": "{name}",
       "examples": [

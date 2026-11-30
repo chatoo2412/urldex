@@ -6,7 +6,7 @@
   "patterns": ["https://{:site.}?app.box.com/*"],
   "types": [
     {
-      "type": "file",
+      "type": "storage/file",
       "patterns": ["https://{:site.}?app.box.com/file/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://app.box.com/file/33456445430" },
@@ -15,12 +15,12 @@
       ]
     },
     {
-      "type": "folder",
+      "type": "storage/folder",
       "patterns": ["https://{:site.}?app.box.com/folder/:id([0-9]+){/}?"],
       "examples": [{ "url": "https://app.box.com/folder/123456789" }, { "url": "https://acme.app.box.com/folder/123456789/" }]
     },
     {
-      "type": "document",
+      "type": "doc/document",
       "patterns": ["https://{:site.}?app.box.com/notes/:id([0-9]+){/}?"],
       "examples": [
         { "url": "https://cloud.app.box.com/notes/384896487495" },

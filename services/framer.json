@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?framer.com/projects/*"],
   "types": [
     {
-      "type": "design",
+      "type": "design/design",
       "patterns": ["https://{www.}?framer.com/projects/:name--:id([A-Za-z0-9]+)-:suffix([A-Za-z0-9]+){/*}?"],
       "label": "{name}",
       "examples": [

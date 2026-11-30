@@ -6,7 +6,7 @@
   "patterns": ["https://community.mattermost.com/*"],
   "types": [
     {
-      "type": "message",
+      "type": "chat/message",
       "patterns": ["https://community.mattermost.com/:team/pl/:post([a-z0-9]{26}){/}?"],
       "examples": [
         { "url": "https://community.mattermost.com/core/pl/jcj11chi1pg85jpp8difhsj4eh" },
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "channel",
+      "type": "chat/channel",
       "patterns": ["https://community.mattermost.com/:team/channels/:channel{/}?"],
       "label": "{channel}",
       "examples": [

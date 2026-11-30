@@ -6,7 +6,7 @@
   "patterns": ["https://{www.}?npmjs.com/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://{www.}?npmjs.com/package/@:scope/:name{/*}?"],
       "label": "@{scope}/{name}",
       "examples": [
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://{www.}?npmjs.com/package/:name{/*}?"],
       "label": "{name}",
       "examples": [

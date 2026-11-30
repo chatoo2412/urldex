@@ -6,7 +6,7 @@
   "patterns": ["https://hub.docker.com/*"],
   "types": [
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://hub.docker.com/_/:name{/*}?"],
       "label": "{name}",
       "examples": [
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "type": "package",
+      "type": "code/package",
       "patterns": ["https://hub.docker.com/r/:namespace/:name{/*}?"],
       "label": "{namespace}/{name}",
       "examples": [

@@ -20,6 +20,12 @@ describe('bundle', () => {
     assert.equal(bundle.version, '1.2.3')
   })
 
+  test('lists domains and types between the version and the services', () => {
+    assert.deepEqual(Object.keys(bundle), ['version', 'domains', 'types', 'services'])
+    assert.deepEqual(bundle.domains, catalog.domains)
+    assert.deepEqual(bundle.types, catalog.types)
+  })
+
   test('lists services sorted by id', () => {
     const ids = bundle.services.map((it) => it.id)
     assert.deepEqual(ids, ids.toSorted())

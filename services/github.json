@@ -6,7 +6,7 @@
   "patterns": ["https://github.com/*"],
   "types": [
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://github.com/:owner/:repo/pull/:number([0-9]+){/*}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://github.com/:owner/:repo/issues/:number([0-9]+){/}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://github.com/:owner/:repo/commit/:sha([0-9a-f]+){/*}?"],
       "label": "{owner}/{repo}@{sha:7}",
       "examples": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "type": "source-file",
+      "type": "code/source-file",
       "patterns": ["https://github.com/:owner/:repo/blob/:ref{/:dir}*/:file{/}?"],
       "label": "{file}",
       "examples": [
@@ -51,13 +51,13 @@
       ]
     },
     {
-      "type": "release",
+      "type": "code/release",
       "patterns": ["https://github.com/:owner/:repo/releases/tag/:tag{/}?"],
       "label": "{owner}/{repo}@{tag}",
       "examples": [{ "url": "https://github.com/acme/web/releases/tag/v1.2.0", "label": "acme/web@v1.2.0" }]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://github.com/:owner/:repo/actions/runs/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://github.com/acme/web/actions/runs/12345678901" },
@@ -65,13 +65,13 @@
       ]
     },
     {
-      "type": "discussion",
+      "type": "community/discussion",
       "patterns": ["https://github.com/orgs/:org/discussions/:number([0-9]+){/*}?"],
       "label": "{org}#{number}",
       "examples": [{ "url": "https://github.com/orgs/acme/discussions/9", "label": "acme#9" }]
     },
     {
-      "type": "discussion",
+      "type": "community/discussion",
       "patterns": ["https://github.com/:owner/:repo/discussions/:number([0-9]+){/}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [{ "url": "https://github.com/acme/web/discussions/9", "label": "acme/web#9" }]

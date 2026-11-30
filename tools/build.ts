@@ -8,8 +8,8 @@ export interface Bundle extends Catalog {
 }
 
 export function buildBundle(root: string, version: string): Bundle {
-  const { types, services } = loadCatalog(root)
-  const bundle: Bundle = { version, types, services }
+  const { domains, types, services } = loadCatalog(root)
+  const bundle: Bundle = { version, domains, types, services }
   return JSON.parse(JSON.stringify(bundle), (key, value) => (key === '$schema' ? undefined : value))
 }
 

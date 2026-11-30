@@ -18,7 +18,7 @@
   ],
   "types": [
     {
-      "type": "error",
+      "type": "ops/error",
       "patterns": ["https://:org.sentry.io/issues/:id([0-9]+){/*}?", "https://sentry.io/organizations/:org/issues/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://acme.sentry.io/issues/1234567890/" },
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "type": "dashboard",
+      "type": "ops/dashboard",
       "patterns": ["https://:org.sentry.io/dashboard/:id([0-9]+){/*}?", "https://sentry.io/organizations/:org/dashboard/:id([0-9]+){/*}?"],
       "examples": [
         { "url": "https://acme.sentry.io/dashboard/542438/" },

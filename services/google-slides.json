@@ -6,7 +6,7 @@
   "patterns": ["https://docs.google.com/presentation{/*}?"],
   "types": [
     {
-      "type": "presentation",
+      "type": "doc/presentation",
       "patterns": [
         "https://docs.google.com/presentation/d/e/:id{/*}?",
         "https://docs.google.com/presentation/d/:id{/*}?",

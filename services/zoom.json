@@ -13,7 +13,7 @@
   ],
   "types": [
     {
-      "type": "meeting",
+      "type": "calendar/meeting",
       "patterns": ["https://{:sub.}?zoom.us/j/:id([0-9]+){/}?", "https://{:sub.}?zoom.us/w/:id([0-9]+){/}?", "https://{:sub.}?zoom.us/s/:id([0-9]+){/}?"],
       "examples": [
         { "url": "https://zoom.us/j/12345678901" },
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "type": "meeting",
+      "type": "calendar/meeting",
       "patterns": ["https://{:sub.}?zoom.us/my/:name{/}?"],
       "label": "{name}",
       "examples": [{ "url": "https://zoom.us/my/jane.doe", "label": "jane.doe" }, { "url": "https://acme.zoom.us/my/teamroom?pwd=abc", "label": "teamroom" }]

@@ -6,7 +6,7 @@
   "patterns": ["https://gist.github.com/*"],
   "types": [
     {
-      "type": "snippet",
+      "type": "code/snippet",
       "patterns": ["https://gist.github.com/:user/:id([0-9a-f]+){/*}?"],
       "examples": [
         { "url": "https://gist.github.com/octocat/6cad326836d38bd3a7ae" },

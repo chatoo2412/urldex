@@ -15,7 +15,7 @@
   ],
   "types": [
     {
-      "type": "issue",
+      "type": "work/issue",
       "patterns": ["https://todo.sr.ht/~:user/:tracker/:number([0-9]+){/}?"],
       "label": "~{user}/{tracker}#{number}",
       "examples": [
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "type": "commit",
+      "type": "code/commit",
       "patterns": ["https://git.sr.ht/~:user/:repo/commit/:sha([0-9a-f]+){/}?"],
       "label": "~{user}/{repo}@{sha:7}",
       "examples": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "type": "pull-request",
+      "type": "code/pull-request",
       "patterns": ["https://lists.sr.ht/~:user/:list/patches/:number([0-9]+){/}?"],
       "examples": [
         { "url": "https://lists.sr.ht/~sircmpwn/sr.ht-dev/patches/11953" },
@@ -43,12 +43,12 @@
       ]
     },
     {
-      "type": "workflow-run",
+      "type": "code/workflow-run",
       "patterns": ["https://builds.sr.ht/~:user/job/:id([0-9]+){/}?"],
       "examples": [{ "url": "https://builds.sr.ht/~sircmpwn/job/81809" }]
     },
     {
-      "type": "snippet",
+      "type": "code/snippet",
       "patterns": ["https://paste.sr.ht/~:user/:id([0-9a-f]{40}){/}?"],
       "examples": [{ "url": "https://paste.sr.ht/~sircmpwn/c862c63089a501348df24e697198fdf1b491164c" }]
     }
