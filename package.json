@@ -17,7 +17,7 @@
     "url": "git+https://github.com/chatoo2412/urldex.git"
   },
   "scripts": {
-    "test": "node --test tools/",
+    "test": "node --test 'tools/*.test.ts'",
     "build": "node tools/build.ts"
   },
   "devDependencies": {
