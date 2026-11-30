@@ -6,7 +6,7 @@
   "patterns": ["https://mixpanel.com/project/*", "https://eu.mixpanel.com/project/*"],
   "types": [
     {
-      "type": "ops/chart",
+      "type": "data/chart",
       "patterns": [
         "https://mixpanel.com/project/:project([0-9]+)/view/:view([0-9]+)/app/insights{/}??*#report/:id([0-9]+)",
         "https://eu.mixpanel.com/project/:project([0-9]+)/view/:view([0-9]+)/app/insights{/}??*#report/:id([0-9]+)"
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "type": "ops/dashboard",
+      "type": "data/dashboard",
       "patterns": [
         "https://mixpanel.com/project/:project([0-9]+)/view/:view([0-9]+)/app/boards{/}??*#id=:id([0-9]+)",
         "https://eu.mixpanel.com/project/:project([0-9]+)/view/:view([0-9]+)/app/boards{/}??*#id=:id([0-9]+)"

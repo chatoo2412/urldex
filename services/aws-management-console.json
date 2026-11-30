@@ -3,7 +3,7 @@
   "id": "aws-management-console",
   "name": "AWS Management Console",
   "homepage": "https://aws.amazon.com/console/",
-  "patterns": ["https://console.aws.amazon.com/*", "https://:region.console.aws.amazon.com/*"],
+  "patterns": ["https://console.aws.amazon.com/*", "https://:subdomain.console.aws.amazon.com/*"],
   "types": [],
   "examples": [
     { "url": "https://console.aws.amazon.com/console/home" },

@@ -11,19 +11,15 @@
         "https://ui.honeycomb.io/:team/environments/:env/board/:id([A-Za-z0-9_]+)/:name{/}?",
         "https://ui.eu1.honeycomb.io/:team/environments/:env/board/:id([A-Za-z0-9_]+)/:name{/}?"
       ],
-      "label": "{name}",
       "examples": [
         {
-          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health",
-          "label": "Service-Health"
+          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health"
         },
         {
-          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health/",
-          "label": "Service-Health"
+          "url": "https://ui.honeycomb.io/acme/environments/production/board/wq_6sNVcYjMo/Service-Health/"
         },
         {
-          "url": "https://ui.eu1.honeycomb.io/acme/environments/production/board/3i_AHeVpefRW/overview",
-          "label": "overview"
+          "url": "https://ui.eu1.honeycomb.io/acme/environments/production/board/3i_AHeVpefRW/overview"
         }
       ]
     }

@@ -15,7 +15,7 @@
       ]
     },
     {
-      "type": "ops/dashboard",
+      "type": "data/dashboard",
       "patterns": ["https://app.smartsheet.com/dashboards/:id([A-Za-z0-9]+){/}?"],
       "examples": [
         { "url": "https://app.smartsheet.com/dashboards/cpG82pf5v8FPrgFfJrFcrM56xCHVGhmV4P4xcQ71" },

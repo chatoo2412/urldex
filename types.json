@@ -87,6 +87,12 @@
     "data/dataset": {
       "name": "Dataset"
     },
+    "data/chart": {
+      "name": "Chart"
+    },
+    "data/dashboard": {
+      "name": "Dashboard"
+    },
     "storage/folder": {
       "name": "Folder"
     },
@@ -128,9 +134,6 @@
     },
     "ops/incident": {
       "name": "Incident"
-    },
-    "ops/chart": {
-      "name": "Chart"
     },
     "ops/feature-flag": {
       "name": "Feature flag"

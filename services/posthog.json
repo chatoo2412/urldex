@@ -6,7 +6,7 @@
   "patterns": ["https://us.posthog.com/*", "https://eu.posthog.com/*", "https://app.posthog.com/*"],
   "types": [
     {
-      "type": "ops/chart",
+      "type": "data/chart",
       "patterns": [
         "https://us.posthog.com/project/:project([0-9]+)/insights/:id([A-Za-z0-9]{8}){/*}?",
         "https://eu.posthog.com/project/:project([0-9]+)/insights/:id([A-Za-z0-9]{8}){/*}?",
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "type": "ops/dashboard",
+      "type": "data/dashboard",
       "patterns": [
         "https://us.posthog.com/project/:project([0-9]+)/dashboard/:id([0-9]+){/}?",
         "https://eu.posthog.com/project/:project([0-9]+)/dashboard/:id([0-9]+){/}?",

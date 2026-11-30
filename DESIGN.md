@@ -138,7 +138,7 @@ Two naming rules, applied within a domain:
 - One concept across services gets one name, the one most tools use. A GitLab merge request is a `code/pull-request`.
 - The same word for different concepts gets different names. A Sentry "issue" is a group of errors, so it is an `ops/error`, not a `work/issue`.
 
-The person approved the domains and their types on 2026-11-30:
+The person approved the domains and their types on 2026-11-30, and `code/notebook`, `data/dataset`, `data/chart`, `data/dashboard`, and `ops/feature-flag` on 2026-12-01:
 
 | Domain | Type | Examples |
 | --- | --- | --- |
@@ -158,6 +158,8 @@ The person approved the domains and their types on 2026-11-30:
 | `data` | `data/spreadsheet` | Google Sheets, Smartsheet sheets |
 | | `data/database` | Airtable bases and tables |
 | | `data/dataset` | Hugging Face, Kaggle datasets |
+| | `data/chart` | PostHog insights, Amplitude charts, Mixpanel Insights reports |
+| | `data/dashboard` | Mixpanel boards, PostHog dashboards, Smartsheet dashboards |
 | `storage` | `storage/folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
 | | `storage/file` | Other files in Google Drive, Dropbox, Box |
 | `design` | `design/design` | Figma, Canva, Penpot design files; Framer projects; Zeplin screens |
@@ -170,9 +172,8 @@ The person approved the domains and their types on 2026-11-30:
 | | `calendar/meeting` | Zoom, Google Meet, Microsoft Teams meeting links |
 | `media` | `media/video` | YouTube, Loom, Vimeo, Wistia videos; Twitch VODs and clips |
 | `ops` | `ops/error` | Sentry, PostHog, Firebase Crashlytics issues; BugSnag errors; Rollbar items |
-| | `ops/dashboard` | Grafana, Datadog, New Relic, PostHog, Smartsheet dashboards; Honeycomb, Mixpanel boards |
+| | `ops/dashboard` | Grafana, Datadog, New Relic dashboards; Honeycomb boards |
 | | `ops/incident` | PagerDuty, incident.io, Opsgenie incidents |
-| | `ops/chart` | PostHog insights, Amplitude charts, Mixpanel Insights reports |
 | | `ops/feature-flag` | LaunchDarkly, PostHog feature flags |
 | `community` | `community/question` | Stack Overflow questions |
 | | `community/discussion` | GitHub Discussions |

@@ -11,7 +11,7 @@
   ],
   "types": [
     {
-      "type": "ops/chart",
+      "type": "data/chart",
       "patterns": [
         "https://app.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8}){/}?",
         "https://app.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8})/edit/*",
