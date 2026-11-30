@@ -1,0 +1,28 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "hugging-face",
+  "name": "Hugging Face",
+  "homepage": "https://huggingface.co",
+  "patterns": ["https://huggingface.co/*"],
+  "types": [
+    {
+      "type": "data/dataset",
+      "patterns": ["https://huggingface.co/datasets/:owner/:name{/}?"],
+      "label": "{owner}/{name}",
+      "examples": [
+        { "url": "https://huggingface.co/datasets/rajpurkar/squad", "label": "rajpurkar/squad" },
+        { "url": "https://huggingface.co/datasets/rajpurkar/squad/", "label": "rajpurkar/squad" },
+        { "url": "https://huggingface.co/datasets/HuggingFaceTB/issues-kaggle-notebooks", "label": "HuggingFaceTB/issues-kaggle-notebooks" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://huggingface.co/datasets" },
+    { "url": "https://huggingface.co/datasets/squad" },
+    { "url": "https://huggingface.co/datasets/HuggingFaceTB/issues-kaggle-notebooks/tree/main" },
+    { "url": "https://huggingface.co/google-bert/bert-base-uncased" },
+    { "url": "https://huggingface.co/spaces/RaiffsBits/pidrio" },
+    { "url": "https://huggingface.co/settings/tokens" }
+  ],
+  "nonExamples": ["https://status.huggingface.co", "https://discuss.huggingface.co/"]
+}

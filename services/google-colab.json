@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "google-colab",
+  "name": "Google Colab",
+  "homepage": "https://colab.research.google.com",
+  "patterns": ["https://colab.research.google.com/*"],
+  "types": [
+    {
+      "type": "code/notebook",
+      "patterns": ["https://colab.research.google.com/github/:owner/:repo/blob/:ref{/:dir}*/:file{/}?"],
+      "label": "{file}",
+      "examples": [
+        {
+          "url": "https://colab.research.google.com/github/googlecolab/colabtools/blob/master/notebooks/colab-github-demo.ipynb",
+          "label": "colab-github-demo.ipynb"
+        },
+        {
+          "url": "https://colab.research.google.com/github/Develop-Packt/Analyzing-the-Heart-Disease-Dataset/blob/master/Activity01/Activity01.ipynb",
+          "label": "Activity01.ipynb"
+        }
+      ]
+    },
+    {
+      "type": "code/notebook",
+      "patterns": ["https://colab.research.google.com/drive/:id{/}?"],
+      "examples": [
+        { "url": "https://colab.research.google.com/drive/1YdHzcChhTJtBXqdK0yvCfz4uvraKw6T0" },
+        { "url": "https://colab.research.google.com/drive/1YdHzcChhTJtBXqdK0yvCfz4uvraKw6T0/" },
+        { "url": "https://colab.research.google.com/drive/1-wdGBmdSEsH7lKvnhNps_Lo025-RoI1f?usp=sharing" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://colab.research.google.com/" }, { "url": "https://colab.research.google.com/github/googlecolab/colabtools" }],
+  "nonExamples": ["https://research.google.com/colaboratory/faq.html"]
+}

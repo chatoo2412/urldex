@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "gemini-notebook",
+  "name": "Gemini Notebook",
+  "homepage": "https://notebook.google.com",
+  "patterns": ["https://notebook.google.com/*", "https://notebooklm.google.com/*"],
+  "types": [],
+  "examples": [
+    { "url": "https://notebook.google.com/" },
+    { "url": "https://notebook.google.com/notebook/abc" },
+    { "url": "https://notebooklm.google.com/notebook/abc" }
+  ],
+  "nonExamples": ["https://support.google.com/gemininotebook", "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"]
+}

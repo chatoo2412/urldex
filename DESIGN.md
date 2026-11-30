@@ -149,6 +149,7 @@ The person approved the domains and their types on 2026-11-30:
 | | `code/workflow-run` | GitHub Actions runs, GitLab pipelines |
 | | `code/snippet` | GitHub Gists, sourcehut pastes |
 | | `code/package` | npm, PyPI, crates.io, RubyGems, NuGet packages; Maven Central artifacts; Docker Hub images |
+| | `code/notebook` | Google Colab, Kaggle notebooks |
 | `work` | `work/issue` | GitHub, GitLab, Linear, Jira issues; Asana tasks; Trello cards |
 | | `work/project` | Linear, Jira, GitHub projects |
 | `doc` | `doc/document` | Notion pages (databases included, since Notion URLs do not tell them apart), Google Docs, Confluence pages |
@@ -156,6 +157,7 @@ The person approved the domains and their types on 2026-11-30:
 | | `doc/form` | Google Forms, Airtable forms |
 | `data` | `data/spreadsheet` | Google Sheets, Smartsheet sheets |
 | | `data/database` | Airtable bases and tables |
+| | `data/dataset` | Hugging Face, Kaggle datasets |
 | `storage` | `storage/folder` | Google Drive, Dropbox, Box, OneDrive, SharePoint folders |
 | | `storage/file` | Other files in Google Drive, Dropbox, Box |
 | `design` | `design/design` | Figma, Canva, Penpot design files; Framer projects; Zeplin screens |
@@ -174,7 +176,7 @@ The person approved the domains and their types on 2026-11-30:
 | | `ops/feature-flag` | LaunchDarkly, PostHog feature flags |
 | `community` | `community/question` | Stack Overflow questions |
 | | `community/discussion` | GitHub Discussions |
-| `ai` | `ai/conversation` | claude.ai, ChatGPT conversations |
+| `ai` | `ai/conversation` | claude.ai, ChatGPT, Gemini conversations; Perplexity threads |
 
 A repository or a user page is not a type yet: on the services named here its pattern would be groups only. A type for it can come with a service that marks it in the path.
 

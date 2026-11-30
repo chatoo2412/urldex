@@ -60,6 +60,9 @@
     "code/package": {
       "name": "Package"
     },
+    "code/notebook": {
+      "name": "Notebook"
+    },
     "work/issue": {
       "name": "Issue"
     },
@@ -80,6 +83,9 @@
     },
     "data/database": {
       "name": "Database"
+    },
+    "data/dataset": {
+      "name": "Dataset"
     },
     "storage/folder": {
       "name": "Folder"

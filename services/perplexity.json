@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "perplexity",
+  "name": "Perplexity",
+  "homepage": "https://www.perplexity.ai",
+  "patterns": ["https://www.perplexity.ai/*", "https://perplexity.ai/*"],
+  "types": [
+    {
+      "type": "ai/conversation",
+      "patterns": [
+        "https://www.perplexity.ai/search/:slug-:id([A-Za-z0-9._]{22}){/}?",
+        "https://perplexity.ai/search/:slug-:id([A-Za-z0-9._]{22}){/}?",
+        "https://www.perplexity.ai/search/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://perplexity.ai/search/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?"
+      ],
+      "examples": [
+        { "url": "https://www.perplexity.ai/search/europe-has-more-heat-deaths-pe-BDS6xdorS4.4x2WrCC9mAQ" },
+        { "url": "https://www.perplexity.ai/search/europe-has-more-heat-deaths-pe-BDS6xdorS4.4x2WrCC9mAQ/" },
+        { "url": "https://perplexity.ai/search/europe-has-more-heat-deaths-pe-BDS6xdorS4.4x2WrCC9mAQ" },
+        { "url": "https://www.perplexity.ai/search/13a2415a-3a7d-4d71-88c7-f73219de3839" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://www.perplexity.ai/search/new?q=urlpattern" },
+    { "url": "https://www.perplexity.ai/search?q=urlpattern" },
+    { "url": "https://www.perplexity.ai/discover/tech" }
+  ],
+  "nonExamples": ["https://docs.perplexity.ai/", "https://status.perplexity.com"]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "gemini",
+  "name": "Gemini",
+  "homepage": "https://gemini.google.com",
+  "patterns": ["https://gemini.google.com/*", "https://g.co/gemini/*"],
+  "types": [
+    {
+      "type": "ai/conversation",
+      "patterns": [
+        "https://gemini.google.com/app/:id([0-9a-f]{16}){/}?",
+        "https://gemini.google.com/u/:user([0-9]+)/app/:id([0-9a-f]{16}){/}?",
+        "https://gemini.google.com/share/:id{/}?",
+        "https://g.co/gemini/share/:id{/}?"
+      ],
+      "examples": [
+        { "url": "https://gemini.google.com/app/29a5b699e318ea3b" },
+        { "url": "https://gemini.google.com/app/29a5b699e318ea3b/" },
+        { "url": "https://gemini.google.com/app/29a5b699e318ea3b?cros_source=c" },
+        { "url": "https://gemini.google.com/u/1/app/5b1e0a94c7d23f68" },
+        { "url": "https://gemini.google.com/share/abcxyz" },
+        { "url": "https://g.co/gemini/share/abcxyz" }
+      ]
+    }
+  ],
+  "examples": [{ "url": "https://gemini.google.com/app" }, { "url": "https://gemini.google.com/gem/abcxyz123?usp=sharing" }],
+  "nonExamples": ["https://support.google.com/gemini/answer/13743730", "https://ai.google.dev/gemini-api/docs", "https://gemini.google/overview/"]
+}
