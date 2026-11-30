@@ -1,6 +1,6 @@
 {
   "name": "urldex",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Maps a URL to a service, a type, and a label, as data.",
   "license": "CC0-1.0",
   "type": "module",
