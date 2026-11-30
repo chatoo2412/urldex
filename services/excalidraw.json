@@ -7,10 +7,12 @@
   "types": [
     {
       "type": "whiteboard",
-      "patterns": ["https://excalidraw.com/#json=:id,:key", "https://excalidraw.com/#room=:room,:key"],
+      "patterns": ["https://excalidraw.com/?*#json=:id,:key", "https://excalidraw.com/?*#room=:room,:key"],
       "examples": [
         { "url": "https://excalidraw.com/#json=5aBcD-eFgHiJkLmNoPqRs,Tu_VwXyZ0123456789abcd" },
-        { "url": "https://excalidraw.com/#room=91bd46ae3aa84dff9d20,pfLqgEoY1c2ioq8LmGwsFA" }
+        { "url": "https://excalidraw.com/#room=91bd46ae3aa84dff9d20,pfLqgEoY1c2ioq8LmGwsFA" },
+        { "url": "https://excalidraw.com/?x=1#json=5aBcD-eFgHiJkLmNoPqRs,Tu_VwXyZ0123456789abcd" },
+        { "url": "https://excalidraw.com/?x=1#room=91bd46ae3aa84dff9d20,pfLqgEoY1c2ioq8LmGwsFA" }
       ]
     }
   ],

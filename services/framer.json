@@ -7,12 +7,12 @@
   "types": [
     {
       "type": "design",
-      "patterns": ["https://{www.}?framer.com/projects/:name--:id([A-Za-z0-9]+){/*}?"],
+      "patterns": ["https://{www.}?framer.com/projects/:name--:id([A-Za-z0-9]+)-:suffix([A-Za-z0-9]+){/*}?"],
       "label": "{name}",
       "examples": [
-        { "url": "https://framer.com/projects/Sites--aabbccddeeff", "label": "Sites" },
-        { "url": "https://framer.com/projects/your-site--abc123?node=augiA20Il", "label": "your-site" },
-        { "url": "https://www.framer.com/projects/your-site--abc123/", "label": "your-site" }
+        { "url": "https://framer.com/projects/Untitled--a4bQ6gcFUH3ypQ6XtIKW-VBkHX", "label": "Untitled" },
+        { "url": "https://framer.com/projects/your-site--a4bQ6gcFUH3ypQ6XtIKW-VBkHX?node=augiA20Il", "label": "your-site" },
+        { "url": "https://www.framer.com/projects/your-site--a4bQ6gcFUH3ypQ6XtIKW-VBkHX/", "label": "your-site" }
       ]
     }
   ],

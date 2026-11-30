@@ -32,8 +32,8 @@
       "type": "meeting",
       "patterns": [
         "https://teams.microsoft.com/l/meetup-join/:thread/:n([0-9]+){/}?",
-        "https://teams.microsoft.com/meet/:id{/}?",
-        "https://teams.live.com/meet/:id{/}?"
+        "https://teams.microsoft.com/meet/:id([0-9]+){/}?",
+        "https://teams.live.com/meet/:id([0-9]+){/}?"
       ],
       "examples": [
         {
@@ -44,7 +44,7 @@
       ]
     }
   ],
-  "examples": [{ "url": "https://teams.microsoft.com/v2/" }, { "url": "https://teams.microsoft.com/l/chat/0/0?users=someone@example.com" }],
+  "examples": [{ "url": "https://teams.microsoft.com/v2/" }, { "url": "https://teams.microsoft.com/meet/new" }, { "url": "https://teams.microsoft.com/l/chat/0/0?users=someone@example.com" }],
   "nonExamples": [
     "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/deep-link-teams",
     "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"

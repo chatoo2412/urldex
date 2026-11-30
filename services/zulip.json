@@ -8,12 +8,14 @@
     {
       "type": "message",
       "patterns": [
-        "https://:org.zulipchat.com/#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)",
-        "https://chat.zulip.org/#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)"
+        "https://:org.zulipchat.com/?*#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)",
+        "https://chat.zulip.org/?*#narrow/channel/:channel/topic/:topic/near/:message([0-9]+)"
       ],
       "examples": [
         { "url": "https://example.zulipchat.com/#narrow/channel/7-test-here/topic/test/near/42" },
-        { "url": "https://chat.zulip.org/#narrow/channel/9-issues/topic/general.20chat/near/2073481" }
+        { "url": "https://chat.zulip.org/#narrow/channel/9-issues/topic/general.20chat/near/2073481" },
+        { "url": "https://example.zulipchat.com/?x#narrow/channel/7-test-here/topic/test/near/42" },
+        { "url": "https://chat.zulip.org/?x#narrow/channel/9-issues/topic/general.20chat/near/2073481" }
       ]
     }
   ],
