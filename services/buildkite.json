@@ -7,10 +7,11 @@
   "types": [
     {
       "type": "code/workflow-run",
-      "patterns": ["https://buildkite.com/:org/:pipeline/builds/:number([0-9]+){/}?"],
+      "patterns": ["https://buildkite.com/:org/:pipeline/builds/:number([0-9]+){/*}?"],
       "examples": [
         { "url": "https://buildkite.com/acme/web/builds/457" },
         { "url": "https://buildkite.com/acme/web/builds/457/" },
+        { "url": "https://buildkite.com/acme/web/builds/457/steps/canvas" },
         { "url": "https://buildkite.com/acme/web/builds/123#01234567-89ab-cdef-0123-456789abcdef" }
       ]
     }

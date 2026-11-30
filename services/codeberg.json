@@ -10,8 +10,8 @@
       "patterns": ["https://codeberg.org/:owner/:repo/pulls/:number([0-9]+){/*}?"],
       "label": "{owner}/{repo}#{number}",
       "examples": [
-        { "url": "https://codeberg.org/forgejo/forgejo/pulls/42", "label": "forgejo/forgejo#42" },
-        { "url": "https://codeberg.org/forgejo/forgejo/pulls/42/files", "label": "forgejo/forgejo#42" }
+        { "url": "https://codeberg.org/forgejo/forgejo/pulls/15453", "label": "forgejo/forgejo#15453" },
+        { "url": "https://codeberg.org/forgejo/forgejo/pulls/15453/files", "label": "forgejo/forgejo#15453" }
       ]
     },
     {
