@@ -5,7 +5,7 @@
   "license": "CC0-1.0",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.2"
   },
   "files": [
     "urldex.json",
