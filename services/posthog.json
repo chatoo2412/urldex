@@ -1,0 +1,80 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "posthog",
+  "name": "PostHog",
+  "homepage": "https://posthog.com",
+  "patterns": ["https://us.posthog.com/*", "https://eu.posthog.com/*", "https://app.posthog.com/*"],
+  "types": [
+    {
+      "type": "ops/chart",
+      "patterns": [
+        "https://us.posthog.com/project/:project([0-9]+)/insights/:id([A-Za-z0-9]{8}){/*}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/insights/:id([A-Za-z0-9]{8}){/*}?",
+        "https://app.posthog.com/project/:project([0-9]+)/insights/:id([A-Za-z0-9]{8}){/*}?"
+      ],
+      "examples": [
+        { "url": "https://us.posthog.com/project/12345/insights/AbCdEf12" },
+        { "url": "https://us.posthog.com/project/12345/insights/AbCdEf12/" },
+        { "url": "https://us.posthog.com/project/35787/insights/htRK1gca/edit" },
+        { "url": "https://eu.posthog.com/project/74345/insights/htRK1gca?dashboard=42" }
+      ]
+    },
+    {
+      "type": "ops/dashboard",
+      "patterns": [
+        "https://us.posthog.com/project/:project([0-9]+)/dashboard/:id([0-9]+){/}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/dashboard/:id([0-9]+){/}?",
+        "https://app.posthog.com/project/:project([0-9]+)/dashboard/:id([0-9]+){/}?"
+      ],
+      "examples": [
+        { "url": "https://us.posthog.com/project/12345/dashboard/678" },
+        { "url": "https://us.posthog.com/project/12345/dashboard/678/" },
+        { "url": "https://eu.posthog.com/project/74345/dashboard/678?highlightInsightId=htRK1gca" }
+      ]
+    },
+    {
+      "type": "ops/feature-flag",
+      "patterns": [
+        "https://us.posthog.com/project/:project([0-9]+)/feature-flags/:id([0-9]+){/}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/feature-flags/:id([0-9]+){/}?",
+        "https://app.posthog.com/project/:project([0-9]+)/feature-flags/:id([0-9]+){/}?",
+        "https://us.posthog.com/project/:project([0-9]+)/feature_flags/:id([0-9]+){/}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/feature_flags/:id([0-9]+){/}?",
+        "https://app.posthog.com/project/:project([0-9]+)/feature_flags/:id([0-9]+){/}?"
+      ],
+      "examples": [
+        { "url": "https://us.posthog.com/project/12345/feature-flags/4321" },
+        { "url": "https://us.posthog.com/project/12345/feature-flags/4321/" },
+        { "url": "https://eu.posthog.com/project/74345/feature_flags/4321" }
+      ]
+    },
+    {
+      "type": "ops/error",
+      "patterns": [
+        "https://us.posthog.com/project/:project([0-9]+)/error-tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/error-tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://app.posthog.com/project/:project([0-9]+)/error-tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://us.posthog.com/project/:project([0-9]+)/error_tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://eu.posthog.com/project/:project([0-9]+)/error_tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?",
+        "https://app.posthog.com/project/:project([0-9]+)/error_tracking/:a([0-9a-f]{8})-:b([0-9a-f]{4})-:c([0-9a-f]{4})-:d([0-9a-f]{4})-:e([0-9a-f]{12}){/}?"
+      ],
+      "examples": [
+        {
+          "url": "https://us.posthog.com/project/178440/error_tracking/0199bf97-0957-7f11-b88a-f8a93cddde44?timestamp=2025-10-07%2017%3A19%3A01.706000%2B00%3A00"
+        },
+        { "url": "https://eu.posthog.com/project/74345/error_tracking/0197b8bf-0e3b-73b2-b670-f5280e3f1526" },
+        { "url": "https://us.posthog.com/project/2/error-tracking/019b00b8-e430-7570-9463-a110d54027a2" },
+        { "url": "https://us.posthog.com/project/2/error-tracking/019b00b8-e430-7570-9463-a110d54027a2/" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://us.posthog.com/project/12345/insights/new" },
+    { "url": "https://us.posthog.com/project/12345/dashboard" },
+    { "url": "https://us.posthog.com/project/12345/feature-flags/new" },
+    { "url": "https://us.posthog.com/project/12345/feature-flags/templates" },
+    { "url": "https://us.posthog.com/project/12345/error-tracking/fingerprint/abc" },
+    { "url": "https://us.posthog.com/project/12345/dashboard/678/tiles/91" }
+  ],
+  "nonExamples": ["https://posthog.com/docs/product-analytics/insights", "https://status.posthog.com", "https://posthog.com/pricing"]
+}

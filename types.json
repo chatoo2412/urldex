@@ -123,6 +123,9 @@
     "ops/incident": {
       "name": "Incident"
     },
+    "ops/chart": {
+      "name": "Chart"
+    },
     "ops/feature-flag": {
       "name": "Feature flag"
     },

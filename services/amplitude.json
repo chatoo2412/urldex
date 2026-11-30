@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/service.schema.json",
+  "id": "amplitude",
+  "name": "Amplitude",
+  "homepage": "https://amplitude.com",
+  "patterns": [
+    "https://app.amplitude.com/analytics/*",
+    "https://app.eu.amplitude.com/analytics/*",
+    "https://analytics.amplitude.com/*",
+    "https://analytics.eu.amplitude.com/*"
+  ],
+  "types": [
+    {
+      "type": "ops/chart",
+      "patterns": [
+        "https://app.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8}){/}?",
+        "https://app.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8})/edit/*",
+        "https://app.eu.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8}){/}?",
+        "https://app.eu.amplitude.com/analytics/:org/chart/:id([a-z0-9]{8})/edit/*"
+      ],
+      "examples": [
+        { "url": "https://app.amplitude.com/analytics/doubleloop/chart/jkf5qy9b" },
+        { "url": "https://app.amplitude.com/analytics/doubleloop/chart/jkf5qy9b/" },
+        { "url": "https://app.amplitude.com/analytics/demo/chart/hjqmr0zx/edit/cbmsp21w" },
+        { "url": "https://app.eu.amplitude.com/analytics/acme/chart/at54vy8p" }
+      ]
+    }
+  ],
+  "examples": [
+    { "url": "https://app.amplitude.com/analytics/numan/chart/new/gwqwzp1h?source=copy+url" },
+    { "url": "https://app.amplitude.com/analytics/demo/chart/new" },
+    { "url": "https://app.amplitude.com/analytics/ddev/dashboard/mr0akf9" },
+    { "url": "https://app.amplitude.com/analytics/Hanatour/space/uv6hdy0t/all" },
+    { "url": "https://app.amplitude.com/analytics/share/7207c0b64c154e979afd7082980d6dd6" }
+  ],
+  "nonExamples": ["https://amplitude.com/docs/data/source-catalog/hubspot-quickstart", "https://status.amplitude.com", "https://amplitude.com/pricing"]
+}
