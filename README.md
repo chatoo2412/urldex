@@ -4,7 +4,7 @@ A catalog that maps a URL to a **service**, a **type**, and a **label**, as data
 
 ```
 https://github.com/acme/web/pull/42
-→ { "service": "github", "type": "code/pull-request", "label": "acme/web#42" }
+→ { "service": "github", "type": "code/pull-request", "label": "acme/web#42", "groups": { "number": "42", "repo": "web", "owner": "acme" } }
 ```
 
 The catalog is JSON validated by JSON Schema. Any language can read it, and it decides from the URL string alone, offline. It never makes a request to the service.
@@ -15,8 +15,8 @@ A result says as much as the URL tells and no more.
 
 | URL | Result |
 | --- | --- |
-| `https://github.com/acme/web/pull/42` | `{ "service": "github", "type": "code/pull-request", "label": "acme/web#42" }` |
-| `https://docs.google.com/document/d/1AbC/edit` | `{ "service": "google-docs", "type": "doc/document" }` |
+| `https://github.com/acme/web/pull/42` | `{ "service": "github", "type": "code/pull-request", "label": "acme/web#42", "groups": { "number": "42", "repo": "web", "owner": "acme" } }` |
+| `https://docs.google.com/document/d/1AbC/edit` | `{ "service": "google-docs", "type": "doc/document", "groups": { "id": "1AbC" } }` |
 | `https://github.com/acme/web/wiki` | `{ "service": "github" }` |
 | `https://docs.github.com/en/actions` | no result |
 
@@ -24,6 +24,8 @@ A result says as much as the URL tells and no more.
 - A Google Docs URL holds only an opaque id, so it gets a type and no label.
 - A GitHub wiki page is on the service's app, but nothing in the URL says it is a certain type, so it gets the service alone.
 - A documentation host belongs to no service's app, so it gets no result.
+
+`groups` holds the values the URL pattern read, so a consumer can build its own text.
 
 A type is a string `<domain>/<kind>` such as `code/pull-request` or `work/issue`. The domains and types are listed in `types.json`.
 

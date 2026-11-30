@@ -4,7 +4,7 @@ For implementers in any language. This document states how to turn a URL into a 
 
 ## Data
 
-The catalog holds a list of services and a vocabulary of types.
+The catalog holds a list of services and a vocabulary of types. The bundle `urldex.json` has the top-level keys `{ version, domains, types, services }`. Its top-level `types` is the vocabulary map; `services[].types` is a service's ordered list of type entries.
 
 A service has `id`, `name`, `homepage`, `patterns`, and an ordered list `types`. Each entry in `types` has a `type`, one or more `patterns`, an optional `search` map, and an optional `label` template.
 
@@ -22,6 +22,7 @@ Rules the data follows:
 - `{/*}?` never directly follows a hostname; `/*` is used there.
 - A pattern that names a fragment writes `?*` before the `#`, so it accepts any query: `https://chat.zulip.org/?*#narrow/channel/:channel`.
 - A regexp group holds one ASCII character class followed by `+` or a fixed count `{N}` and nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`, `:id([0-9a-f]{32})`. A negated class (`[^/]`) or an escape inside the class is not used, because only an ASCII class means the same in every regular expression dialect.
+- Every type pattern lies inside its service's `patterns`, so a typed result always has its service.
 - A pattern whose path is groups only is used only where the service serves nothing else at those paths.
 
 ## Matching
@@ -39,13 +40,14 @@ Host names compare case-insensitively, and a query or fragment the pattern does 
 ## Result
 
 ```
-{ service: string, type?: string, label?: string }
+{ service: string, type?: string, label?: string, groups?: Record<string, string> }
 ```
 
 - `service` is the service `id`.
 - `type` is present when an entry matched.
 - `label` is present when the matched entry has a template.
-- An implementation may also return the collected group values; they are not part of the result shape.
+- `groups` is present exactly when a type entry matched. It holds every named group value (percent-decoded; a malformed escape keeps the raw value) and the `search` values, and omits numbered wildcard groups.
+- A service-only result is exactly `{ service }`.
 - No result is the absence of an object, not an empty one.
 
 ## Label template
