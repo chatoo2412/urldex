@@ -33,7 +33,13 @@ jobs:
       - name: Copy the bundle to the package root
         run: cp dist/urldex.json urldex.json
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: |
+          version="$(node --print "require('./package.json').version")"
+          if [ "$(npm view "urldex@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "urldex@$version is already on npm"
+          else
+            npm publish --provenance --access public
+          fi
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
