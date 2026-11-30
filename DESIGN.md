@@ -124,7 +124,7 @@ Decision: two levels in one string, the shape of MIME types (RFC 6838) and Open 
 - Basis for one string over a separate field: the string alone identifies the type, so comparing types cannot mix two domains by mistake.
 - Cost: renaming a domain renames every type in it (a major change).
 
-`types.json` lists every domain and every type with display names; the schema closes `types[].type` to the listed types. A new type or domain comes by pull request.
+`types.json` lists every domain and every type with display names; the schema checks the shape, and the CI catalog check closes the set: every `types[].type` of a service must be listed. A new type or domain comes by pull request.
 
 ```json
 {
@@ -188,7 +188,7 @@ Given a URL:
 1. Parse it with the WHATWG URL parser. A string that does not parse, or a scheme other than `http` and `https`, gives no result.
 2. Find the service whose `patterns` match. No URL may match two services; CI checks this with every example. None matches: no result.
 3. Try that service's type entries in order, and each entry's patterns in order. For a pattern that matches, read each `search` entry's query parameter with `URLSearchParams`; if one is missing or empty, go on with the next pattern. The first pattern that passes decides the type. None passes: the result is the service alone.
-4. Collect the group values from every URLPattern component, percent-decoded, and the `search` values. A group name appears in at most one component of a pattern.
+4. Collect the group values from every URLPattern component, percent-decoded (a malformed percent escape keeps the raw value), and the `search` values. A group name appears in at most one component of a pattern.
 5. If the entry has a label template, fill it.
 
 The result:
@@ -203,10 +203,10 @@ https://docs.github.com/en/actions    → no result
 Rules for patterns, checked in CI where they can be:
 
 - A regexp group holds one ASCII character class followed by `+` or a fixed count `{N}`, nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`, `:id([0-9a-f]{32})`. A negated class (`[^/]`) and an escape inside the class are not ASCII classes and are rejected. Decision: URLPattern's regexp groups are used this far (2026-11-27), so a numeric slot rejects `issues/new` and `pull/42.diff`. Basis: an ASCII class means the same in every regex dialect; `\d` does not (Rust's `regex` crate matches Unicode digits with it).
-- Every URL a type pattern matches is of that type. A pattern whose path is groups only is allowed only where the service serves nothing else at those paths (`https://youtu.be/:id`), and its `nonExamples` show the reserved paths it does not reach.
+- Every URL a type pattern matches is of that type. A pattern whose path is groups only is allowed only where the service serves nothing else at those paths (`https://youtu.be/:id`), and the reserved paths on the same host go in the service's `examples`, since they give the service alone.
 - Type patterns lie inside their service's `patterns`: every type example also matches the service.
 - Patterns name the scheme and host explicitly. Hosts with a tenant part use a named group: `https://:site.atlassian.net/browse/:key`.
-- Patterns end in `{/*}?` where deeper pages of the same object exist, and in `{/}?` otherwise, so a trailing slash gives the same result.
+- Patterns end in `{/*}?` where deeper pages of the same object exist, and in `{/}?` otherwise, so a trailing slash gives the same result. A pattern may also end in `/*` right after a fixed path segment, when every page under it is the same object (a share-link prefix).
 
 ## Label template
 
@@ -227,7 +227,7 @@ types.json
 schemas/service.schema.json
 schemas/types.schema.json
 SPEC.md              matching and label rules, for implementers
-tests/               the CI check, in one language
+tools/               the CI check and the build, in one language
 ```
 
 ## Distribution

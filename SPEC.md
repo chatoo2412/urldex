@@ -18,7 +18,7 @@ Rules the data follows:
 
 - The scheme and the host are written out. A tenant part of a host is a named group: `https://:site.atlassian.net/browse/:key`.
 - A pattern given as one string matches any query and fragment when the string names neither.
-- The pathname must match whole. A path ends in `{/*}?` where deeper pages of the same object exist, and in `{/}?` otherwise, so a trailing slash gives the same result.
+- The pathname must match whole. A path ends in `{/*}?` where deeper pages of the same object exist, and in `{/}?` otherwise, so a trailing slash gives the same result. A path may also end in `/*` right after a fixed path segment, when every page under it is the same object (a share-link prefix).
 - `{/*}?` never directly follows a hostname; `/*` is used there.
 - A pattern that names a fragment writes `?*` before the `#`, so it accepts any query: `https://chat.zulip.org/?*#narrow/channel/:channel`.
 - A regexp group holds one ASCII character class followed by `+` or a fixed count `{N}` and nothing else: `:number([0-9]+)`, `:sha([0-9a-f]+)`, `:id([0-9a-f]{32})`. A negated class (`[^/]`) or an escape inside the class is not used, because only an ASCII class means the same in every regular expression dialect.
