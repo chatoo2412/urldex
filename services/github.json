@@ -71,6 +71,36 @@
       ]
     },
     {
+      "type": "code/source-directory",
+      "patterns": ["https://github.com/:owner/:repo/tree/:sha([0-9a-f]{40})/:path+{/}?"],
+      "label": "{owner}/{repo}@{sha:7}/{path}",
+      "examples": [
+        {
+          "url": "https://github.com/acme/web/tree/c91e2884f0a5b3d6e7c8f9a0b1c2d3e4f5a6b7c8/src/ui",
+          "label": "acme/web@c91e288/src/ui"
+        }
+      ]
+    },
+    {
+      "type": "code/source-directory",
+      "patterns": ["https://github.com/:owner/:repo/tree/:path+{/}?"],
+      "label": "{owner}/{repo}@{path}",
+      "examples": [
+        { "url": "https://github.com/acme/web/tree/main", "label": "acme/web@main" },
+        { "url": "https://github.com/acme/web/tree/main/src/ui", "label": "acme/web@main/src/ui" },
+        { "url": "https://github.com/acme/web/tree/feature/x/", "label": "acme/web@feature/x" }
+      ]
+    },
+    {
+      "type": "code/comparison",
+      "patterns": ["https://github.com/:owner/:repo/compare/:range+{/}?"],
+      "label": "{owner}/{repo}@{range}",
+      "examples": [
+        { "url": "https://github.com/acme/web/compare/main...feature/x", "label": "acme/web@main...feature/x" },
+        { "url": "https://github.com/acme/web/compare/v1.1.0...v1.2.0", "label": "acme/web@v1.1.0...v1.2.0" }
+      ]
+    },
+    {
       "type": "code/release",
       "patterns": ["https://github.com/:owner/:repo/releases/tag/:tag{/}?"],
       "label": "{owner}/{repo}@{tag}",

@@ -48,6 +48,12 @@
     "code/source-file": {
       "name": "Source file"
     },
+    "code/source-directory": {
+      "name": "Source directory"
+    },
+    "code/comparison": {
+      "name": "Comparison"
+    },
     "code/release": {
       "name": "Release"
     },

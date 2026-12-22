@@ -138,13 +138,15 @@ Two naming rules, applied within a domain:
 - One concept across services gets one name, the one most tools use. A GitLab merge request is a `code/pull-request`.
 - The same word for different concepts gets different names. A Sentry "issue" is a group of errors, so it is an `ops/error`, not a `work/issue`.
 
-The domains and their types were decided on 2026-11-30, and `code/notebook`, `data/dataset`, `data/chart`, `data/dashboard`, and `ops/feature-flag` on 2026-12-01:
+The domains and their types were decided on 2026-11-30, and `code/notebook`, `data/dataset`, `data/chart`, `data/dashboard`, and `ops/feature-flag` on 2026-12-01, and `code/source-directory` and `code/comparison` on 2026-12-22:
 
 | Domain | Type | Examples |
 | --- | --- | --- |
 | `code` | `code/pull-request` | GitHub pull requests, GitLab merge requests, Bitbucket pull requests |
 | | `code/commit` | Commits |
 | | `code/source-file` | A file or line at a ref (`/blob/…#L12`) |
+| | `code/source-directory` | A directory at a ref (`/tree/…`) |
+| | `code/comparison` | Two refs compared (`/compare/main...x`) |
 | | `code/release` | Releases, tags |
 | | `code/workflow-run` | GitHub Actions runs, GitLab pipelines |
 | | `code/snippet` | GitHub Gists, sourcehut pastes |
