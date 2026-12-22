@@ -41,11 +41,22 @@
     },
     {
       "type": "code/source-file",
+      "patterns": ["https://gitlab.com/:project+/-/blob/:path+/:file{/}??*#L:line([0-9]+)-:end([0-9]+)"],
+      "label": "{file}#L{line}-{end}",
+      "examples": [{ "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts#L12-20", "label": "a.ts#L12-20" }]
+    },
+    {
+      "type": "code/source-file",
+      "patterns": ["https://gitlab.com/:project+/-/blob/:path+/:file{/}??*#L:line([0-9]+)"],
+      "label": "{file}#L{line}",
+      "examples": [{ "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts#L12", "label": "a.ts#L12" }]
+    },
+    {
+      "type": "code/source-file",
       "patterns": ["https://gitlab.com/:project+/-/blob/:path+/:file{/}?"],
       "label": "{file}",
       "examples": [
         { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts", "label": "a.ts" },
-        { "url": "https://gitlab.com/acme/web/-/blob/main/src/a.ts#L12", "label": "a.ts" },
         { "url": "https://gitlab.com/acme/web/-/blob/main/README.md", "label": "README.md" }
       ]
     },

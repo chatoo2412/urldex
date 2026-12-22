@@ -41,11 +41,31 @@
     },
     {
       "type": "code/source-file",
+      "patterns": [
+        "https://github.com/:owner/:repo/blob/:path+/:file{/}??*#L:line([0-9]+)-L:end([0-9]+)",
+        "https://github.com/:owner/:repo/blob/:path+/:file{/}??*#L:line([0-9]+)C:column([0-9]+)-L:end([0-9]+)C:endColumn([0-9]+)"
+      ],
+      "label": "{file}#L{line}-L{end}",
+      "examples": [
+        { "url": "https://github.com/acme/web/blob/main/src/a.ts#L12-L20", "label": "a.ts#L12-L20" },
+        { "url": "https://github.com/acme/web/blob/main/src/a.ts#L12C3-L20C8", "label": "a.ts#L12-L20" }
+      ]
+    },
+    {
+      "type": "code/source-file",
+      "patterns": ["https://github.com/:owner/:repo/blob/:path+/:file{/}??*#L:line([0-9]+)"],
+      "label": "{file}#L{line}",
+      "examples": [
+        { "url": "https://github.com/acme/web/blob/main/src/a.ts#L12", "label": "a.ts#L12" },
+        { "url": "https://github.com/acme/web/blob/main/README.md?plain=1#L5", "label": "README.md#L5" }
+      ]
+    },
+    {
+      "type": "code/source-file",
       "patterns": ["https://github.com/:owner/:repo/blob/:path+/:file{/}?"],
       "label": "{file}",
       "examples": [
         { "url": "https://github.com/acme/web/blob/main/src/a.ts", "label": "a.ts" },
-        { "url": "https://github.com/acme/web/blob/main/src/a.ts#L12", "label": "a.ts" },
         { "url": "https://github.com/acme/web/blob/feature/x/src/a.ts", "label": "a.ts" },
         { "url": "https://github.com/acme/web/blob/main/README.md", "label": "README.md" }
       ]
