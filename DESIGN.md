@@ -6,7 +6,7 @@ Given a URL, tell what it points to: the **service** (GitHub, Jira, Google Docs,
 
 Apps that show links to people need this: a chat client that draws link chips, a panel that groups the links an answer named, a note app that shows `ABC-123` instead of a Jira URL. Each of them writes its own table today, usually for GitHub and one or two trackers, and stops there. urldex is that table, written once, as data any language can read.
 
-The first consumer is a link panel in a desktop app, which groups the links in a text by service and names a bare URL by its label.
+The first consumer is a link panel in a desktop app, which groups the links in a text by service and names each by its label.
 
 ## Goals
 
@@ -273,7 +273,7 @@ Decision: CC0-1.0 for the data, so anyone can embed it without attribution; simp
 A link panel in a desktop app replaces its own host table with this data:
 
 - It groups web links by service.
-- It names a bare URL by its label, and keeps its present host-and-path form when the result has no label.
+- It names a link by its label. Without one it shows the link's own text, or the host and path of a bare URL.
 
 ## Left to the builder
 
